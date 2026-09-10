@@ -346,39 +346,28 @@
   </p>
 </footer>
 
+
 <script>
-const VERIFIED_URL =
-  "https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/verified_configs.txt";
-
-const ALL_URL =
-  "https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/all_configs.txt";
-
 let verified = [];
-let all = [];
+let allConfigs = [];
+let visibleConfigs = [];
 
-function detectType(config) {
-  const value = config.toLowerCase();
+function typeOfConfig(value) {
+  const x = value.toLowerCase();
 
-  if (value.startsWith("vless://")) return "VLESS";
-  if (value.startsWith("vmess://")) return "VMess";
-  if (value.startsWith("trojan://")) return "Trojan";
-  if (value.startsWith("ss://")) return "Shadowsocks";
-  if (value.startsWith("hysteria2://")) return "Hysteria2";
-  if (value.startsWith("hy2://")) return "Hysteria2";
-  if (value.startsWith("tuic://")) return "TUIC";
+  if (x.startsWith("vless://")) return "VLESS";
+  if (x.startsWith("vmess://")) return "VMess";
+  if (x.startsWith("trojan://")) return "Trojan";
+  if (x.startsWith("ss://")) return "Shadowsocks";
+  if (x.startsWith("hysteria2://") || x.startsWith("hy2://"))
+    return "Hysteria2";
+  if (x.startsWith("tuic://")) return "TUIC";
 
   return "Другой";
 }
 
-function parseConfigs(text) {
-  return text
-    .split(/\r?\n/)
-    .map(x => x.trim())
-    .filter(x => x && !x.startsWith("#"));
-}
-
-function escapeHtml(value) {
-  return value
+function esc(value) {
+  return String(value)
     .replaceAll("&", "&amp;")
     .replaceAll("<", "&lt;")
     .replaceAll(">", "&gt;")
@@ -387,8 +376,10 @@ function escapeHtml(value) {
 }
 
 function render() {
-  const query =
-    document.getElementById("search").value.toLowerCase().trim();
+  const search =
+    document.getElementById("search").value
+      .toLowerCase()
+      .trim();
 
   const source =
     document.getElementById("source").value;
@@ -396,64 +387,65 @@ function render() {
   const type =
     document.getElementById("type").value;
 
-  const sourceList =
-    source === "verified" ? verified : all;
+  const sourceData =
+    source === "verified"
+      ? verified
+      : allConfigs;
 
-  const filtered = sourceList
+  const result = sourceData
     .map(config => ({
       config,
-      type: detectType(config)
+      type: typeOfConfig(config)
     }))
     .filter(item => {
-      if (type && item.type !== type) return false;
+      if (type && item.type !== type)
+        return false;
 
       if (
-        query &&
-        !item.config.toLowerCase().includes(query)
-      ) {
+        search &&
+        !item.config.toLowerCase().includes(search)
+      )
         return false;
-      }
 
       return true;
     });
 
-  document.getElementById("resultCount").textContent =
-    filtered.length;
+  visibleConfigs =
+    result.map(item => item.config);
 
-  const container =
+  document.getElementById("resultCount").textContent =
+    result.length;
+
+  const box =
     document.getElementById("configs");
 
-  if (!filtered.length) {
-    container.innerHTML =
+  if (!result.length) {
+    box.innerHTML =
       '<p class="muted">Конфигурации не найдены.</p>';
     return;
   }
 
-  container.innerHTML = filtered
-    .map((item, index) => `
-      <article class="config">
-        <div class="config-head">
-          <span class="badge">${escapeHtml(item.type)}</span>
+  box.innerHTML = result.map((item, i) => `
+    <article class="config">
+      <div class="config-head">
+        <span class="badge">
+          ${esc(item.type)}
+        </span>
 
-          <button
-            onclick="copyConfig(${index})">
-            Скопировать
-          </button>
-        </div>
+        <button onclick="copyConfig(${i})">
+          Скопировать
+        </button>
+      </div>
 
-        <div
-          class="config-text"
-          id="config-${index}">${escapeHtml(item.config)}</div>
-      </article>
-    `)
-    .join("");
-
-  window.currentConfigs =
-    filtered.map(item => item.config);
+      <div class="config-text">
+        ${esc(item.config)}
+      </div>
+    </article>
+  `).join("");
 }
 
 async function copyConfig(index) {
-  const value = window.currentConfigs[index];
+  const value = visibleConfigs[index];
 
   try {
     await navigator.clipboard.writeText(value);
@@ -463,40 +455,45 @@ async function copyConfig(index) {
   }
 }
 
-async function load() {
+async function loadConfigs() {
   try {
-    const [verifiedResponse, allResponse] =
-      await Promise.all([
-        fetch(VERIFIED_URL + "?v=" + Date.now()),
-        fetch(ALL_URL + "?v=" + Date.now())
-      ]);
+    const response =
+      await fetch("./configs.json?v=" + Date.now());
 
-    if (!verifiedResponse.ok || !allResponse.ok) {
-      throw new Error("Не удалось загрузить списки");
-    }
+    if (!response.ok)
+      throw new Error("HTTP " + response.status);
+
+    const data = await response.json();
 
     verified =
-      parseConfigs(await verifiedResponse.text());
+      Array.isArray(data.verified)
+        ? data.verified
+        : [];
 
-    all =
-      parseConfigs(await allResponse.text());
+    allConfigs =
+      Array.isArray(data.all)
+        ? data.all
+        : [];
 
     document.getElementById("verifiedCount").textContent =
       verified.length;
 
     document.getElementById("allCount").textContent =
-      all.length;
+      allConfigs.length;
 
     document.getElementById("updateDate").textContent =
-      new Date().toLocaleDateString("ru-RU");
+      data.updated
+        ? new Date(data.updated)
+            .toLocaleDateString("ru-RU")
+        : "—";
 
     render();
 
   } catch (error) {
-    document.getElementById("configs").innerHTML =
-      '<p class="muted">Не удалось загрузить конфигурации. Попробуйте обновить страницу позже.</p>';
-
     console.error(error);
+
+    document.getElementById("configs").innerHTML =
+      '<p class="muted">Не удалось загрузить конфигурации.</p>';
   }
 }
 
@@ -512,8 +509,9 @@ document
   .getElementById("type")
   .addEventListener("change", render);
 
-load();
+loadConfigs();
 </script>
+
 
 </body>
 </html>
