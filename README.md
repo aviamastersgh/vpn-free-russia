@@ -24,7 +24,7 @@
 </p>
 
 <!-- STATS_START -->
-<p><a href="https://github.com/aviamastersgh/vpn-free-russia#start-of-content"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badges/stars-ru-dark.svg?v=202612211607"><img src="assets/badges/stars-ru-light.svg?v=202612211607" alt="Звёзды на GitHub" height="40"></picture></a></p>
+<p><a href="https://aviamastersgh.github.io/vpn-free-russia/star/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badges/stars-ru-dark.svg?v=202612211607"><img src="assets/badges/stars-ru-light.svg?v=202612211607" alt="Звёзды на GitHub" height="40"></picture></a></p>
 <p><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badges/stats-ru-dark.svg?v=202612211607"><img src="assets/badges/stats-ru-light.svg?v=202612211607" alt="Конфигов: 11234 · TCP-проверку прошли: 500 · для белых списков РФ: 25 · обновляется автоматически" height="62"></picture></p>
 <!-- STATS_END -->
 
@@ -39,7 +39,7 @@
 Интернет и доступ к отдельным сайтам могут работать нестабильно. Поэтому **не откладывайте на потом**: сохраните эту страницу себе, добавьте репозиторий в закладки или сделайте Fork, чтобы у вас остался источник инструкций и ссылок.
 
 <p align="center">
-  <a href="https://github.com/aviamastersgh/vpn-free-russia#start-of-content"><img src="assets/buttons/save-star-ru.svg" alt=" Поставить звезду – чтобы не потерять проект" height="60"></a>
+  <a href="https://aviamastersgh.github.io/vpn-free-russia/star/"><img src="assets/buttons/save-star-ru.svg" alt=" Поставить звезду – чтобы не потерять проект" height="60"></a>
   <a href="https://github.com/aviamastersgh/vpn-free-russia/fork"><img src="assets/buttons/save-fork-ru.svg" alt=" Сохранить через Fork – своя копия на случай блокировки" height="60"></a>
   <a href="https://github.com/aviamastersgh/vpn-free-russia"><img src="assets/buttons/save-bookmark-ru.svg" alt=" Добавить в закладки – ссылка всегда под рукой" height="60"></a>
 </p>
@@ -1109,7 +1109,7 @@ ru_configs.txt
 **Спасибо, что сохраняете проект и возвращаетесь за обновлениями.**
 
 <p align="center">
-  <a href="https://github.com/aviamastersgh/vpn-free-russia#start-of-content"><img src="assets/buttons/save-star-ru.svg" alt=" Поставить звезду" height="60"></a>
+  <a href="https://aviamastersgh.github.io/vpn-free-russia/star/"><img src="assets/buttons/save-star-ru.svg" alt=" Поставить звезду" height="60"></a>
   <a href="https://github.com/aviamastersgh/vpn-free-russia/fork"><img src="assets/buttons/save-fork-ru.svg" alt=" Сделать Fork" height="60"></a>
   <a href="https://github.com/aviamastersgh/vpn-free-russia/discussions"><img src="assets/buttons/review-ru.svg" alt=" Оставить отзыв" height="60"></a>
 </p>
@@ -1144,7 +1144,7 @@ ru_configs.txt
 
 <p>
   <a href="https://aviamastersgh.github.io/vpn-free-russia/import/?auto=1"><img src="assets/buttons/free-sm-ru.svg" alt="Бесплатные VPN-ключи" height="44"></a>
-  <a href="https://github.com/aviamastersgh/vpn-free-russia#start-of-content"><img src="assets/buttons/star-sm-ru.svg" alt=" Поставить звезду" height="44"></a>
+  <a href="https://aviamastersgh.github.io/vpn-free-russia/star/"><img src="assets/buttons/star-sm-ru.svg" alt=" Поставить звезду" height="44"></a>
   <a href="https://aviamastersgh.github.io/vpn-free-russia/"><img src="assets/buttons/site-ru.svg" alt=" Сайт проекта" height="44"></a>
   <a href="docs/README.md"><img src="assets/buttons/docs-ru.svg" alt=" Все инструкции" height="44"></a>
 </p>

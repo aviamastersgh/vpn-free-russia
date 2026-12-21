@@ -19,7 +19,7 @@ import markdown
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
-from site_content import CLIENTS, DEEPLINKS, IMPORT_APPS, IMPORT_TEXT, LANGS, PARTNER, STORE  # noqa: E402
+from site_content import CLIENTS, DEEPLINKS, IMPORT_APPS, IMPORT_TEXT, LANGS, PARTNER, STAR_TEXT, STORE  # noqa: E402
 
 SRC, OUT = ROOT / "site", ROOT / "_site"
 SITE = "https://aviamastersgh.github.io/vpn-free-russia/"
@@ -177,7 +177,7 @@ def page(lang, path, title, desc, body, depth, *, alternates=None, jsonld=None, 
 <button class="row" id="theme-toggle" type="button" role="switch" aria-checked="false">{E(t['menu_theme'])}<span class="switch" aria-hidden="true"></span></button>
 <div class="sheet-bottom">
 <a href="{GH}" rel="noopener">{E(t['menu_github'])} {ICON['github']}</a>
-<a class="btn btn-ghost btn-block" href="{GH}" rel="noopener">{ICON['star']} {E(t['star_btn'])}</a>
+<a class="btn btn-ghost btn-block" href="{up}{lang_prefix(lang)}star/">{ICON['star']} {E(t['star_btn'])}</a>
 </div></div></div>
 <main id="main">
 {body}
@@ -306,7 +306,7 @@ def landing(lang, status, guides):
 <section><div class="wrap">
 <div class="card star">
 <div class="star-l">{ICON['star-lg']}<div><h3>{E(t['star_h'])}</h3><p>{E(t['star_p'])}</p></div></div>
-<a class="btn btn-ghost" href="{GH}" rel="noopener" data-ev="star">{ICON['github']} {E(t['star_btn'])}</a>
+<a class="btn btn-ghost" href="star/" data-ev="star">{ICON['star']} {E(t['star_btn'])}</a>
 </div>
 </div></section>
 """
@@ -354,6 +354,31 @@ def import_page(lang):
     return path, page(lang, path, f"{it['title']} – vpn-free-russia", it["desc"], body, depth,
                       alternates={c: f"{lang_prefix(c)}import/" for c in LANGS}, data={"deeplinks": DEEPLINKS, "subName": "vpn-free-russia",
                             "autoChain": {"android": ["Happ", "INCY", "Hiddify", "v2rayNG"], "ios": ["Happ"]}})
+
+
+# ---------------------------------------------------------------- star
+
+STAR_URL = "https://github.com/login?return_to=%2Faviamastersgh%2Fvpn-free-russia"
+
+
+def star_page(lang):
+    st = STAR_TEXT[lang]
+    path = f"{lang_prefix(lang)}star/"
+    steps = "".join(f'<div class="card step"><div class="step-n">{i}</div><h3>{E(h)}</h3><p>{E(p)}</p></div>'
+                    for i, (h, p) in enumerate(st["steps"], 1))
+    stars = STATUS.get("repo", {}).get("stars")
+    count = f'<span class="gh-count">{fmt_num(stars, lang)}</span>' if stars is not None else ""
+    body = f"""<div class="wrap" style="padding:32px 0 64px;max-width:880px">
+<h1 style="font-size:clamp(28px,4vw,40px)">{E(st['h'])}</h1>
+<p class="lead" style="margin:12px 0 24px">{E(st['p'])}</p>
+<div class="card gh-demo" aria-hidden="true"><span class="gh-repo">aviamastersgh / <b>vpn-free-russia</b></span>
+<span class="gh-btns"><span class="gh-btn">Fork</span><span class="gh-btn gh-star">{ICON['star']} Star{count}</span></span></div>
+<div class="grid-3" style="margin:16px 0">{steps}</div>
+<a class="btn btn-primary btn-lg" href="{STAR_URL}" rel="noopener" data-ev="star-open">{ICON['github']} {E(st['btn'])}</a>
+<p class="note" style="margin-top:16px">{E(st['why'])}</p>
+</div>"""
+    return path, page(lang, path, f"{st['title']} – vpn-free-russia", st["desc"], body, path.count("/"),
+                      alternates={c: f"{lang_prefix(c)}star/" for c in LANGS})
 
 
 # ---------------------------------------------------------------- guides
@@ -421,7 +446,7 @@ def guide_page(g, slugs):
 <button class="btn btn-primary btn-block" type="button" data-copy-from="#sub-url" data-toast="{E(t['copied'])}">{ICON['copy']}<span class="label">{E(t['copy'])}</span></button>
 </div>
 {f'<div class="card"><h3>{E(t["trial_h"])}</h3><p>{E(t["trial_p"])}</p><a class="btn btn-black btn-block" href="{PARTNER}" rel="noopener" data-ev="trial-guide">{ICON["tg"]} {E(t["trial_btn"])}</a></div>' if g['lang'] == 'ru' else ''}
-<div class="card"><a class="btn btn-ghost btn-block" href="{GH}" rel="noopener">{ICON['star']} {E(t['star_btn'])}</a></div>
+<div class="card"><a class="btn btn-ghost btn-block" href="../../{lang_prefix(g['lang'])}star/">{ICON['star']} {E(t['star_btn'])}</a></div>
 </aside>"""
     body = f"""<div class="wrap">
 <nav class="crumbs" aria-label="breadcrumbs"><a href="{home}">{E(t['crumbs_home'])}</a><span>/</span><a href="../">{E(t['guides_h'])}</a><span>/</span><span>{E(g['title'])}</span></nav>
@@ -576,6 +601,10 @@ def main():
     write("guides/", guides_index(guides))
     pages.append(("guides/", None))
     for lang in LANGS:
+        p, h = star_page(lang)
+        write(p, h)
+        pages.append((p, None))
+    for lang in LANGS:
         p, h = import_page(lang)
         write(p, h)
         pages.append((p, None))
@@ -605,6 +634,7 @@ def main():
 
 
 VERSION = "local"
+STATUS = {}
 DATA_VERSION = "local"
 if __name__ == "__main__":
     main()
