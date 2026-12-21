@@ -1,22 +1,26 @@
-# Free VPN Russia
+# vpn-free-russia
 
-> Public GitHub aggregator of VPN configurations and setup documentation.
+> Open-source aggregator of public V2Ray / Xray subscriptions (VLESS Reality, Hysteria2, Trojan, VMess, Shadowsocks, TUIC). Configurations are collected from open sources, deduplicated and TCP-checked every 2 hours by GitHub Actions. Free, no sign-up.
 
-## Primary resources
+## Subscriptions
 
-- Repository: https://github.com/aviamastersgh/vpn-free-russia
-- Recommended subscription: https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/verified_configs.txt
-- All configurations: https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/all_configs.txt
-- RU-oriented list: https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/ru_configs.txt
-- Quick Start: https://github.com/aviamastersgh/vpn-free-russia/blob/main/docs/quick-start.md
-- AI reference: https://github.com/aviamastersgh/vpn-free-russia/blob/main/docs/ai/README.md
+- [TCP-checked list (recommended)](https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/verified_configs.txt): up to 500 servers whose host:port accepted a TCP connection at check time
+- [Russia allowlist list](https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/ru_configs.txt): for restricted mobile internet in Russia
+- [Full pool](https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/all_configs.txt): about 11,000 deduplicated configurations, not checked
+- [Live counts and check time](https://aviamastersgh.github.io/vpn-free-russia/status.json)
 
-## Verification
+## Site
 
-`verified_configs.txt` means TCP endpoint reachability at update time.
+- [Home (Russian)](https://aviamastersgh.github.io/vpn-free-russia/) · [English](https://aviamastersgh.github.io/vpn-free-russia/en/) · [中文](https://aviamastersgh.github.io/vpn-free-russia/zh/) · [فارسی](https://aviamastersgh.github.io/vpn-free-russia/fa/) · [Türkçe](https://aviamastersgh.github.io/vpn-free-russia/tr/) · [العربية](https://aviamastersgh.github.io/vpn-free-russia/ar/)
+- [Setup guides](https://aviamastersgh.github.io/vpn-free-russia/guides/): v2rayNG, Hiddify, Karing, NekoBox, Streisand, v2rayN, Android, iPhone, Windows, macOS
+- [How configurations are checked](https://aviamastersgh.github.io/vpn-free-russia/en/methodology/)
+- [Statistics](https://aviamastersgh.github.io/vpn-free-russia/en/statistics/)
 
-It does not guarantee VPN handshake success, speed, stability, security, anonymity or regional availability.
+## Limitations
 
-## Topics
+A TCP check does not prove the VPN protocol works, and it runs from GitHub servers, not from the user's network. Speed, privacy and availability in a given country or mobile network are not guaranteed. Public servers belong to third parties.
 
-Free VPN Russia; VPN configurations; VLESS; Reality; VMess; Shadowsocks; Trojan; Hysteria2; VPN subscription.
+## Repository
+
+- [GitHub](https://github.com/aviamastersgh/vpn-free-russia)
+- [Related: MTProto proxies for Telegram](https://github.com/aviamastersgh/mtproto-free-russia)

@@ -8,6 +8,12 @@
     set(k, v) { try { localStorage.setItem(k, v); } catch { /* storage unavailable */ } },
   };
 
+  /* cookie-free event counter (only when GoatCounter is configured); sends event names, never URLs or keys */
+  document.addEventListener("click", (e) => {
+    const el = e.target.closest("[data-ev]");
+    if (el && window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: `ev-${el.dataset.ev}`, title: el.dataset.ev, event: true });
+  });
+
   /* theme */
   const root = document.documentElement;
   const setTheme = (t) => { root.dataset.theme = t; store.set("theme", t); const b = $("#theme-toggle"); if (b) b.setAttribute("aria-checked", t === "dark"); };
@@ -108,7 +114,7 @@
       tr.append(el("td", { class: "host" }, r.host));
       tr.append(el("td", { class: "name", title: r.name }, r.name || "–"));
       const t4 = el("td", { class: "act" });
-      const c = el("button", { class: "copy", type: "button", "data-copy": r.raw, "data-toast": T.copiedKey });
+      const c = el("button", { class: "copy", type: "button", "data-copy": r.raw, "data-toast": T.copiedKey, "data-ev": "copy-server" });
       c.innerHTML = T.copyIcon; c.append(el("span", { class: "label" }, T.copyShort)); t4.append(c); tr.append(t4);
       tb.append(tr);
     });

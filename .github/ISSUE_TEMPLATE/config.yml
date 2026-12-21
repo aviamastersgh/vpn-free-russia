@@ -1,14 +1,18 @@
 blank_issues_enabled: false
 
 contact_links:
-  - name: 📚 Documentation
-    url: https://github.com/aviamastersgh/vpn-free-russia/tree/main/docs
-    about: Read the setup guides and troubleshooting documentation.
+  - name: Инструкции и диагностика
+    url: https://aviamastersgh.github.io/vpn-free-russia/guides/
+    about: Пошаговая настройка v2rayNG, Hiddify, Karing, iPhone, Windows и решение типичных ошибок.
 
-  - name: ⚡ Verified VPN subscription
+  - name: Вопрос или идея – Discussions
+    url: https://github.com/aviamastersgh/vpn-free-russia/discussions
+    about: Вопросы о подключении, советы и предложения.
+
+  - name: Бесплатная подписка
     url: https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/verified_configs.txt
-    about: Open the current verified public subscription.
+    about: Текущий список проверенных серверов.
 
-  - name: 🔒 Stable VPN
+  - name: Стабильный VPN – пробный период бесплатно
     url: https://t.me/NosokVPNBot?start=partner_8655864538
-    about: Optional stable VPN service for users who need a more predictable connection.
+    about: Если публичные серверы перегружены. Подключение в Telegram-боте.
