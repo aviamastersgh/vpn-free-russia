@@ -7,3 +7,4 @@ __pycache__/
 
 # Server-only backups
 .server-backups/
+_site/
