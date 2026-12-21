@@ -19,7 +19,7 @@
 **سابسکریپشن رایگان و عمومی V2Ray / Xray: VLESS Reality، Hysteria2، Trojan، VMess، Shadowsocks و TUIC — از منابع عمومی جمع‌آوری، حذف تکراری و تقریباً هر ۲ ساعت با TCP بررسی می‌شود.**
 
 <p>
-<a href="https://aviamastersgh.github.io/vpn-free-russia/fa/import/?auto=1"><img src="assets/buttons/free-fa.svg" alt="دریافت کانفیگ رایگان — بدون ثبت‌نام و پرداخت" height="76"></a>
+<a href="https://aviamastersgh.github.io/vpn-free-russia/fa/import/?auto=1&list=all"><img src="assets/buttons/free-fa.svg" alt="دریافت کانفیگ رایگان — بدون ثبت‌نام و پرداخت" height="76"></a>
 <a href="https://aviamastersgh.github.io/vpn-free-russia/fa/star/"><img src="assets/buttons/star-fa.svg" alt=" حمایت از پروژه — برای شما رایگان، برای ما مهم" height="76"></a>
 </p>
 
