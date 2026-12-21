@@ -12,7 +12,9 @@ This guide explains how to use the public VPN subscription with Android clients 
 
 ## Subscription
 
-`https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/verified_configs.txt`
+```text
+https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/verified_configs.txt
+```
 
 ## v2rayNG
 
@@ -61,7 +63,7 @@ If public servers repeatedly fail, see [Stable VPN](stable-vpn.md).
 
 <!-- CTA:START -->
 <p align="center">
-  <a href="https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/verified_configs.txt"><img src="../assets/buttons/free-en.svg" alt=" Get free VPN configs" height="76"></a>
+  <a href="https://aviamastersgh.github.io/vpn-free-russia/en/import/"><img src="../assets/buttons/free-en.svg" alt=" Get free VPN configs" height="76"></a>
   <a href="https://github.com/aviamastersgh/vpn-free-russia/stargazers"><img src="../assets/buttons/star-en.svg" alt=" Support the project" height="76"></a>
 </p>
 <!-- CTA:END -->

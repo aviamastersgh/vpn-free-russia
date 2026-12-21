@@ -19,7 +19,7 @@
 **免费公共 V2Ray / Xray 订阅：VLESS Reality、Hysteria2、Trojan、VMess、Shadowsocks、TUIC。从公开来源收集、去重，约每 2 小时进行一次 TCP 检测。**
 
 <p>
-<a href="https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/verified_configs.txt"><img src="assets/buttons/free-zh.svg" alt="获取免费节点 — 无需注册，无需付费" height="76"></a>
+<a href="https://aviamastersgh.github.io/vpn-free-russia/zh/import/"><img src="assets/buttons/free-zh.svg" alt="获取免费节点 — 无需注册，无需付费" height="76"></a>
 <a href="https://github.com/aviamastersgh/vpn-free-russia/stargazers"><img src="assets/buttons/star-zh.svg" alt=" 支持本项目 — 对你免费，对我们很重要" height="76"></a>
 </p>
 
