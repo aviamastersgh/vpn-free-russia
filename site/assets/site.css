@@ -154,6 +154,7 @@ section{padding:56px 0}
 .client:hover{border-color:var(--blue);text-decoration:none}
 .client span{color:var(--blue-ink);font-size:14px;display:inline-flex;align-items:center;gap:4px}
 .note{font-size:14px;color:var(--muted)}
+.imp-list + .note::before{content:"";}
 
 /* servers */
 .servers{padding:0;overflow:hidden}
@@ -230,7 +231,9 @@ footer nav a{color:var(--text)}
 .prose code{font:13px var(--mono);background:var(--surface-2);border:1px solid var(--line);border-radius:6px;padding:1px 6px;word-break:break-all}
 .prose pre{background:var(--surface-2);border:1px solid var(--line);border-radius:var(--r-md);padding:14px;overflow:auto;direction:ltr}
 .prose pre code{border:0;padding:0;background:none}
-.prose table{margin:0 0 16px;border:1px solid var(--line);border-radius:var(--r-sm)}
+.prose table{margin:0 0 16px;border:1px solid var(--line);border-radius:var(--r-sm);display:block;overflow-x:auto;max-width:100%}
+.prose td,.prose th{white-space:normal;min-width:120px}
+.prose{overflow-wrap:anywhere}
 .prose blockquote{margin:0 0 14px;padding:10px 16px;border-inline-start:3px solid var(--blue);background:var(--blue-soft);border-radius:var(--r-sm);color:var(--ink)}
 .prose img{max-width:100%}
 .aside{position:sticky;top:88px;display:grid;gap:12px}
@@ -267,4 +270,5 @@ footer nav a{color:var(--text)}
 .imp-list{display:grid;gap:8px}
 .imp-row{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center}
 .imp-btn{justify-content:flex-start;min-width:0;overflow:hidden;text-overflow:ellipsis}
-.imp-row .btn-sm{height:48px}
+.imp-get{width:48px;padding:0}
+.auto-status{padding:12px 16px;border-radius:var(--r-md);background:var(--blue-soft);color:var(--blue-ink);font-weight:600;margin:0 0 16px}

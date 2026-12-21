@@ -87,6 +87,38 @@
   if (subSeg) subSeg.addEventListener("click", () => setTimeout(buildLinks, 0));
   buildLinks();
 
+  /* auto import: Android tries apps one by one via intent fallback, iOS tries Happ once */
+  const autoImport = () => {
+    const q = new URLSearchParams(location.search);
+    const mode = q.get("auto");
+    const st = $("#auto-status");
+    if (!mode || !T.autoChain || !st) return;
+    const list = q.get("list") || "verified";
+    $(`#sub-seg button[data-key="${list}"]`)?.click();
+    const url = T.lists[list];
+    const ua = navigator.userAgent;
+    const android = /Android/i.test(ua), ios = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+    const done = () => { st.hidden = false; st.textContent = st.dataset.notfound; history.replaceState(null, "", location.pathname); };
+    if (mode === "done") { done(); return; }
+    const link = (app) => T.deeplinks[app].replace("{u}", url).replace("{e}", encodeURIComponent(url)).replace("{n}", encodeURIComponent(T.subName));
+    if (android) {
+      const chain = T.autoChain.android, i = parseInt(q.get("step") || "0", 10);
+      if (i >= chain.length) { done(); return; }
+      st.hidden = false; st.textContent = st.dataset.trying;
+      const next = `${location.origin}${location.pathname}?auto=${i + 1 < chain.length ? "1" : "done"}&step=${i + 1}&list=${list}`;
+      const deep = link(chain[i]).split("#")[0];
+      const cut = deep.indexOf("://"), scheme = deep.slice(0, cut), rest = deep.slice(cut + 3);
+      window.__autoTarget = `intent://${rest}#Intent;scheme=${scheme};S.browser_fallback_url=${encodeURIComponent(next)};end`;
+      location.replace(window.__autoTarget);
+    } else if (ios) {
+      st.hidden = false; st.textContent = st.dataset.trying;
+      const t = setTimeout(done, 1600);
+      document.addEventListener("visibilitychange", () => { if (document.hidden) clearTimeout(t); }, { once: true });
+      window.__autoTarget = link(T.autoChain.ios[0]);
+      location.href = window.__autoTarget;
+    }
+  };
+
   /* clients by device */
   const devSeg = $("#dev-seg");
   if (devSeg) {
@@ -95,6 +127,7 @@
     const dev = /Android/i.test(ua) ? "android" : /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1) ? "ios" : /Windows/i.test(ua) ? "windows" : /Macintosh/i.test(ua) ? "macos" : "";
     if (dev) $(`button[data-key="${dev}"]`, devSeg)?.click();
   }
+  autoImport();
 
   /* servers catalog – loaded only on request */
   const box = $("#servers-box");
