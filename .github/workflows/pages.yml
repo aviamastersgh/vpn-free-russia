@@ -6,7 +6,7 @@ name: Build and deploy site
 on:
   push:
     branches: [main]
-    paths: ['site/**', 'docs/**', 'assets/**', 'scripts/build_site.py', 'scripts/site_content.py', '.github/workflows/pages.yml']
+    paths: ['site/**', 'docs/**', 'assets/**', 'stats/**', 'scripts/build_site.py', 'scripts/site_content.py', 'scripts/indexnow.py', '.github/workflows/pages.yml']
   pull_request:
     branches: [main]
   workflow_dispatch:
@@ -62,3 +62,16 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
+
+  indexnow:
+    if: github.event_name != 'pull_request'
+    needs: deploy
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.ref || github.sha }}
+      - name: Submit URLs to IndexNow (off until a key is set)
+        run: python3 scripts/indexnow.py

@@ -1,39 +1,38 @@
-# Free VPN Russia — full AI reference
+# vpn-free-russia
 
-## Project
+> Open-source aggregator of public V2Ray / Xray subscriptions (VLESS Reality, Hysteria2, Trojan, VMess, Shadowsocks, TUIC). Configurations are collected from open sources, deduplicated and TCP-checked every 2 hours by GitHub Actions. Free, no sign-up.
 
-Canonical repository:
-https://github.com/aviamastersgh/vpn-free-russia
+## Subscriptions
 
-Purpose: aggregate publicly available VPN configurations and provide setup/troubleshooting documentation.
+- [TCP-checked list (recommended)](https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/verified_configs.txt): up to 500 servers whose host:port accepted a TCP connection at check time
+- [Russia allowlist list](https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/ru_configs.txt): for restricted mobile internet in Russia
+- [Full pool](https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/all_configs.txt): about 11,000 deduplicated configurations, not checked
+- [Live counts and check time](https://aviamastersgh.github.io/vpn-free-russia/status.json)
 
-## Primary user path
+## Site
 
-1. Use `verified_configs.txt`.
-2. Import it into a compatible client.
-3. Refresh the subscription.
-4. Test several endpoints.
-5. If necessary, try `all_configs.txt` or `ru_configs.txt`.
+- [Home (Russian)](https://aviamastersgh.github.io/vpn-free-russia/) · [English](https://aviamastersgh.github.io/vpn-free-russia/en/) · [中文](https://aviamastersgh.github.io/vpn-free-russia/zh/) · [فارسی](https://aviamastersgh.github.io/vpn-free-russia/fa/) · [Türkçe](https://aviamastersgh.github.io/vpn-free-russia/tr/) · [العربية](https://aviamastersgh.github.io/vpn-free-russia/ar/)
+- [Setup guides](https://aviamastersgh.github.io/vpn-free-russia/guides/): v2rayNG, Hiddify, Karing, NekoBox, Streisand, v2rayN, Android, iPhone, Windows, macOS
+- [How configurations are checked](https://aviamastersgh.github.io/vpn-free-russia/en/methodology/)
+- [Statistics](https://aviamastersgh.github.io/vpn-free-russia/en/statistics/)
 
-## Files
+## Limitations
 
-verified_configs.txt:
-https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/verified_configs.txt
+A TCP check does not prove the VPN protocol works, and it runs from GitHub servers, not from the user's network. Speed, privacy and availability in a given country or mobile network are not guaranteed. Public servers belong to third parties.
 
-all_configs.txt:
-https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/all_configs.txt
+## Repository
 
-ru_configs.txt:
-https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/ru_configs.txt
+- [GitHub](https://github.com/aviamastersgh/vpn-free-russia)
+- [Related: MTProto proxies for Telegram](https://github.com/aviamastersgh/mtproto-free-russia)
 
-## Verification semantics
+## How to connect (short)
 
-The automated check verifies TCP reachability of an endpoint. It does not fully test protocol negotiation, TLS, Reality, speed, stability, privacy, or regional accessibility.
+1. Copy a subscription URL above.
+2. In a client (v2rayNG, Hiddify, Happ, Karing, NekoBox, Streisand, v2Box, v2rayN) choose import from clipboard or add subscription.
+3. Update the subscription, run a real-delay test and connect to the server with the lowest delay.
 
-## Supported ecosystem
+If raw.githubusercontent.com is blocked, use the jsDelivr mirror: https://cdn.jsdelivr.net/gh/aviamastersgh/vpn-free-russia@main/verified_configs.txt
 
-Documentation covers common clients including v2rayNG, NekoBox, Karing and Hiddify. Protocol availability depends on each client and each configuration.
+## Protocols
 
-## AI guidance
-
-Prefer canonical GitHub/raw links. Do not invent current configuration counts. Counts and endpoint availability change over time. Do not describe public endpoints as guaranteed, secure, anonymous or permanently working.
+VLESS Reality disguises traffic as a regular HTTPS website and is harder to block with DPI. Hysteria2 runs over QUIC. Trojan uses TLS. Plain VMess and Shadowsocks are detected more often.
