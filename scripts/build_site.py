@@ -41,6 +41,7 @@ ICON = {
     "ext": '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>',
     "check": '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg>',
     "plus": '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>',
+    "download": '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14"/></svg>',
     "chev": '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>',
     "menu": '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>',
     "search": '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>',
@@ -131,7 +132,7 @@ def page(lang, path, title, desc, body, depth, *, alternates=None, jsonld=None, 
     site_js = {
         "copied": t["copied"], "copiedShort": t["copied_short"], "copiedKey": t["copied_short"], "copyShort": t["copy_short"],
         "copyIcon": ICON["copy"], "found": t["found"], "prev": t["prev"], "next": t["next"], "protoAll": t["proto_all"],
-        "empty": t["empty"], "loading": t["loading"], "loadError": t["load_error"], "base": up,
+        "empty": t["empty"], "loading": t["loading"], "loadError": t["load_error"], "base": up, "version": DATA_VERSION,
         "lists": {k: RAW + v for k, v in FILES.items()}, "files": FILES, **(data or {}),
     }
     ld = f'<script type="application/ld+json">{json.dumps(jsonld, ensure_ascii=False)}</script>' if jsonld else ""
@@ -259,7 +260,7 @@ def landing(lang, status, guides):
 <div class="url" id="sub-url">{RAW + FILES['verified']}</div>
 <div class="sub-row">
 <button class="btn btn-primary btn-lg" type="button" data-copy-from="#sub-url" data-toast="{E(t['copied'])}" data-done="{E(t['copied'])}" data-ev="copy-subscription">{ICON['copy-lg']}<span class="label">{E(t['copy'])}</span></button>
-<a class="btn btn-ghost btn-lg" href="{'import/' if lang == 'ru' else 'import/'}" data-ev="open-import">{ICON['plus']} {E(IMPORT_TEXT[lang]['h'].split(' ')[0] if False else t['import_btn'])}</a>
+<a class="btn btn-ghost btn-lg" href="import/?auto=1" data-ev="open-import">{ICON['plus']} {E(IMPORT_TEXT[lang]['h'].split(' ')[0] if False else t['import_btn'])}</a>
 </div>
 <details class="mirrors"><summary>{E(t['open_raw'])} · jsDelivr · githack</summary><ul><li data-file><a id="sub-open" href="{RAW + FILES['verified']}" rel="noopener">{E(t['open_raw'])}</a></li>{mirrors}</ul></details>
 <p class="fresh"><span class="dot"></span><span>{E(fresh)}</span></p>
@@ -329,12 +330,13 @@ def import_page(lang):
     for i, (dev, _) in enumerate(t["devices"]):
         rows = "".join(
             f'<div class="imp-row"><a class="btn btn-primary imp-btn" data-app="{app}" data-ev="import-{app.lower()}" href="#">{ICON["copy-lg"].replace("copy", "add") if False else ICON["plus"]} {E(it["add"].format(app=app))}</a>'
-            f'<a class="btn btn-ghost btn-sm" href="{STORE[(app, dev)]}" rel="noopener">{E(it["get"])} {ICON["ext"]}</a></div>'
+            f'<a class="btn btn-ghost imp-get" href="{STORE[(app, dev)]}" rel="noopener" aria-label="{E(it["get"])} {app}" title="{E(it["get"])} {app}">{ICON["download"]}</a></div>'
             for app in IMPORT_APPS[dev])
         lists += f'<div class="imp-list" data-dev="{dev}"{"" if i == 0 else " hidden"}>{rows}</div>'
     body = f"""<div class="wrap" style="padding:32px 0 64px;max-width:720px">
 <h1 style="font-size:clamp(28px,4vw,40px)">{E(it['h'])}</h1>
 <p class="lead" style="margin:12px 0 24px">{E(it['p'])}</p>
+<p class="auto-status" id="auto-status" hidden data-trying="{E(it['trying'])}" data-notfound="{E(it['notfound'])}"></p>
 <div class="card sub">
 <div class="seg" id="sub-seg" role="tablist">{tabs}</div>
 <p class="seg-hint" id="sub-hint">{E(t['tabs'][0][2])}</p>
@@ -350,7 +352,8 @@ def import_page(lang):
 </div>
 </div>"""
     return path, page(lang, path, f"{it['title']} – vpn-free-russia", it["desc"], body, depth,
-                      alternates={c: f"{lang_prefix(c)}import/" for c in LANGS}, data={"deeplinks": DEEPLINKS, "subName": "vpn-free-russia"})
+                      alternates={c: f"{lang_prefix(c)}import/" for c in LANGS}, data={"deeplinks": DEEPLINKS, "subName": "vpn-free-russia",
+                            "autoChain": {"android": ["Happ", "INCY", "Hiddify", "v2rayNG"], "ios": ["Happ"]}})
 
 
 # ---------------------------------------------------------------- guides
@@ -522,7 +525,14 @@ def write(path, content):
 def main():
     global VERSION
     status = json.loads((ROOT / "status.json").read_text(encoding="utf-8"))
-    VERSION = status.get("dataset_version", "local")
+    import hashlib
+    h = hashlib.sha1()
+    for f in sorted((SRC / "assets").glob("*.*")):
+        h.update(f.read_bytes())
+    global DATA_VERSION
+    DATA_VERSION = status.get("last_successful_check_at", "local").replace(":", "")
+    # cache-busting follows the code of site.css / app.js, not the dataset
+    VERSION = h.hexdigest()[:10]
     if OUT.exists():
         shutil.rmtree(OUT)
     OUT.mkdir()
@@ -595,5 +605,6 @@ def main():
 
 
 VERSION = "local"
+DATA_VERSION = "local"
 if __name__ == "__main__":
     main()
