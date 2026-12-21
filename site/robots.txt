@@ -1,4 +1,20 @@
+# Note: crawlers read robots.txt only from the host root (aviamastersgh.github.io/robots.txt).
+# This copy documents the intended policy and the sitemap location.
 User-agent: *
 Allow: /
+
+# AI search: allowed
+User-agent: OAI-SearchBot
+Allow: /
+User-agent: PerplexityBot
+Allow: /
+
+# AI training: not allowed
+User-agent: GPTBot
+Disallow: /
+User-agent: Google-Extended
+Disallow: /
+User-agent: CCBot
+Disallow: /
 
 Sitemap: https://aviamastersgh.github.io/vpn-free-russia/sitemap.xml
