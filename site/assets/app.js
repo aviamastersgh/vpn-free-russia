@@ -93,7 +93,7 @@
     const mode = q.get("auto");
     const st = $("#auto-status");
     if (!mode || !T.autoChain || !st) return;
-    const list = q.get("list") || "verified";
+    const list = q.get("list") || "ru";
     $(`#sub-seg button[data-key="${list}"]`)?.click();
     const url = T.lists[list];
     const ua = navigator.userAgent;
@@ -180,7 +180,7 @@
     }
   };
 
-  let currentList = "verified";
+  let currentList = "ru";
   const load = async (key) => {
     currentList = key;
     $(".servers-start", box).hidden = true; $(".servers-body", box).hidden = false;

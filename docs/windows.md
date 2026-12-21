@@ -13,7 +13,7 @@ The repository provides public configurations compatible with clients based on X
 ## Subscription URL
 
 ```text
-https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/verified_configs.txt
+https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/ru_configs.txt
 ```
 
 ## Basic procedure
@@ -41,7 +41,7 @@ See [Troubleshooting](troubleshooting.md).
 
 <!-- CTA:START -->
 <p align="center">
-  <a href="https://aviamastersgh.github.io/vpn-free-russia/en/import/?auto=1&list=all"><img src="../assets/buttons/free-en.svg" alt=" Get free VPN configs" height="76"></a>
+  <a href="https://aviamastersgh.github.io/vpn-free-russia/en/import/?auto=1&list=ru"><img src="../assets/buttons/free-en.svg" alt=" Get free VPN configs" height="76"></a>
   <a href="https://aviamastersgh.github.io/vpn-free-russia/en/star/"><img src="../assets/buttons/star-en.svg" alt=" Support the project" height="76"></a>
 </p>
 <!-- CTA:END -->
