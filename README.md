@@ -19,7 +19,7 @@
 **Бесплатные рабочие VPN-конфиги и VPN-подписки для России: VLESS Reality, Hysteria2, Trojan, VMess, Shadowsocks и TUIC.**
 
 <p>
-  <a href="https://aviamastersgh.github.io/vpn-free-russia/import/?auto=1"><img src="assets/buttons/free-ru.svg" alt="Бесплатные VPN-ключи – регулярное обновление подписки" height="76"></a>
+  <a href="https://aviamastersgh.github.io/vpn-free-russia/import/?auto=1&list=all"><img src="assets/buttons/free-ru.svg" alt="Бесплатные VPN-ключи – регулярное обновление подписки" height="76"></a>
   <a href="https://t.me/NosokVPNBot?start=partner_8655864538"><img src="assets/buttons/stable-ru.svg" alt="Устали менять серверы? Попробуйте стабильный VPN бесплатно" height="76"></a>
 </p>
 
@@ -1143,7 +1143,7 @@ ru_configs.txt
 Нужен прокси только для Telegram – [MTProto-прокси в mtproto-free-russia](https://github.com/aviamastersgh/mtproto-free-russia).
 
 <p>
-  <a href="https://aviamastersgh.github.io/vpn-free-russia/import/?auto=1"><img src="assets/buttons/free-sm-ru.svg" alt="Бесплатные VPN-ключи" height="44"></a>
+  <a href="https://aviamastersgh.github.io/vpn-free-russia/import/?auto=1&list=all"><img src="assets/buttons/free-sm-ru.svg" alt="Бесплатные VPN-ключи" height="44"></a>
   <a href="https://aviamastersgh.github.io/vpn-free-russia/star/"><img src="assets/buttons/star-sm-ru.svg" alt=" Поставить звезду" height="44"></a>
   <a href="https://aviamastersgh.github.io/vpn-free-russia/"><img src="assets/buttons/site-ru.svg" alt=" Сайт проекта" height="44"></a>
   <a href="docs/README.md"><img src="assets/buttons/docs-ru.svg" alt=" Все инструкции" height="44"></a>

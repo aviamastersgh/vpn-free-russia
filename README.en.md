@@ -19,7 +19,7 @@
 **Free public V2Ray / Xray subscriptions: VLESS Reality, Hysteria2, Trojan, VMess, Shadowsocks and TUIC — collected from open sources, deduplicated and TCP-checked every ~2 hours.**
 
 <p>
-<a href="https://aviamastersgh.github.io/vpn-free-russia/en/import/?auto=1"><img src="assets/buttons/free-en.svg" alt="Get free VPN configs — No sign-up, no payment" height="76"></a>
+<a href="https://aviamastersgh.github.io/vpn-free-russia/en/import/?auto=1&list=all"><img src="assets/buttons/free-en.svg" alt="Get free VPN configs — No sign-up, no payment" height="76"></a>
 <a href="https://aviamastersgh.github.io/vpn-free-russia/en/star/"><img src="assets/buttons/star-en.svg" alt=" Support the project — Free for you, important for us" height="76"></a>
 </p>
 
