@@ -1,4 +1,12 @@
-# Бесплатный VPN для России — инструкции и публичные конфигурации
+<!-- NAV:START -->
+<p align="center">
+  <a href="../README.md"><img src="../assets/buttons/back-ru.svg" alt="← На главную" height="44"></a>
+  <a href="../docs/README.md"><img src="../assets/buttons/docs-ru.svg" alt=" Все инструкции" height="44"></a>
+  <a href="https://aviamastersgh.github.io/vpn-free-russia/"><img src="../assets/buttons/site-ru.svg" alt=" Сайт проекта" height="44"></a>
+</p>
+<!-- NAV:END -->
+
+# Бесплатный VPN для России – инструкции и публичные конфигурации
 
 Этот проект собирает и регулярно обновляет публичные VPN-конфигурации для пользователей в России.
 
@@ -56,13 +64,24 @@ https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/ru_configs.
 
 ## Языки
 
-- [🇷🇺 Русский](../README.md)
-- [🇬🇧 English](../README.en.md)
-- [🇨🇳 中文](../README.zh.md)
-- [🇸🇦 العربية](../README.ar.md)
+- [Русский](../README.md)
+- [English](../README.en.md)
+- [中文](../README.zh.md)
+- [العربية](../README.ar.md)
 
 ## Важно
 
 Публичные VPN-конфигурации не гарантируют постоянную работоспособность.
 
 Список может меняться по мере появления, исчезновения или блокировки отдельных серверов.
+
+---
+
+<!-- CTA:START -->
+<p align="center">
+  <a href="https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/verified_configs.txt"><img src="../assets/buttons/free-ru.svg" alt=" Получить бесплатный VPN" height="76"></a>
+  <a href="https://t.me/NosokVPNBot?start=partner_8655864538"><img src="../assets/buttons/stable-ru.svg" alt=" Попробовать VPN бесплатно" height="76"></a>
+  <br>
+  <a href="https://github.com/aviamastersgh/vpn-free-russia/stargazers"><img src="../assets/buttons/star-sm-ru.svg" alt=" Поставить звезду" height="44"></a>
+</p>
+<!-- CTA:END -->

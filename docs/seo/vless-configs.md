@@ -1,3 +1,11 @@
+<!-- NAV:START -->
+<p align="center">
+  <a href="../../README.md"><img src="../../assets/buttons/back-ru.svg" alt="← На главную" height="44"></a>
+  <a href="../../docs/README.md"><img src="../../assets/buttons/docs-ru.svg" alt=" Все инструкции" height="44"></a>
+  <a href="https://aviamastersgh.github.io/vpn-free-russia/"><img src="../../assets/buttons/site-ru.svg" alt=" Сайт проекта" height="44"></a>
+</p>
+<!-- NAV:END -->
+
 # VLESS конфигурации для России
 
 Репозиторий собирает публичные VLESS-конфигурации, включая варианты с Reality.
@@ -9,3 +17,14 @@ https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/verified_co
 Если сервер не подключается, обновите подписку и попробуйте другой.
 
 TCP-проверка не является полноценным тестом VLESS или Reality handshake.
+
+---
+
+<!-- CTA:START -->
+<p align="center">
+  <a href="https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/verified_configs.txt"><img src="../../assets/buttons/free-ru.svg" alt=" Получить бесплатный VPN" height="76"></a>
+  <a href="https://t.me/NosokVPNBot?start=partner_8655864538"><img src="../../assets/buttons/stable-ru.svg" alt=" Попробовать VPN бесплатно" height="76"></a>
+  <br>
+  <a href="https://github.com/aviamastersgh/vpn-free-russia/stargazers"><img src="../../assets/buttons/star-sm-ru.svg" alt=" Поставить звезду" height="44"></a>
+</p>
+<!-- CTA:END -->

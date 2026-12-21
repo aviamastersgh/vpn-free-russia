@@ -1,4 +1,4 @@
-# GitHub Discussions — suggested topics
+# GitHub Discussions – suggested topics
 
 Suggested useful discussion topics for the repository:
 

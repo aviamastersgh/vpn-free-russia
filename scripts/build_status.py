@@ -99,6 +99,96 @@ def badge(label, value, color, path, title=None):
     path.write_text(svg, encoding="utf-8")
 
 
+THEMES = {
+    "light": dict(bg="#f6f8fa", border="#d0d7de", text="#1f2328", muted="#59636e",
+                  sbg="#fff8e1", sborder="#f0c36d", stext="#7a4b00"),
+    "dark": dict(bg="#161b22", border="#30363d", text="#e6edf3", muted="#9198a1",
+                 sbg="#2b2210", sborder="#7a5a1a", stext="#f5c451"),
+}
+FONT = "Segoe UI,Helvetica,Arial,sans-serif"
+
+
+def fmt(n):
+    return f"{n:,}".replace(",", "\u202f") if isinstance(n, int) else "—"
+
+
+LOCALES = {
+    # tz, time label, labels (pool, tcp, ru, updated), stars text, stars tail, rtl, digits
+    "ru": ("Europe/Moscow", "МСК", ("конфигов в пуле", "прошли TCP-проверку", "для белых списков РФ", "последнее обновление"),
+           "{n} звёзд на GitHub", "Поставь свою, чтобы проект находили", False, None),
+    "en": ("UTC", "UTC", ("configs in pool", "passed TCP check", "RU allowlist configs", "last update"),
+           "{n} stars on GitHub", "Add yours so others can find it", False, None),
+    "zh": ("Asia/Shanghai", "北京", ("节点总数", "通过 TCP 检测", "俄罗斯白名单节点", "最后更新"),
+           "GitHub 上 {n} 颗星", "点个 Star，帮助更多人找到", False, None),
+    "fa": ("Asia/Tehran", "تهران", ("کانفیگ در مجموعه", "تست TCP موفق", "کانفیگ لیست سفید روسیه", "آخرین به‌روزرسانی"),
+           "{n} ستاره در GitHub", "ستاره بدهید تا دیگران هم پیدا کنند", True, "۰۱۲۳۴۵۶۷۸۹"),
+    "tr": ("Europe/Istanbul", "TSİ", ("havuzdaki yapılandırma", "TCP kontrolünü geçti", "RU beyaz liste", "son güncelleme"),
+           "GitHub'da {n} yıldız", "Sen de ver, başkaları da bulsun", False, None),
+    "ar": ("Asia/Riyadh", "مكة", ("إعداد في المجموعة", "اجتازت فحص TCP", "قائمة روسيا البيضاء", "آخر تحديث"),
+           "{n} نجمة على GitHub", "أضف نجمتك ليجده الآخرون", True, None),
+}
+
+
+def localize_digits(text, digits):
+    return text.translate(str.maketrans("0123456789", digits)) if digits else text
+
+
+def stats_card(path, items, theme, rtl=False):
+    """Quiet 4-column stats card: readable, but never louder than the CTA."""
+    t = THEMES[theme]
+    col, h = 180, 62
+    w = col * len(items)
+    if rtl:
+        items = list(reversed(items))
+    d = ' direction="rtl"' if rtl else ""
+    cells = []
+    for i, (value, label) in enumerate(items):
+        x = i * col + col / 2
+        sep = (f'<line x1="{i*col}" y1="14" x2="{i*col}" y2="{h-14}" stroke="{t['border']}"/>' if i else "")
+        cells.append(f"""{sep}
+<text x="{x}" y="30" text-anchor="middle"{d} fill="{t['text']}" font-family="{FONT}" font-size="17" font-weight="700">{escape(value)}</text>
+<text x="{x}" y="48" text-anchor="middle"{d} fill="{t['muted']}" font-family="{FONT}" font-size="11.5">{escape(label)}</text>""")
+    svg = f"""<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="{escape(' · '.join(v+' '+l for v,l in items))}">
+<rect x=".5" y=".5" width="{w-1}" height="{h-1}" rx="12" fill="{t['bg']}" stroke="{t['border']}"/>
+{''.join(cells)}
+</svg>
+"""
+    path.write_text(svg, encoding="utf-8")
+
+
+def stars_pill(path, label, tail, theme, rtl=False):
+    t = THEMES[theme]
+    w, h = 480, 40
+    star = f'<path transform="translate({w-24 if rtl else 24} 20) scale(.62)" d="M0 -15l4.6 9.4 10.4 1.5-7.5 7.3 1.8 10.3L0 8.6l-9.3 4.9 1.8-10.3-7.5-7.3 10.4-1.5z" fill="#f5a524"/>'
+    if rtl:
+        a = f'<text x="{w-42}" y="25" direction="rtl" text-anchor="start" fill="{t["stext"]}" font-family="{FONT}" font-size="14.5" font-weight="700">{escape(label)}</text>'
+        b = f'<text x="18" y="25" direction="rtl" text-anchor="end" fill="{t["muted"]}" font-family="{FONT}" font-size="12.5">{escape(tail)}</text>'
+    else:
+        a = f'<text x="42" y="25" fill="{t["stext"]}" font-family="{FONT}" font-size="14.5" font-weight="700">{escape(label)}</text>'
+        b = f'<text x="{w-18}" y="25" text-anchor="end" fill="{t["muted"]}" font-family="{FONT}" font-size="12.5">{escape(tail)}</text>'
+    svg = f"""<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="{escape(label)}">
+<rect x="1" y="1" width="{w-2}" height="{h-2}" rx="20" fill="{t['sbg']}" stroke="{t['sborder']}" stroke-width="1.5"/>
+{star}
+{a}
+{b}
+</svg>
+"""
+    path.write_text(svg, encoding="utf-8")
+
+
+def localized_cards(counts, stars, now):
+    from zoneinfo import ZoneInfo
+    for code, (tz, tzlabel, labels, s_label, s_tail, rtl, digits) in LOCALES.items():
+        local = now.astimezone(ZoneInfo(tz))
+        upd = localize_digits(local.strftime("%d.%m %H:%M") + " " + tzlabel, digits)
+        vals = [localize_digits(fmt(counts[k]), digits) for k in ("all", "tcp_reachable", "ru")]
+        items = list(zip(vals + [upd], labels))
+        n = localize_digits(fmt(stars), digits) if stars is not None else "★"
+        for theme in THEMES:
+            stats_card(BADGES / f"stats-{code}-{theme}.svg", items, theme, rtl)
+            stars_pill(BADGES / f"stars-{code}-{theme}.svg", s_label.format(n=n), s_tail, theme, rtl)
+
+
 def main():
     previous = {}
     if STATUS.exists():
@@ -137,19 +227,12 @@ def main():
     STATUS.write_text(json.dumps(status, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
     BADGES.mkdir(parents=True, exist_ok=True)
-    stamp = now.strftime("%Y-%m-%d %H:%M UTC")
-    badge("Все конфиги", counts["all"], "#4C8BF5", BADGES / "all-ru.svg")
-    badge("Проверенные", counts["tcp_reachable"], "#2ea44f", BADGES / "verified-ru.svg",
-          "Прошли TCP-проверку на момент обновления")
-    badge("RU обход", counts["ru"], "#2ea44f", BADGES / "ru-ru.svg")
-    badge("Обновлено", stamp, "#f97316", BADGES / "updated-ru.svg")
-    badge("All configs", counts["all"], "#4C8BF5", BADGES / "all-en.svg")
-    badge("TCP-checked", counts["tcp_reachable"], "#2ea44f", BADGES / "verified-en.svg")
-    badge("Updated", stamp, "#f97316", BADGES / "updated-en.svg")
     stars = status["repo"].get("stars")
     forks = status["repo"].get("forks")
     badge("★ Stars", stars if stars is not None else "—", "#eab308", BADGES / "stars.svg")
     badge("Forks", forks if forks is not None else "—", "#3b82f6", BADGES / "forks.svg")
+
+    localized_cards(counts, stars, now)
 
     print(json.dumps({"counts": counts, "repo": status["repo"]}, ensure_ascii=False))
 

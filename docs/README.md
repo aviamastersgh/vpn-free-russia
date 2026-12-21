@@ -1,4 +1,11 @@
-# VPN Free Russia — Documentation
+<!-- NAV:START -->
+<p align="center">
+  <a href="../README.md"><img src="../assets/buttons/back-ru.svg" alt="← На главную" height="44"></a>
+  <a href="https://aviamastersgh.github.io/vpn-free-russia/"><img src="../assets/buttons/site-ru.svg" alt=" Сайт проекта" height="44"></a>
+</p>
+<!-- NAV:END -->
+
+# VPN Free Russia – Documentation
 
 Русскоязычная документация проекта находится в основном README.
 
@@ -37,13 +44,24 @@
 
 ## Languages
 
-- 🇷🇺 [Русский](../README.md)
-- 🇬🇧 [English](../README.en.md)
-- 🇨🇳 [中文](../README.zh.md)
-- 🇸🇦 [العربية](../README.ar.md)
+- [Русский](../README.md)
+- [English](../README.en.md)
+- [中文](../README.zh.md)
+- [العربية](../README.ar.md)
 
 ## Важно
 
 Публичные VPN-конфигурации не являются гарантированным сервисом. Сервер может перестать работать, быть перегружен, заблокирован или удалён.
 
 Документация помогает быстро обновить список и попробовать другой сервер.
+
+---
+
+<!-- CTA:START -->
+<p align="center">
+  <a href="https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/verified_configs.txt"><img src="../assets/buttons/free-ru.svg" alt=" Получить бесплатный VPN" height="76"></a>
+  <a href="https://t.me/NosokVPNBot?start=partner_8655864538"><img src="../assets/buttons/stable-ru.svg" alt=" Попробовать VPN бесплатно" height="76"></a>
+  <br>
+  <a href="https://github.com/aviamastersgh/vpn-free-russia/stargazers"><img src="../assets/buttons/star-sm-ru.svg" alt=" Поставить звезду" height="44"></a>
+</p>
+<!-- CTA:END -->
