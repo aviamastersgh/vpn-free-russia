@@ -1,42 +1,34 @@
 <p align="center">
-🇷🇺 <strong>Русский</strong>
+<strong>🇷🇺 Русский</strong>
 &nbsp; · &nbsp;
 <a href="README.en.md">🇬🇧 English</a>
 &nbsp; · &nbsp;
 <a href="README.zh.md">🇨🇳 中文</a>
+&nbsp; · &nbsp;
+<a href="README.fa.md">🇮🇷 فارسی</a>
+&nbsp; · &nbsp;
+<a href="README.tr.md">🇹🇷 Türkçe</a>
 &nbsp; · &nbsp;
 <a href="README.ar.md">🇸🇦 العربية</a>
 </p>
 
 <div align="center">
 
-# 🇷🇺 Бесплатный VPN для России — рабочие VPN-конфиги VLESS, Reality
+# 🇷🇺 Бесплатный VPN для России – рабочие VPN-конфиги VLESS, Reality
 
 **Бесплатные рабочие VPN-конфиги и VPN-подписки для России: VLESS Reality, Hysteria2, Trojan, VMess, Shadowsocks и TUIC.**
 
-Работают через совместимые клиенты: **v2rayNG, v2rayN, Karing, Hiddify, Happ, NekoBox, Streisand, v2Box** и другие клиенты на базе Xray / sing-box / совместимых ядер.
-
 <p>
-  <!-- STATS_START -->
-<a href="https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/all_configs.txt"><img src="https://img.shields.io/badge/Все_конфиги-11066-4C8BF5?style=for-the-badge&logo=server&logoColor=white" alt="All configs"/></a>
-<a href="https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/verified_configs.txt"><img src="https://img.shields.io/badge/Проверенные-500-2ea44f?style=for-the-badge&logo=checkmarx&logoColor=white" alt="Verified configs"/></a>
-<a href="https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/ru_configs.txt"><img src="https://img.shields.io/badge/RU_обход-46-2ea44f?style=for-the-badge&logo=checkmarx&logoColor=white" alt="RU configs"/></a>
-<img src="https://img.shields.io/badge/Обновлено-2026_12_21_13%3A52_UTC-f97316?style=for-the-badge&logo=clockify&logoColor=white" alt="Updated"/>
+  <a href="https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/verified_configs.txt"><img src="assets/buttons/free-ru.svg" alt=" Получить бесплатный VPN – без регистрации и оплаты" height="76"></a>
+  <a href="https://t.me/NosokVPNBot?start=partner_8655864538"><img src="assets/buttons/stable-ru.svg" alt=" Попробовать VPN бесплатно – для стабильного ежедневного подключения" height="76"></a>
+</p>
+
+<!-- STATS_START -->
+<p><a href="https://github.com/aviamastersgh/vpn-free-russia/stargazers"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badges/stars-ru-dark.svg?v=202612211450"><img src="assets/badges/stars-ru-light.svg?v=202612211450" alt="Звёзды на GitHub" height="40"></picture></a></p>
+<p><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badges/stats-ru-dark.svg?v=202612211450"><img src="assets/badges/stats-ru-light.svg?v=202612211450" alt="Конфигов: 11066 · TCP-проверку прошли: 500 · для белых списков РФ: 46 · обновляется автоматически" height="62"></picture></p>
 <!-- STATS_END -->
-</p>
 
-<p>
-  <a href="https://github.com/aviamastersgh/vpn-free-russia/stargazers"><img src="assets/badges/stars.svg" alt="GitHub Stars" height="28"></a>
-  <a href="https://github.com/aviamastersgh/vpn-free-russia/network/members"><img src="assets/badges/forks.svg" alt="GitHub Forks" height="28"></a>
-</p>
-
-<p>
-  <a href="https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/verified_configs.txt"><img src="assets/buttons/free-ru.svg" alt="⚡ Получить бесплатный VPN — без регистрации и оплаты" height="76"></a>
-  <a href="https://t.me/NosokVPNBot?start=partner_8655864538"><img src="assets/buttons/stable-ru.svg" alt="🚀 Попробовать VPN бесплатно — для стабильного ежедневного подключения" height="76"></a>
-</p>
-<p>
-  <a href="https://github.com/aviamastersgh/vpn-free-russia/stargazers"><img src="assets/buttons/star-ru.svg" alt="⭐ Поддержать проект — поставить звезду на GitHub" height="76"></a>
-</p>
+<sub>Работают через совместимые клиенты: **v2rayNG, v2rayN, Karing, Hiddify, Happ, NekoBox, Streisand, v2Box** и другие клиенты на базе Xray / sing-box / совместимых ядер.</sub>
 
 </div>
 
@@ -47,11 +39,9 @@
 Интернет и доступ к отдельным сайтам могут работать нестабильно. Поэтому **не откладывайте на потом**: сохраните эту страницу себе, добавьте репозиторий в закладки или сделайте Fork, чтобы у вас остался источник инструкций и ссылок.
 
 <p align="center">
-  <a href="https://github.com/aviamastersgh/vpn-free-russia/stargazers"><strong>⭐ Поставить Star</strong></a>
-  &nbsp; · &nbsp;
-  <a href="https://github.com/aviamastersgh/vpn-free-russia/fork"><strong>🍴 Сохранить через Fork</strong></a>
-  &nbsp; · &nbsp;
-  <a href="https://github.com/aviamastersgh/vpn-free-russia">🔖 Добавить в закладки</a>
+  <a href="https://github.com/aviamastersgh/vpn-free-russia/stargazers"><img src="assets/buttons/save-star-ru.svg" alt=" Поставить звезду – чтобы не потерять проект" height="60"></a>
+  <a href="https://github.com/aviamastersgh/vpn-free-russia/fork"><img src="assets/buttons/save-fork-ru.svg" alt=" Сохранить через Fork – своя копия на случай блокировки" height="60"></a>
+  <a href="https://github.com/aviamastersgh/vpn-free-russia"><img src="assets/buttons/save-bookmark-ru.svg" alt=" Добавить в закладки – ссылка всегда под рукой" height="60"></a>
 </p>
 
 **Почему стоит сохранить репозиторий заранее?**
@@ -62,13 +52,24 @@
 - чтобы быстро вернуться сюда после обновления сети или клиента;
 - чтобы поделиться источником с семьёй, друзьями или коллегами.
 
-> **⭐ Если репозиторий оказался полезен, поставьте Star.** Это помогает проекту получать больше внимания и не потеряться среди других VPN-репозиториев.
+> [!TIP]
+> **Если репозиторий оказался полезен, поставьте Star.** Это помогает проекту получать больше внимания и не потеряться среди других VPN-репозиториев.
 
-Спасибо всем, кто пользуется конфигами, сообщает о проблемах, делится репозиторием и помогает проекту становиться полезнее. ❤️
+Спасибо всем, кто пользуется конфигами, сообщает о проблемах, делится репозиторием и помогает проекту становиться полезнее. 
 
 ---
 
-## ⚡ Быстрый старт — бесплатный VPN за несколько минут
+## 🧭 Навигация
+
+<p align="center">
+<a href="#-быстрый-старт--бесплатный-vpn-за-несколько-минут">Быстрый старт</a> &nbsp;·&nbsp; <a href="#-какой-файл-нужен-именно-вам">Какой файл выбрать</a> &nbsp;·&nbsp; <a href="#-vpn-подписки">Подписки</a> &nbsp;·&nbsp; <a href="#vpn-для-россии-при-белых-списках--ru_configstxt">Белые списки</a><br>
+<a href="#-подробные-инструкции-по-подключению">Инструкции</a> &nbsp;·&nbsp; <a href="#-поддерживаемые-vpn-клиенты">Клиенты</a> &nbsp;·&nbsp; <a href="#-как-правильно-проверять-vpn-конфиги">Проверка конфигов</a> &nbsp;·&nbsp; <a href="#-протоколы">Протоколы</a><br>
+<a href="#-vpn-не-работает-в-россии--что-делать">Не работает</a> &nbsp;·&nbsp; <a href="#-если-github-недоступен">Зеркала</a> &nbsp;·&nbsp; <a href="#-faq">FAQ</a> &nbsp;·&nbsp; <a href="#-бесплатный-vpn-не-устраивает-по-стабильности">Стабильный VPN</a>
+</p>
+
+---
+
+## ⚡ Быстрый старт – бесплатный VPN за несколько минут
 
 ### Шаг 1. Скопируйте проверенную подписку
 
@@ -105,6 +106,7 @@ https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/verified_co
 
 Начните с серверов с низкой реальной задержкой и попробуйте несколько лучших результатов.
 
+> [!NOTE]
 > Публичные конфиги могут переставать работать или перегружаться. Если один сервер не подключается, это не означает, что весь список не работает.
 
 ---
@@ -119,19 +121,18 @@ https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/verified_co
 
 Конфигурации автоматически собираются, проверяются и обновляются. После добавления подписки в VPN-клиент проверьте несколько серверов через **Real Delay / Реальную задержку**.
 
+> [!WARNING]
 > Публичные VPN-серверы могут перегружаться или переставать работать. Если один сервер не подключается, попробуйте другой.
 
-### 🔒 Нужна стабильность без постоянного перебора серверов?
+### Нужна стабильность без постоянного перебора серверов?
 
 Если бесплатные публичные серверы часто перегружаются и вам нужен более стабильный вариант для ежедневного использования:
 
 <p align="center">
-  <a href="https://t.me/NosokVPNBot?start=partner_8655864538">
-    <img src="https://img.shields.io/badge/🚀%20Получить%20стабильный%20VPN%20→-2CA5E0?style=for-the-badge&logo=telegram&logoColor=white" alt="Получить стабильный VPN">
-  </a>
+  <a href="https://t.me/NosokVPNBot?start=partner_8655864538"><img src="assets/buttons/stable-md-ru.svg" alt=" Попробовать VPN бесплатно – пробный период в Telegram-боте" height="60"></a>
 </p>
 
-**[🚀 Получить стабильный VPN →](https://t.me/NosokVPNBot?start=partner_8655864538)**
+<p align="center"><sub><a href="https://t.me/NosokVPNBot?start=partner_8655864538">или откройте бота напрямую →</a></sub></p>
 
 ---
 
@@ -139,12 +140,14 @@ https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/verified_co
 
 | Ситуация | Рекомендуемый файл |
 |---|---|
-| 🆓 Нужен бесплатный VPN для обычного интернета | [`verified_configs.txt`](https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/verified_configs.txt) |
-| 📱 Мобильный интернет сильно ограничен | [`ru_configs.txt`](https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/ru_configs.txt) |
-| 🧪 Нужны все доступные варианты | [`all_configs.txt`](https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/all_configs.txt) |
-| 🔒 Нужна стабильность без постоянной смены публичных серверов | [Персональный стабильный VPN →](https://t.me/NosokVPNBot?start=partner_8655864538) |
+| Нужен бесплатный VPN для обычного интернета | [`verified_configs.txt`](https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/verified_configs.txt) |
+| Мобильный интернет сильно ограничен | [`ru_configs.txt`](https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/ru_configs.txt) |
+| Нужны все доступные варианты | [`all_configs.txt`](https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/all_configs.txt) |
+| Нужна стабильность без постоянной смены публичных серверов | [Персональный стабильный VPN →](https://t.me/NosokVPNBot?start=partner_8655864538) |
 
 ---
+
+<p align="right"><sub><a href="#-навигация">↑ к навигации</a></sub></p>
 
 # ⚡ VLESS Reality для России
 
@@ -162,9 +165,11 @@ https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/verified_co
 
 ---
 
+<p align="right"><sub><a href="#-навигация">↑ к навигации</a></sub></p>
+
 # 📂 VPN-подписки
 
-## ✅ `verified_configs.txt` — проверенные VPN-конфиги
+## `verified_configs.txt` – проверенные VPN-конфиги
 
 **Это файл, с которого рекомендуется начинать.**
 
@@ -197,7 +202,7 @@ https://cdn.jsdelivr.net/gh/aviamastersgh/vpn-free-russia@main/verified_configs.
 
 ---
 
-## 📦 `all_configs.txt` — все найденные конфиги
+## `all_configs.txt` – все найденные конфиги
 
 ```text
 https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/all_configs.txt
@@ -221,7 +226,7 @@ https://cdn.jsdelivr.net/gh/aviamastersgh/vpn-free-russia@main/all_configs.txt
 
 ---
 
-## 🇷🇺 VPN для России при белых списках — `ru_configs.txt`
+## VPN для России при белых списках – `ru_configs.txt`
 
 ```text
 https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/ru_configs.txt
@@ -243,15 +248,18 @@ https://raw.githack.com/aviamastersgh/vpn-free-russia/main/ru_configs.txt
 https://cdn.jsdelivr.net/gh/aviamastersgh/vpn-free-russia@main/ru_configs.txt
 ```
 
+> [!NOTE]
 > Не существует файла, который гарантированно будет работать у всех операторов и во всех регионах. Всегда проверяйте несколько конфигураций.
 
 ---
 
+<p align="right"><sub><a href="#-навигация">↑ к навигации</a></sub></p>
+
 # 📱 Подробные инструкции по подключению
 
-## 📱 Бесплатный VPN для Android — v2rayNG
+## Бесплатный VPN для Android – v2rayNG
 
-[v2rayNG — официальный репозиторий](https://github.com/2dust/v2rayNG/releases)
+[v2rayNG – официальный репозиторий](https://github.com/2dust/v2rayNG/releases)
 
 ### Вариант через подписку
 
@@ -285,9 +293,9 @@ https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/verified_co
 
 ---
 
-## 📱 Бесплатный VPN для Android — Karing
+## Бесплатный VPN для Android – Karing
 
-[Karing — релизы](https://github.com/KaringX/karing/releases)
+[Karing – релизы](https://github.com/KaringX/karing/releases)
 
 1. Установите Karing.
 2. Откройте добавление профиля.
@@ -309,9 +317,9 @@ Karing удобен, когда не хочется вручную переби�
 
 ---
 
-## 📱 Бесплатный VPN для Android — NekoBox
+## Бесплатный VPN для Android – NekoBox
 
-[NekoBoxForAndroid — релизы](https://github.com/MatsuriDayo/NekoBoxForAndroid/releases)
+[NekoBoxForAndroid – релизы](https://github.com/MatsuriDayo/NekoBoxForAndroid/releases)
 
 1. Установите NekoBox.
 2. Откройте **Профили**.
@@ -325,7 +333,7 @@ Karing удобен, когда не хочется вручную переби�
 
 ---
 
-## 🍎 Бесплатный VPN для iPhone / iPad — Karing
+## Бесплатный VPN для iPhone / iPad – Karing
 
 [Karing в App Store](https://apps.apple.com/us/app/karing/id6472431552)
 
@@ -340,7 +348,7 @@ Karing удобен, когда не хочется вручную переби�
 
 ---
 
-## 🍎 Бесплатный VPN для iPhone / iPad — Streisand
+## Бесплатный VPN для iPhone / iPad – Streisand
 
 [Streisand в App Store](https://apps.apple.com/us/app/streisand/id6450534064)
 
@@ -354,7 +362,7 @@ Karing удобен, когда не хочется вручную переби�
 
 ---
 
-## 🍎 Бесплатный VPN для iPhone / iPad — v2Box
+## Бесплатный VPN для iPhone / iPad – v2Box
 
 [v2Box в App Store](https://apps.apple.com/us/app/v2box-v2ray-client/id6446814690)
 
@@ -369,9 +377,9 @@ Karing удобен, когда не хочется вручную переби�
 
 ---
 
-## 🪟 Бесплатный VPN для Windows — v2rayN
+## Бесплатный VPN для Windows – v2rayN
 
-[v2rayN — релизы](https://github.com/2dust/v2rayN/releases)
+[v2rayN – релизы](https://github.com/2dust/v2rayN/releases)
 
 1. Скачайте актуальную версию v2rayN.
 2. Запустите клиент.
@@ -392,9 +400,9 @@ https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/verified_co
 
 ---
 
-## 🖥️ Бесплатный VPN для Windows / macOS / Linux — Karing
+## Бесплатный VPN для Windows / macOS / Linux – Karing
 
-[Karing — релизы](https://github.com/KaringX/karing/releases)
+[Karing – релизы](https://github.com/KaringX/karing/releases)
 
 1. Установите Karing.
 2. Создайте профиль.
@@ -405,6 +413,8 @@ https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/verified_co
 7. Используйте автоматический выбор или выберите сервер вручную.
 
 ---
+
+<p align="right"><sub><a href="#-навигация">↑ к навигации</a></sub></p>
 
 # 🖥️ Поддерживаемые VPN-клиенты
 
@@ -419,9 +429,12 @@ https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/verified_co
 | **Streisand** | iOS | [App Store](https://apps.apple.com/us/app/streisand/id6450534064) |
 | **v2Box** | iOS | [App Store](https://apps.apple.com/us/app/v2box-v2ray-client/id6446814690) |
 
+> [!NOTE]
 > В зависимости от версии клиента, устройства и настроек названия пунктов меню могут отличаться.
 
 ---
+
+<p align="right"><sub><a href="#-навигация">↑ к навигации</a></sub></p>
 
 # 🧪 Как правильно проверять VPN-конфиги
 
@@ -444,7 +457,7 @@ https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/verified_co
 
 Даже хороший публичный сервер не является гарантированно постоянным.
 
-Сегодня может работать один узел, завтра — другой.
+Сегодня может работать один узел, завтра – другой.
 
 Поэтому лучше иметь:
 
@@ -454,6 +467,8 @@ https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/verified_co
 - доступ к этому репозиторию через сохранённую страницу или Fork.
 
 ---
+
+<p align="right"><sub><a href="#-навигация">↑ к навигации</a></sub></p>
 
 # 🔄 Автоматические обновления
 
@@ -483,9 +498,11 @@ https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/verified_co
 - в течение следующих суток;
 - с одинаковой скоростью.
 
-Поэтому автоматическое обновление и несколько запасных конфигураций — нормальная часть работы с публичными VPN.
+Поэтому автоматическое обновление и несколько запасных конфигураций – нормальная часть работы с публичными VPN.
 
 ---
+
+<p align="right"><sub><a href="#-навигация">↑ к навигации</a></sub></p>
 
 # 📲 Настройте автообновление подписки
 
@@ -501,6 +518,8 @@ https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/verified_co
 Так у вас будет свежий список без необходимости каждый раз заново копировать конфиги вручную.
 
 ---
+
+<p align="right"><sub><a href="#-навигация">↑ к навигации</a></sub></p>
 
 # 🧩 Протоколы
 
@@ -534,11 +553,14 @@ https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/verified_co
 
 Современный протокол на базе QUIC.
 
+> [!TIP]
 > Не существует одного протокола, который будет лучшим абсолютно для всех пользователей. Проверяйте конкретные серверы и сочетание «протокол + клиент + сеть».
 
 ---
 
-# 🆘 VPN не работает в России — что делать
+<p align="right"><sub><a href="#-навигация">↑ к навигации</a></sub></p>
+
+# 🆘 VPN не работает в России – что делать
 
 Если **VPN не подключается**, подписка не обновляется или сервер перестал работать, не удаляйте репозиторий и не выбрасывайте старые ссылки сразу.
 
@@ -558,7 +580,7 @@ https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/verified_co
 
 ### 3. Проверить несколько серверов
 
-Один сервер может быть недоступен, второй — работать нормально.
+Один сервер может быть недоступен, второй – работать нормально.
 
 ### 4. Использовать Real Delay
 
@@ -598,7 +620,9 @@ https://cdn.jsdelivr.net/gh/aviamastersgh/vpn-free-russia@main/verified_configs.
 
 ---
 
-# 💬 Не работает? Напишите — попробуем разобраться
+<p align="right"><sub><a href="#-навигация">↑ к навигации</a></sub></p>
+
+# 💬 Не работает? Напишите – попробуем разобраться
 
 Проблемы с публичными VPN почти всегда зависят от сочетания:
 
@@ -622,15 +646,16 @@ https://cdn.jsdelivr.net/gh/aviamastersgh/vpn-free-russia@main/verified_configs.
 
 ### Где оставить проблему
 
-**[🐛 Создать Issue](https://github.com/aviamastersgh/vpn-free-russia/issues/new)**
-
-или
-
-**[💬 Открыть Discussions](https://github.com/aviamastersgh/vpn-free-russia/discussions)**
+<p align="center">
+  <a href="https://github.com/aviamastersgh/vpn-free-russia/issues/new"><img src="assets/buttons/issue-ru.svg" alt=" Создать Issue – опишите проблему" height="60"></a>
+  <a href="https://github.com/aviamastersgh/vpn-free-russia/discussions"><img src="assets/buttons/discuss-ru.svg" alt=" Открыть Discussions – вопросы, советы и идеи" height="60"></a>
+</p>
 
 Чем подробнее описание, тем проще понять, что произошло.
 
 ---
+
+<p align="right"><sub><a href="#-навигация">↑ к навигации</a></sub></p>
 
 # ❤️ Отзывы пользователей
 
@@ -638,29 +663,33 @@ https://cdn.jsdelivr.net/gh/aviamastersgh/vpn-free-russia@main/verified_configs.
 
 Если вам удалось подключиться, напишите:
 
-> ✅ Работает  
-> Устройство: Android  
-> Клиент: v2rayNG  
-> Сеть: мобильная  
-> Регион: ...  
+> Работает 
+> Устройство: Android 
+> Клиент: v2rayNG 
+> Сеть: мобильная 
+> Регион: ... 
 > Использовал: `verified_configs.txt`
 
 Если не удалось:
 
-> ❌ Не работает  
-> Устройство: iPhone  
-> Клиент: Karing  
-> Сеть: мобильная  
-> Ошибка: ...  
+> Не работает 
+> Устройство: iPhone 
+> Клиент: Karing 
+> Сеть: мобильная 
+> Ошибка: ... 
 > Пробовал: `verified_configs.txt` + `ru_configs.txt`
 
 Такие сообщения помогают понимать реальные проблемы пользователей и улучшать инструкции.
 
-**[💬 Оставить отзыв или задать вопрос →](https://github.com/aviamastersgh/vpn-free-russia/discussions)**
+<p align="center">
+  <a href="https://github.com/aviamastersgh/vpn-free-russia/discussions"><img src="assets/buttons/review-ru.svg" alt=" Оставить отзыв или задать вопрос" height="60"></a>
+</p>
 
 ---
 
-# ⭐ Если репозиторий помог — сохраните и поставьте Star
+<p align="right"><sub><a href="#-навигация">↑ к навигации</a></sub></p>
+
+# ⭐ Если репозиторий помог – сохраните и поставьте Star
 
 Это действительно важно.
 
@@ -668,21 +697,24 @@ https://cdn.jsdelivr.net/gh/aviamastersgh/vpn-free-russia@main/verified_configs.
 
 ### Пожалуйста, сделайте хотя бы одно:
 
-⭐ [Поставьте Star](https://github.com/aviamastersgh/vpn-free-russia/stargazers)
+ [Поставьте Star](https://github.com/aviamastersgh/vpn-free-russia/stargazers)
 
-🍴 [Сделайте Fork](https://github.com/aviamastersgh/vpn-free-russia/fork)
+ [Сделайте Fork](https://github.com/aviamastersgh/vpn-free-russia/fork)
 
-🔖 Сохраните страницу в закладки
+ Сохраните страницу в закладки
 
-📤 Отправьте ссылку человеку, которому может понадобиться бесплатный VPN
+ Отправьте ссылку человеку, которому может понадобиться бесплатный VPN
 
-> **Спасибо каждому, кто уже поставил Star, сохранил репозиторий или поделился им. ❤️**
+> [!TIP]
+> **Спасибо каждому, кто уже поставил Star, сохранил репозиторий или поделился им. **
 
 ---
 
+<p align="right"><sub><a href="#-навигация">↑ к навигации</a></sub></p>
+
 # 🔒 Бесплатный VPN не устраивает по стабильности?
 
-Бесплатные публичные конфиги — это хороший способ подключиться без оплаты, но здесь есть естественное ограничение:
+Бесплатные публичные конфиги – это хороший способ подключиться без оплаты, но здесь есть естественное ограничение:
 
 **публичный сервер общий для многих пользователей.**
 
@@ -706,16 +738,16 @@ https://cdn.jsdelivr.net/gh/aviamastersgh/vpn-free-russia@main/verified_configs.
 - самостоятельно разбираться с каждым нерабочим узлом.
 
 <p align="center">
-  <a href="https://t.me/NosokVPNBot?start=partner_8655864538">
-    <img src="https://img.shields.io/badge/🚀%20Получить%20стабильный%20VPN%20→-2CA5E0?style=for-the-badge&logo=telegram&logoColor=white" alt="Получить стабильный VPN">
-  </a>
+  <a href="https://t.me/NosokVPNBot?start=partner_8655864538"><img src="assets/buttons/stable-md-ru.svg" alt=" Попробовать VPN бесплатно – пробный период в Telegram-боте" height="60"></a>
 </p>
 
-**[Открыть @NosokVPNBot →](https://t.me/NosokVPNBot?start=partner_8655864538)**
+<p align="center"><sub><a href="https://t.me/NosokVPNBot?start=partner_8655864538">Открыть @NosokVPNBot →</a></sub></p>
 
 Актуальные тарифы, условия и параметры подключения доступны непосредственно в Telegram-боте.
 
 ---
+
+<p align="right"><sub><a href="#-навигация">↑ к навигации</a></sub></p>
 
 # 🌐 Если GitHub недоступен
 
@@ -751,9 +783,12 @@ https://raw.githack.com/aviamastersgh/vpn-free-russia/main/ru_configs.txt
 https://cdn.jsdelivr.net/gh/aviamastersgh/vpn-free-russia@main/ru_configs.txt
 ```
 
+> [!IMPORTANT]
 > Сохраните эти ссылки локально, если боитесь потерять доступ к репозиторию.
 
 ---
+
+<p align="right"><sub><a href="#-навигация">↑ к навигации</a></sub></p>
 
 # 📥 Сохраните подписки к себе
 
@@ -772,13 +807,15 @@ MIRROR 2
 https://cdn.jsdelivr.net/gh/aviamastersgh/vpn-free-russia@main/verified_configs.txt
 ```
 
-### Ещё надёжнее — Fork
+### Ещё надёжнее – Fork
 
-[🍴 Сделать Fork репозитория](https://github.com/aviamastersgh/vpn-free-russia/fork)
+[Сделать Fork репозитория](https://github.com/aviamastersgh/vpn-free-russia/fork)
 
 Fork создаёт вашу копию репозитория на GitHub.
 
 ---
+
+<p align="right"><sub><a href="#-навигация">↑ к навигации</a></sub></p>
 
 # 📌 Краткая памятка
 
@@ -805,6 +842,8 @@ Real Delay
 ```
 
 ---
+
+<p align="right"><sub><a href="#-навигация">↑ к навигации</a></sub></p>
 
 # ❓ FAQ
 
@@ -859,9 +898,9 @@ TCP ping проверяет сетевую доступность порта.
 
 Для Android доступны v2rayNG, Karing и NekoBox.
 
-Для Windows — v2rayN и Karing.
+Для Windows – v2rayN и Karing.
 
-Для iPhone / iPad — Karing, Streisand и v2Box.
+Для iPhone / iPad – Karing, Streisand и v2Box.
 
 Выбирайте приложение, которое удобнее именно для вашего устройства, и при проблемах попробуйте альтернативный клиент.
 </details>
@@ -891,44 +930,95 @@ TCP ping проверяет сетевую доступность порта.
 </details>
 
 <details>
+<summary><strong>Как обойти белые списки на мобильном интернете (МТС, Билайн, МегаФон, Tele2)?</strong></summary>
+
+При ограничениях по белым спискам на мобильной сети большинство публичных серверов перестаёт отвечать. Для этого сценария собран отдельный файл [`ru_configs.txt`](https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/ru_configs.txt): добавьте его как вторую подписку и проверьте серверы через Real Delay.
+
+Если не подключается ни один сервер, попробуйте позже: состав белых списков у операторов меняется, и список обновляется автоматически каждые 2 часа.
+</details>
+
+<details>
+<summary><strong>Как добавить подписку в Happ?</strong></summary>
+
+1. Скопируйте ссылку `https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/verified_configs.txt`.
+2. Откройте Happ и нажмите `+`.
+3. Выберите вставку из буфера обмена – подписка появится в списке.
+4. Обновите подписку и выберите сервер с наименьшей задержкой.
+</details>
+
+<details>
+<summary><strong>Какой бесплатный VPN подходит для iPhone без регистрации?</strong></summary>
+
+Подписка из этого репозитория работает в бесплатных клиентах из App Store: **Streisand**, **v2Box**, **Karing** и **Happ**. Регистрация и оплата не нужны: достаточно вставить ссылку на подписку. Подробные шаги – в разделе с инструкциями для iPhone.
+</details>
+
+<details>
+<summary><strong>Будут ли работать YouTube, Telegram, Discord и Instagram?</strong></summary>
+
+Через рабочий сервер открываются любые сайты и приложения, но скорость у публичных серверов разная. Для видео выбирайте сервер с минимальной задержкой и при подтормаживании переключайтесь на соседний: нагрузка на публичные узлы меняется в течение дня.
+</details>
+
+<details>
+<summary><strong>VPN подключился, но сайты не открываются – что делать?</strong></summary>
+
+1. Переключитесь на другой сервер: часть узлов принимает подключение, но не пропускает трафик.
+2. Проверьте, что в клиенте включён режим проксирования всего трафика (Global), а не только отдельных приложений.
+3. Перезапустите клиент и обновите подписку.
+
+Если не помогает ни один сервер, создайте Issue и укажите устройство, клиент и тип сети.
+</details>
+
+<details>
+<summary><strong>Чем VLESS Reality отличается от обычного VPN вроде OpenVPN или WireGuard?</strong></summary>
+
+OpenVPN и WireGuard легко распознаются системами DPI по характерному виду трафика. VLESS Reality маскирует подключение под обычный HTTPS-сайт, поэтому его сложнее заблокировать. По этой причине в подписках преобладают VLESS Reality, Hysteria2 и Trojan.
+</details>
+
+<details>
 <summary><strong>Нужен стабильный VPN без постоянного перебора серверов</strong></summary>
 
 Публичный пул создан для бесплатного доступа и тестирования.
 
 Для более стабильного и удобного сценария можно перейти к персональному VPN-ключу:
 
-**[🚀 Получить стабильный VPN →](https://t.me/NosokVPNBot?start=partner_8655864538)**
+**[Получить стабильный VPN →](https://t.me/NosokVPNBot?start=partner_8655864538)**
 </details>
 
 ---
 
-# 🔎 Бесплатный VPN для России — быстрый выбор
+<p align="right"><sub><a href="#-навигация">↑ к навигации</a></sub></p>
+
+# 🔎 Бесплатный VPN для России – быстрый выбор
 
 Если вы пришли в репозиторий из поиска по запросам **«бесплатный VPN для России»**, **«рабочий VPN для России»**, **«VPN-конфиги для России»**, **«VLESS Reality»** или **«VPN не работает»**, используйте эту последовательность:
 
-1. Для большинства случаев — `verified_configs.txt`.
-2. Если обычная подписка не работает — попробуйте несколько серверов и другой VPN-клиент.
-3. Если мобильный интернет ограничен — попробуйте `ru_configs.txt`.
-4. Если нужен максимально широкий выбор — `all_configs.txt`.
-5. Если нужна стабильность без постоянной смены публичных серверов — используйте персональный VPN.
+1. Для большинства случаев – `verified_configs.txt`.
+2. Если обычная подписка не работает – попробуйте несколько серверов и другой VPN-клиент.
+3. Если мобильный интернет ограничен – попробуйте `ru_configs.txt`.
+4. Если нужен максимально широкий выбор – `all_configs.txt`.
+5. Если нужна стабильность без постоянной смены публичных серверов – используйте персональный VPN.
 
 ---
 
+<p align="right"><sub><a href="#-навигация">↑ к навигации</a></sub></p>
+
 # 🔗 Прямые ссылки на основные файлы
 
-### ✅ Проверенные
+### Проверенные
 
 https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/verified_configs.txt
 
-### 📦 Все
+### Все
 
 https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/all_configs.txt
 
-### 🇷🇺 RU
+### RU
 
 https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/ru_configs.txt
 
 ---
+
+<p align="right"><sub><a href="#-навигация">↑ к навигации</a></sub></p>
 
 # 🗂️ Источники конфигураций
 
@@ -946,6 +1036,8 @@ https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/ru_configs.
 Мы не являемся владельцами перечисленных сторонних серверов и не гарантируем их постоянную работоспособность.
 
 ---
+
+<p align="right"><sub><a href="#-навигация">↑ к навигации</a></sub></p>
 
 # 🤖 Как работает обновление
 
@@ -971,11 +1063,15 @@ ru_configs.txt
 
 ---
 
+<p align="right"><sub><a href="#-навигация">↑ к навигации</a></sub></p>
+
 # 📝 Предложение для участников проекта
 
 Если вы знаете хороший открытый источник конфигураций, нашли проблему в инструкции или обнаружили некорректную ссылку:
 
-**[Создать Issue →](https://github.com/aviamastersgh/vpn-free-russia/issues/new)**
+<p align="center">
+  <a href="https://github.com/aviamastersgh/vpn-free-russia/issues/new"><img src="assets/buttons/issue-ru.svg" alt="Сообщить о проблеме" height="60"></a>
+</p>
 
 Приложите:
 
@@ -987,6 +1083,8 @@ ru_configs.txt
 - по возможности дату и время проверки.
 
 ---
+
+<p align="right"><sub><a href="#-навигация">↑ к навигации</a></sub></p>
 
 # 🙏 Спасибо пользователям
 
@@ -1002,17 +1100,17 @@ ru_configs.txt
 
 Проект существует именно потому, что им реально пользуются.
 
-**❤️ Спасибо, что сохраняете проект и возвращаетесь за обновлениями.**
+**Спасибо, что сохраняете проект и возвращаетесь за обновлениями.**
 
 <p align="center">
-  <a href="https://github.com/aviamastersgh/vpn-free-russia/stargazers"><strong>⭐ Поставить Star</strong></a>
-  &nbsp; · &nbsp;
-  <a href="https://github.com/aviamastersgh/vpn-free-russia/fork"><strong>🍴 Сделать Fork</strong></a>
-  &nbsp; · &nbsp;
-  <a href="https://github.com/aviamastersgh/vpn-free-russia/discussions"><strong>💬 Оставить отзыв</strong></a>
+  <a href="https://github.com/aviamastersgh/vpn-free-russia/stargazers"><img src="assets/buttons/save-star-ru.svg" alt=" Поставить звезду" height="60"></a>
+  <a href="https://github.com/aviamastersgh/vpn-free-russia/fork"><img src="assets/buttons/save-fork-ru.svg" alt=" Сделать Fork" height="60"></a>
+  <a href="https://github.com/aviamastersgh/vpn-free-russia/discussions"><img src="assets/buttons/review-ru.svg" alt=" Оставить отзыв" height="60"></a>
 </p>
 
 ---
+
+<p align="right"><sub><a href="#-навигация">↑ к навигации</a></sub></p>
 
 # ⚠️ Дисклеймер
 
@@ -1030,16 +1128,23 @@ ru_configs.txt
 
 <div align="center">
 
-### 🇷🇺 Бесплатный VPN для России
+### Бесплатный VPN для России
 
 **Бесплатные VPN-конфиги · VLESS · Reality · Hysteria2 · Trojan · VMess · Shadowsocks**
 
-⭐ **Сохраните репозиторий сейчас, чтобы не искать его заново.**
+ **Сохраните репозиторий сейчас, чтобы не искать его заново.**
 
-<a href="https://github.com/aviamastersgh/vpn-free-russia/stargazers">⭐ Star</a>
+<p>
+  <a href="https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/verified_configs.txt"><img src="assets/buttons/free-sm-ru.svg" alt=" Бесплатная подписка" height="44"></a>
+  <a href="https://github.com/aviamastersgh/vpn-free-russia/stargazers"><img src="assets/buttons/star-sm-ru.svg" alt=" Поставить звезду" height="44"></a>
+  <a href="https://aviamastersgh.github.io/vpn-free-russia/"><img src="assets/buttons/site-ru.svg" alt=" Сайт проекта" height="44"></a>
+  <a href="docs/README.md"><img src="assets/buttons/docs-ru.svg" alt=" Все инструкции" height="44"></a>
+</p>
+
+<a href="https://github.com/aviamastersgh/vpn-free-russia/stargazers"> Star</a>
 &nbsp; · &nbsp;
-<a href="https://github.com/aviamastersgh/vpn-free-russia/fork">🍴 Fork</a>
+<a href="https://github.com/aviamastersgh/vpn-free-russia/fork"> Fork</a>
 &nbsp; · &nbsp;
-<a href="https://t.me/NosokVPNBot?start=partner_8655864538">🔒 Stable VPN</a>
+<a href="https://t.me/NosokVPNBot?start=partner_8655864538"> Stable VPN</a>
 
 </div>

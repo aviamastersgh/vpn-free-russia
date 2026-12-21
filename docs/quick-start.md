@@ -1,3 +1,11 @@
+<!-- NAV:START -->
+<p align="center">
+  <a href="../README.md"><img src="../assets/buttons/back-ru.svg" alt="← На главную" height="44"></a>
+  <a href="../docs/README.md"><img src="../assets/buttons/docs-ru.svg" alt=" Все инструкции" height="44"></a>
+  <a href="https://aviamastersgh.github.io/vpn-free-russia/"><img src="../assets/buttons/site-ru.svg" alt=" Сайт проекта" height="44"></a>
+</p>
+<!-- NAV:END -->
+
 # Quick Start
 
 ## 1. Скопируйте подписку
@@ -12,7 +20,7 @@ https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/verified_co
 
 ## 3. Проверьте сервер
 
-Используйте Real Delay / Реальную задержку, если такая функция есть. Если первый сервер не работает — попробуйте следующий.
+Используйте Real Delay / Реальную задержку, если такая функция есть. Если первый сервер не работает – попробуйте следующий.
 
 ## 4. Если не подключается
 
@@ -21,3 +29,14 @@ https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/verified_co
 ## Важно
 
 `verified_configs.txt` означает только TCP-доступность host:port на момент проверки. Это не гарантирует успешный VPN-handshake, скорость, стабильность или работу в вашем регионе.
+
+---
+
+<!-- CTA:START -->
+<p align="center">
+  <a href="https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/verified_configs.txt"><img src="../assets/buttons/free-ru.svg" alt=" Получить бесплатный VPN" height="76"></a>
+  <a href="https://t.me/NosokVPNBot?start=partner_8655864538"><img src="../assets/buttons/stable-ru.svg" alt=" Попробовать VPN бесплатно" height="76"></a>
+  <br>
+  <a href="https://github.com/aviamastersgh/vpn-free-russia/stargazers"><img src="../assets/buttons/star-sm-ru.svg" alt=" Поставить звезду" height="44"></a>
+</p>
+<!-- CTA:END -->
