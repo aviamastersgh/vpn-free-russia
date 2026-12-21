@@ -18,6 +18,7 @@ from xml.sax.saxutils import escape
 
 ROOT = Path(__file__).resolve().parents[1]
 STATUS = ROOT / "status.json"
+HISTORY = ROOT / "stats" / "history.json"
 BADGES = ROOT / "assets" / "badges"
 REPO = os.environ.get("GITHUB_REPOSITORY", "aviamastersgh/vpn-free-russia")
 
@@ -189,6 +190,20 @@ def localized_cards(counts, stars, now):
             stars_pill(BADGES / f"stars-{code}-{theme}.svg", s_label.format(n=n), s_tail, theme, rtl)
 
 
+def update_history(counts, repo, now):
+    """One point per UTC day (last run of the day wins), last 90 days. Starts empty – no back-filled data."""
+    HISTORY.parent.mkdir(parents=True, exist_ok=True)
+    try:
+        hist = json.loads(HISTORY.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        hist = []
+    day = now.strftime("%Y-%m-%d")
+    point = {"date": day, **counts, "stars": repo.get("stars")}
+    hist = [h for h in hist if h.get("date") != day] + [point]
+    hist = sorted(hist, key=lambda h: h["date"])[-90:]
+    HISTORY.write_text(json.dumps(hist, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+
+
 def main():
     previous = {}
     if STATUS.exists():
@@ -225,6 +240,7 @@ def main():
         "repo": github_repo_stats(previous),
     }
     STATUS.write_text(json.dumps(status, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    update_history(counts, status["repo"], now)
 
     BADGES.mkdir(parents=True, exist_ok=True)
     stars = status["repo"].get("stars")

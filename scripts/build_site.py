@@ -29,6 +29,10 @@ FILES = {"verified": "verified_configs.txt", "ru": "ru_configs.txt", "all": "all
 MIRRORS = ["https://cdn.jsdelivr.net/gh/aviamastersgh/vpn-free-russia@main/{file}",
            "https://raw.githack.com/aviamastersgh/vpn-free-russia/main/{file}"]
 E = html.escape
+try:
+    CFG = json.loads((ROOT / "site" / "config.json").read_text(encoding="utf-8"))
+except (OSError, ValueError):
+    CFG = {}
 
 ICON = {
     "copy": '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>',
@@ -90,6 +94,22 @@ def lang_prefix(lang):
 
 # ---------------------------------------------------------------- layout
 
+def verify_meta():
+    out = ""
+    for key, name in (("google_site_verification", "google-site-verification"), ("yandex_verification", "yandex-verification"), ("bing_msvalidate", "msvalidate.01")):
+        if CFG.get(key):
+            out += f'<meta name="{name}" content="{E(CFG[key])}">\n'
+    return out
+
+
+def counter():
+    code = CFG.get("goatcounter")
+    if not code:
+        return ""
+    # cookie-free counter; events: copy, trial, star (no URLs or keys are sent)
+    return (f'<script data-goatcounter="https://{E(code)}.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>')
+
+
 def page(lang, path, title, desc, body, depth, *, alternates=None, jsonld=None, nav_home=True, data=None, noindex=False):
     t = LANGS[lang]
     up = "../" * depth
@@ -104,7 +124,7 @@ def page(lang, path, title, desc, body, depth, *, alternates=None, jsonld=None, 
     langs = "".join(
         f'<a href="{up + lang_prefix(c)}" lang="{c}"{" aria-current=\"true\"" if c == lang else ""}>{E(LANGS[c]["name"])}</a>' for c in LANGS)
     if lang == "ru":
-        top_cta = f'<a class="btn btn-black btn-sm" href="{PARTNER}" rel="noopener">{ICON["tg"]}<span class="btn-label">{E(t["trial_btn"])}</span></a>'
+        top_cta = f'<a class="btn btn-black btn-sm" href="{PARTNER}" rel="noopener" data-ev="trial-header">{ICON["tg"]}<span class="btn-label">{E(t["trial_btn"])}</span></a>'
     else:
         top_cta = f'<a class="btn btn-primary btn-sm" href="{home}#sub">{ICON["copy"]}<span class="btn-label">{E(t["copy"])}</span></a>'
     site_js = {
@@ -131,7 +151,7 @@ def page(lang, path, title, desc, body, depth, *, alternates=None, jsonld=None, 
 <meta property="og:locale" content="{lang}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#F5F7FB">
-<link rel="icon" href="{up}assets/favicon.svg" type="image/svg+xml">
+{verify_meta() if path == lang_prefix(lang) else ''}<link rel="icon" href="{up}assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="{up}assets/fonts/onest-{'cyrillic' if lang == 'ru' else 'latin'}-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{up}assets/site.css?v={VERSION}">
 <script>try{{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}}catch(e){{}}</script>
@@ -167,6 +187,7 @@ def page(lang, path, title, desc, body, depth, *, alternates=None, jsonld=None, 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script>window.SITE={json.dumps(site_js, ensure_ascii=False)};</script>
 <script src="{up}assets/app.js?v={VERSION}" defer></script>
+{counter()}
 </body>
 </html>
 """
@@ -191,7 +212,7 @@ def landing(lang, status, guides):
         trial = f"""<div class="card trial">
 <div class="trial-icon">{ICON['shield']}</div>
 <div><h3>{E(t['trial_h'])}</h3><p>{E(t['trial_p'])}</p></div>
-<a class="btn btn-black" href="{PARTNER}" rel="noopener">{ICON['tg']} {E(t['trial_btn'])}</a>
+<a class="btn btn-black" href="{PARTNER}" rel="noopener" data-ev="trial-hero">{ICON['tg']} {E(t['trial_btn'])}</a>
 </div>"""
     steps = "".join(
         f'<div class="card step"><div class="step-n">{i}</div><h3>{E(h)}</h3><p>{E(p)}</p></div>'
@@ -236,7 +257,7 @@ def landing(lang, status, guides):
 <p class="seg-hint" id="sub-hint">{E(t['tabs'][0][2])}</p>
 <div class="url" id="sub-url">{RAW + FILES['verified']}</div>
 <div class="sub-row">
-<button class="btn btn-primary btn-lg" type="button" data-copy-from="#sub-url" data-toast="{E(t['copied'])}" data-done="{E(t['copied'])}">{ICON['copy-lg']}<span class="label">{E(t['copy'])}</span></button>
+<button class="btn btn-primary btn-lg" type="button" data-copy-from="#sub-url" data-toast="{E(t['copied'])}" data-done="{E(t['copied'])}" data-ev="copy-subscription">{ICON['copy-lg']}<span class="label">{E(t['copy'])}</span></button>
 <a class="btn btn-ghost btn-lg" id="sub-open" href="{RAW + FILES['verified']}" rel="noopener">{ICON['file']} {E(t['open_raw'])}</a>
 </div>
 <details class="mirrors"><summary>jsDelivr / githack</summary><ul>{mirrors}</ul></details>
@@ -283,7 +304,7 @@ def landing(lang, status, guides):
 <section><div class="wrap">
 <div class="card star">
 <div class="star-l">{ICON['star-lg']}<div><h3>{E(t['star_h'])}</h3><p>{E(t['star_p'])}</p></div></div>
-<a class="btn btn-ghost" href="{GH}/stargazers" rel="noopener">{ICON['github']} {E(t['star_btn'])}</a>
+<a class="btn btn-ghost" href="{GH}/stargazers" rel="noopener" data-ev="star">{ICON['github']} {E(t['star_btn'])}</a>
 </div>
 </div></section>
 """
@@ -343,7 +364,7 @@ def guide_page(g, slugs):
 <div class="url" id="sub-url">{RAW + FILES['verified']}</div>
 <button class="btn btn-primary btn-block" type="button" data-copy-from="#sub-url" data-toast="{E(t['copied'])}">{ICON['copy']}<span class="label">{E(t['copy'])}</span></button>
 </div>
-{f'<div class="card"><h3>{E(t["trial_h"])}</h3><p>{E(t["trial_p"])}</p><a class="btn btn-black btn-block" href="{PARTNER}" rel="noopener">{ICON["tg"]} {E(t["trial_btn"])}</a></div>' if g['lang'] == 'ru' else ''}
+{f'<div class="card"><h3>{E(t["trial_h"])}</h3><p>{E(t["trial_p"])}</p><a class="btn btn-black btn-block" href="{PARTNER}" rel="noopener" data-ev="trial-guide">{ICON["tg"]} {E(t["trial_btn"])}</a></div>' if g['lang'] == 'ru' else ''}
 <div class="card"><a class="btn btn-ghost btn-block" href="{GH}/stargazers" rel="noopener">{ICON['star']} {E(t['star_btn'])}</a></div>
 </aside>"""
     body = f"""<div class="wrap">
@@ -391,6 +412,24 @@ def stats_page(lang, status):
     prow = "".join(f'<tr><td><span class="tag">{E(p)}</span></td><td class="num">{fmt_num(n, lang)}</td>'
                    f'<td class="bar-cell"><div class="bar" style="width:{n / mx * 100:.0f}%"></div></td></tr>' for p, n in protos.items())
     up = "../" * (1 if lang == "ru" else 2)
+    try:
+        hist = json.loads((ROOT / "stats" / "history.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        hist = []
+    def avg(days, key):
+        pts = hist[-days:]
+        return fmt_num(round(sum(p[key] for p in pts) / len(pts)), lang) if len(pts) >= days else None
+    nd = "Нет данных" if lang == "ru" else "No data"
+    hrows = "".join(f'<tr><td>{E(lbl)}</td>' + "".join(f'<td class="num">{avg(d, k) or nd}</td>' for k in ("tcp_reachable", "ru", "all")) + "</tr>"
+                    for d, lbl in ((7, "7"), (30, "30"), (90, "90")))
+    hrows_days = "".join(f'<tr><td>{E(p["date"])}</td><td class="num">{fmt_num(p["tcp_reachable"], lang)}</td><td class="num">{fmt_num(p["ru"], lang)}</td><td class="num">{fmt_num(p["all"], lang)}</td></tr>'
+                         for p in reversed(hist[-14:]))
+    hh = ("Среднее за период, дней" if lang == "ru" else "Average over period, days")
+    hd = ("По дням" if lang == "ru" else "By day")
+    hnote = ("История собирается с 21 декабря 2026 года, одна точка в сутки." if lang == "ru" else "History is collected since 21 December 2026, one point per day.")
+    cols = "".join(f"<th>{E(names[k])}</th>" for k in ("verified", "ru", "all"))
+    history = f"""<h2>{E(hh)}</h2><div class="table-wrap"><table class="stat-table"><thead><tr><th></th>{cols}</tr></thead><tbody>{hrows}</tbody></table></div>
+<h2>{E(hd)}</h2><div class="table-wrap"><table class="stat-table"><thead><tr><th></th>{cols}</tr></thead><tbody>{hrows_days}</tbody></table></div><p class="note">{E(hnote)}</p>"""
     body = f"""<div class="wrap"><div class="article" style="grid-template-columns:1fr">
 <article class="prose">
 <h1>{E(t['stats_h'])}</h1>
@@ -398,6 +437,7 @@ def stats_page(lang, status):
 <div class="table-wrap"><table class="stat-table"><thead><tr><th>{E(t['stats_cols'][0])}</th><th>{E(t['stats_cols'][1])}</th></tr></thead><tbody>{rows}</tbody></table></div>
 <h2>{E(t['proto_h'])}</h2>
 <div class="table-wrap"><table class="stat-table"><tbody>{prow}</tbody></table></div>
+{history}
 <p><a href="{up}status.json">status.json</a> · <a href="{up}{lang_prefix(lang)}methodology/">{E(t['method_link'])}</a></p>
 </article></div></div>"""
     path = f"{lang_prefix(lang)}statistics/"
@@ -438,6 +478,12 @@ def main():
     if (ROOT / "assets").exists():
         shutil.copytree(ROOT / "assets", OUT / "assets", dirs_exist_ok=True)
     (OUT / ".nojekyll").touch()
+    for f in (SRC / "verify").glob("*"):
+        if f.name != "README.txt":
+            shutil.copy(f, OUT / f.name)
+    if CFG.get("indexnow_key"):
+        (OUT / f"{CFG['indexnow_key']}.txt").write_text(CFG["indexnow_key"], encoding="utf-8")
+    shutil.copytree(ROOT / "stats", OUT / "stats", dirs_exist_ok=True) if (ROOT / "stats").exists() else None
     for name in ("llms.txt", "llms-full.txt"):
         if (ROOT / name).exists():
             shutil.copy(ROOT / name, OUT / name)
