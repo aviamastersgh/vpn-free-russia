@@ -1,12 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="720" height="62" viewBox="0 0 720 62" role="img" aria-label="11 230 节点总数 · 500 通过 TCP 检测 · 31 俄罗斯白名单节点 · 21.12 23:14 北京 最后更新">
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="62" viewBox="0 0 720 62" role="img" aria-label="11 234 节点总数 · 500 通过 TCP 检测 · 25 俄罗斯白名单节点 · 22.12 00:08 北京 最后更新">
 <rect x=".5" y=".5" width="719" height="61" rx="12" fill="#f6f8fa" stroke="#d0d7de"/>
 
-<text x="90.0" y="30" text-anchor="middle" fill="#1f2328" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="17" font-weight="700">11 230</text>
+<text x="90.0" y="30" text-anchor="middle" fill="#1f2328" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="17" font-weight="700">11 234</text>
 <text x="90.0" y="48" text-anchor="middle" fill="#59636e" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11.5">节点总数</text><line x1="180" y1="14" x2="180" y2="48" stroke="#d0d7de"/>
 <text x="270.0" y="30" text-anchor="middle" fill="#1f2328" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="17" font-weight="700">500</text>
 <text x="270.0" y="48" text-anchor="middle" fill="#59636e" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11.5">通过 TCP 检测</text><line x1="360" y1="14" x2="360" y2="48" stroke="#d0d7de"/>
-<text x="450.0" y="30" text-anchor="middle" fill="#1f2328" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="17" font-weight="700">31</text>
+<text x="450.0" y="30" text-anchor="middle" fill="#1f2328" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="17" font-weight="700">25</text>
 <text x="450.0" y="48" text-anchor="middle" fill="#59636e" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11.5">俄罗斯白名单节点</text><line x1="540" y1="14" x2="540" y2="48" stroke="#d0d7de"/>
-<text x="630.0" y="30" text-anchor="middle" fill="#1f2328" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="17" font-weight="700">21.12 23:14 北京</text>
+<text x="630.0" y="30" text-anchor="middle" fill="#1f2328" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="17" font-weight="700">22.12 00:08 北京</text>
 <text x="630.0" y="48" text-anchor="middle" fill="#59636e" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11.5">最后更新</text>
 </svg>
