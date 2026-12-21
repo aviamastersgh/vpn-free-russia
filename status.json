@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-21T15:00:10Z",
-  "last_successful_check_at": "2026-12-21T15:00:10Z",
-  "dataset_version": "7dda41a09898",
+  "generated_at": "2026-12-21T15:14:34Z",
+  "last_successful_check_at": "2026-12-21T15:14:34Z",
+  "dataset_version": "local",
   "counts": {
     "all": 11230,
     "tcp_reachable": 500,

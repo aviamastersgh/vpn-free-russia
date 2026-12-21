@@ -1,0 +1,48 @@
+name: Не подключается VPN
+description: Сервер из подписки не подключается или не пропускает трафик
+title: "[Не работает] "
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Сначала проверьте три вещи: обновили подписку, запустили Real Delay, попробовали 3–5 разных серверов.
+        Если не помогло – заполните форму, так проблему проще найти.
+  - type: dropdown
+    id: device
+    attributes:
+      label: Устройство
+      options: [Android, iPhone / iPad, Windows, macOS, Linux]
+    validations: {required: true}
+  - type: dropdown
+    id: client
+    attributes:
+      label: Клиент
+      options: [v2rayNG, Hiddify, Happ, Karing, NekoBox, Streisand, v2Box, v2rayN, Другой]
+    validations: {required: true}
+  - type: dropdown
+    id: list
+    attributes:
+      label: Какой список
+      options: [verified_configs.txt, ru_configs.txt, all_configs.txt]
+    validations: {required: true}
+  - type: dropdown
+    id: network
+    attributes:
+      label: Сеть
+      options: [Мобильный интернет, Домашний Wi-Fi, Другая]
+    validations: {required: true}
+  - type: input
+    id: operator
+    attributes:
+      label: Оператор и регион
+      placeholder: Например, МТС, Москва
+  - type: textarea
+    id: what
+    attributes:
+      label: Что происходит
+      description: Текст ошибки, что показывает Real Delay, работает ли хоть один сервер
+    validations: {required: true}
+  - type: markdown
+    attributes:
+      value: Не публикуйте личные ключи, пароли и полные IP-адреса своих устройств.

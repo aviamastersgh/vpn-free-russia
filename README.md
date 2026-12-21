@@ -1134,6 +1134,8 @@ ru_configs.txt
 
  **Сохраните репозиторий сейчас, чтобы не искать его заново.**
 
+Нужен прокси только для Telegram – [MTProto-прокси в mtproto-free-russia](https://github.com/aviamastersgh/mtproto-free-russia).
+
 <p>
   <a href="https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/verified_configs.txt"><img src="assets/buttons/free-sm-ru.svg" alt=" Бесплатная подписка" height="44"></a>
   <a href="https://github.com/aviamastersgh/vpn-free-russia/stargazers"><img src="assets/buttons/star-sm-ru.svg" alt=" Поставить звезду" height="44"></a>
