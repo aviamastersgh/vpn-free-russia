@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-21T14:35:40Z",
+  "last_successful_check_at": "2026-12-21T14:35:40Z",
+  "dataset_version": "local",
+  "counts": {
+    "all": 11066,
+    "tcp_reachable": 500,
+    "ru": 46
+  },
+  "protocols": {
+    "all": {
+      "vless": 5910,
+      "ss": 2465,
+      "vmess": 2309,
+      "trojan": 292,
+      "hysteria2": 87,
+      "tuic": 3
+    },
+    "tcp_reachable": {
+      "vless": 262,
+      "vmess": 119,
+      "ss": 106,
+      "trojan": 13
+    }
+  },
+  "method": {
+    "tcp_reachable": "TCP connect to host:port succeeded at check time; this does not prove the VPN protocol works, nor speed, privacy or availability in every network.",
+    "sample_limit": 500,
+    "schedule": "every 2 hours via GitHub Actions (start time not guaranteed)"
+  },
+  "files": {
+    "all": "all_configs.txt",
+    "tcp_reachable": "verified_configs.txt",
+    "ru": "ru_configs.txt"
+  },
+  "repo": {
+    "stars": null,
+    "forks": null
+  }
+}
