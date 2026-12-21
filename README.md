@@ -26,21 +26,16 @@
 </p>
 
 <p>
-  <a href="https://github.com/aviamastersgh/vpn-free-russia/stargazers">
-    <img src="https://img.shields.io/github/stars/aviamastersgh/vpn-free-russia?style=flat-square&label=⭐%20Stars" alt="GitHub Stars">
-  </a>
-  <a href="https://github.com/aviamastersgh/vpn-free-russia/network/members">
-    <img src="https://img.shields.io/github/forks/aviamastersgh/vpn-free-russia?style=flat-square&label=Forks" alt="GitHub Forks">
-  </a>
-  <a href="https://github.com/aviamastersgh/vpn-free-russia/commits/main">
-    <img src="https://img.shields.io/github/last-commit/aviamastersgh/vpn-free-russia?style=flat-square&label=Updated" alt="Последнее обновление">
-  </a>
+  <a href="https://github.com/aviamastersgh/vpn-free-russia/stargazers"><img src="assets/badges/stars.svg" alt="GitHub Stars" height="28"></a>
+  <a href="https://github.com/aviamastersgh/vpn-free-russia/network/members"><img src="assets/badges/forks.svg" alt="GitHub Forks" height="28"></a>
 </p>
 
 <p>
-  <a href="https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/verified_configs.txt"><strong>⚡ ОТКРЫТЬ БЕСПЛАТНУЮ ПОДПИСКУ</strong></a>
-  &nbsp; · &nbsp;
-  <a href="https://t.me/NosokVPNBot?start=partner_8655864538"><strong>🚀 ПОЛУЧИТЬ СТАБИЛЬНЫЙ VPN</strong></a>
+  <a href="https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/verified_configs.txt"><img src="assets/buttons/free-ru.svg" alt="⚡ Получить бесплатный VPN — без регистрации и оплаты" height="76"></a>
+  <a href="https://t.me/NosokVPNBot?start=partner_8655864538"><img src="assets/buttons/stable-ru.svg" alt="🚀 Попробовать VPN бесплатно — для стабильного ежедневного подключения" height="76"></a>
+</p>
+<p>
+  <a href="https://github.com/aviamastersgh/vpn-free-russia/stargazers"><img src="assets/buttons/star-ru.svg" alt="⭐ Поддержать проект — поставить звезду на GitHub" height="76"></a>
 </p>
 
 </div>
