@@ -19,11 +19,11 @@
 **免费公共 V2Ray / Xray 订阅：VLESS Reality、Hysteria2、Trojan、VMess、Shadowsocks、TUIC。从公开来源收集、去重，约每 2 小时进行一次 TCP 检测。**
 
 <p>
-<a href="https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/verified_configs.txt"><img src="assets/buttons/free-zh.svg" alt="获取免费节点 — 无需注册，无需付费" height="76"></a>
-<a href="https://github.com/aviamastersgh/vpn-free-russia/stargazers"><img src="assets/buttons/star-zh.svg" alt=" 支持本项目 — 对你免费，对我们很重要" height="76"></a>
+<a href="https://aviamastersgh.github.io/vpn-free-russia/zh/import/"><img src="assets/buttons/free-zh.svg" alt="获取免费节点 — 无需注册，无需付费" height="76"></a>
+<a href="https://github.com/aviamastersgh/vpn-free-russia"><img src="assets/buttons/star-zh.svg" alt=" 支持本项目 — 对你免费，对我们很重要" height="76"></a>
 </p>
 
-<p><a href="https://github.com/aviamastersgh/vpn-free-russia/stargazers"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badges/stars-zh-dark.svg"><img src="assets/badges/stars-zh-light.svg" alt="GitHub stars" height="40"></picture></a></p>
+<p><a href="https://github.com/aviamastersgh/vpn-free-russia"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badges/stars-zh-dark.svg"><img src="assets/badges/stars-zh-light.svg" alt="GitHub stars" height="40"></picture></a></p>
 <p><a href="status.json"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badges/stats-zh-dark.svg"><img src="assets/badges/stats-zh-light.svg" alt="Live stats: status.json" height="62"></picture></a></p>
 
 <sub>支持 **v2rayN、v2rayNG、Hiddify、Karing、NekoBox、Streisand、v2Box** 等 Xray / sing-box 客户端。</sub>
@@ -130,7 +130,7 @@ TCP 检测**不能证明**代理协议可用，而且检测在 GitHub 的服务�
 Star 能让项目在 GitHub 搜索中排名更靠前，帮助更多人找到它。
 
 <p align="center">
-<a href="https://github.com/aviamastersgh/vpn-free-russia/stargazers"><img src="assets/buttons/star-zh.svg" alt=" 支持本项目" height="76"></a>
+<a href="https://github.com/aviamastersgh/vpn-free-russia"><img src="assets/buttons/star-zh.svg" alt=" 支持本项目" height="76"></a>
 </p>
 
 ## 🗂️ 节点来源

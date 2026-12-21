@@ -285,7 +285,7 @@ def update_readme(
         b = "assets/badges"
         stats_block = (
             "<!-- STATS_START -->\n"
-            '<p><a href="https://github.com/aviamastersgh/vpn-free-russia/stargazers">'
+            '<p><a href="https://github.com/aviamastersgh/vpn-free-russia">'
             "<picture>"
             f'<source media="(prefers-color-scheme: dark)" srcset="{b}/stars-ru-dark.svg?v={v}">'
             f'<img src="{b}/stars-ru-light.svg?v={v}" alt="Звёзды на GitHub" height="40">'

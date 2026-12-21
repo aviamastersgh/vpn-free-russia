@@ -67,6 +67,6 @@
 
 <!-- CTA:START -->
 <p align="center">
-  <a href="https://github.com/aviamastersgh/vpn-free-russia/stargazers"><img src="assets/buttons/star-sm-ru.svg" alt=" Поставить звезду" height="44"></a>
+  <a href="https://github.com/aviamastersgh/vpn-free-russia"><img src="assets/buttons/star-sm-ru.svg" alt=" Поставить звезду" height="44"></a>
 </p>
 <!-- CTA:END -->
