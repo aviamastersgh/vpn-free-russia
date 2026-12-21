@@ -110,7 +110,7 @@ LANGS = {
          ("Как обойти белые списки на мобильном интернете?", "Начните со списка «Основной» – он собран под белые списки и проверьте серверы через Real Delay. Состав белых списков у операторов меняется, поэтому список обновляется автоматически."),
          ("Почему сервер не подключается?", "Публичные серверы перегружаются и блокируются. Обновите подписку и выберите другой сервер – одна неудача не значит, что не работает весь список."),
          ("Безопасно ли это?", "Публичный сервер принадлежит неизвестному оператору. Не передавайте через него банковские данные и важные пароли.")],
-    star_h="Проект помог?", star_p="Звезда на GitHub поднимает проект в поиске, и его находят другие.", star_btn="Поставить звезду",
+    star_h="Сохраните VPN на будущее", star_p="Поставьте звезду на GitHub – проект останется в вашем списке, и вы не потеряете источник бесплатных ключей.", star_btn="Поставить звезду",
     stats_link="Статистика", method_link="Как проверяем",
     footer="Независимый агрегатор публичных VPN-конфигураций. Серверы принадлежат третьим лицам, доступность не гарантируется.",
     crumbs_home="Главная", toc="Содержание", back_top="Наверх",
@@ -157,7 +157,7 @@ LANGS = {
          ("Why does a server fail?", "Public servers get overloaded and blocked. Update the subscription and pick another server."),
          ("Which protocol works best against DPI?", "Usually VLESS Reality and Hysteria2. Reality looks like a regular HTTPS website, Hysteria2 runs over QUIC."),
          ("Is it safe?", "A public server belongs to an unknown operator. Do not send banking data or important passwords through it.")],
-    star_h="Did it help?", star_p="A star on GitHub moves the project up in search so others can find it.", star_btn="Star on GitHub",
+    star_h="Save it for later", star_p="Star the project on GitHub – it stays in your list, so you never lose the source of free keys.", star_btn="Star on GitHub",
     stats_link="Statistics", method_link="How we check",
     footer="Independent aggregator of public VPN configurations. Servers belong to third parties, availability is not guaranteed.",
     crumbs_home="Home", toc="Contents", back_top="Top",
@@ -205,7 +205,7 @@ LANGS["zh"] = _short(
     "节点", "用于手动导入的单个节点。日常使用建议订阅，它会自动更新。", "显示节点", "按服务器、国家或协议搜索", "全部协议",
     "没有匹配的结果", "正在加载…", "加载失败，请刷新页面或在 GitHub 打开文件。", "第", "上一页", "下一页", "找到",
     "常见问题", [("真的免费吗？", "是的。订阅公开，无需注册或付费。"), ("raw.githubusercontent.com 打不开怎么办？", "使用 jsDelivr 镜像：https://cdn.jsdelivr.net/gh/aviamastersgh/vpn-free-russia@main/verified_configs.txt"), ("为什么节点会失效？", "公共节点容易拥堵或被封。更新订阅并换一个节点。")],
-    "有帮助吗？", "在 GitHub 点个 Star，让更多人找到这个项目。", "在 GitHub 点 Star",
+    "收藏以备后用", "在 GitHub 点 Star，项目会留在你的列表里，以免找不到。", "在 GitHub 点 Star",
     "公共 VPN 配置的独立聚合项目。服务器属于第三方，不保证可用性。", ("页面不存在", "该页面不存在。订阅和说明在首页。", "返回首页"))
 
 LANGS["fa"] = _short(
@@ -222,7 +222,7 @@ LANGS["fa"] = _short(
     "سرورها", "کلیدهای تکی برای وارد کردن دستی. برای استفاده روزانه سابسکریپشن راحت‌تر است چون خودش به‌روز می‌شود.", "نمایش سرورها", "جستجو بر اساس سرور، کشور یا پروتکل", "همه پروتکل‌ها",
     "نتیجه‌ای پیدا نشد", "در حال بارگذاری…", "بارگذاری نشد. صفحه را تازه کنید یا فایل را در GitHub باز کنید.", "صفحه", "قبلی", "بعدی", "پیدا شد",
     "سوالات متداول", [("واقعاً رایگان است؟", "بله. سابسکریپشن‌ها عمومی‌اند و ثبت‌نام یا پرداخت لازم نیست."), ("لینک سابسکریپشن باز نمی‌شود؟", "از آینه jsDelivr استفاده کنید یا فایل .txt را دانلود کنید و دستی وارد کنید."), ("چرا سرور وصل نمی‌شود؟", "سرورهای عمومی شلوغ یا فیلتر می‌شوند. سابسکریپشن را آپدیت کنید و سرور دیگری انتخاب کنید.")],
-    "کمک کرد؟", "ستاره در GitHub پروژه را در جستجو بالاتر می‌برد تا دیگران هم پیدا کنند.", "ستاره در GitHub",
+    "ذخیره برای بعد", "در GitHub ستاره بدهید تا پروژه در لیست شما بماند و گمش نکنید.", "ستاره در GitHub",
     "جمع‌آوری مستقل کانفیگ‌های عمومی VPN. سرورها متعلق به دیگران‌اند و دسترس‌پذیری تضمین نمی‌شود.", ("صفحه پیدا نشد", "این صفحه وجود ندارد. سابسکریپشن و راهنماها در صفحه اصلی است.", "صفحه اصلی"))
 
 LANGS["tr"] = _short(
@@ -239,7 +239,7 @@ LANGS["tr"] = _short(
     "Sunucular", "Elle içe aktarmak için tek tek anahtarlar. Günlük kullanım için abonelik daha kolay – kendini günceller.", "Sunucuları göster", "Sunucu, ülke veya protokole göre ara", "Tüm protokoller",
     "Bu aramaya uygun sonuç yok", "Liste yükleniyor…", "Liste yüklenemedi. Sayfayı yenile veya dosyayı GitHub'da aç.", "Sayfa", "Geri", "İleri", "Bulundu",
     "SSS", [("Gerçekten ücretsiz mi?", "Evet. Abonelikler herkese açık, kayıt veya ödeme yok."), ("Sadece DNS değiştirmek yeterli mi?", "Çoğu zaman hayır. Erişim kısıtlamalarında VPN protokolü gerekir."), ("Sunucu neden bağlanmıyor?", "Herkese açık sunucular aşırı yüklenir veya engellenir. Aboneliği güncelle ve başka bir sunucu seç.")],
-    "İşine yaradı mı?", "GitHub'daki yıldız projeyi aramada üste taşır, böylece başkaları da bulur.", "GitHub'da yıldız ver",
+    "Sonrası için kaydet", "GitHub'da yıldız ver – proje listende kalır, ücretsiz anahtarların kaynağını kaybetmezsin.", "GitHub'da yıldız ver",
     "Herkese açık VPN yapılandırmalarının bağımsız toplayıcısı. Sunucular üçüncü taraflara aittir, erişim garanti edilmez.", ("Sayfa bulunamadı", "Bu sayfa yok. Abonelik ve rehberler ana sayfada.", "Ana sayfa"))
 
 LANGS["ar"] = _short(
@@ -256,7 +256,7 @@ LANGS["ar"] = _short(
     "الخوادم", "مفاتيح فردية للاستيراد اليدوي. للاستخدام اليومي الاشتراك أسهل لأنه يتحدّث تلقائياً.", "عرض الخوادم", "ابحث حسب الخادم أو الدولة أو البروتوكول", "كل البروتوكولات",
     "لا توجد نتائج", "جارٍ التحميل…", "تعذّر تحميل القائمة. حدّث الصفحة أو افتح الملف على GitHub.", "صفحة", "السابق", "التالي", "تم العثور على",
     "الأسئلة الشائعة", [("هل هو مجاني فعلاً؟", "نعم. الاشتراكات عامة ولا تحتاج إلى تسجيل أو دفع."), ("لماذا لا يتصل الخادم؟", "الخوادم العامة تزدحم أو تُحجب. حدّث الاشتراك واختر خادماً آخر."), ("هل هو آمن؟", "الخادم العام يملكه مشغّل مجهول. لا ترسل عبره بيانات بنكية أو كلمات مرور مهمة.")],
-    "هل ساعدك؟", "النجمة على GitHub ترفع المشروع في البحث ليجده الآخرون.", "نجمة على GitHub",
+    "احفظه لوقت لاحق", "أضف نجمة على GitHub ليبقى المشروع في قائمتك ولا تفقد مصدر المفاتيح المجانية.", "نجمة على GitHub",
     "مجمّع مستقل لإعدادات VPN العامة. الخوادم ملك لأطراف ثالثة ولا نضمن توفرها.", ("الصفحة غير موجودة", "هذه الصفحة غير موجودة. الاشتراك والإرشادات في الصفحة الرئيسية.", "الصفحة الرئيسية"))
 
 

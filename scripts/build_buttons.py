@@ -99,11 +99,11 @@ def button(name, size, color, icon, title, sub="", rtl=False):
 
 # name, size, color, icon, title, subtitle
 RU = [
-    ("free-ru", "lg", "blue", "bolt", "Бесплатные VPN-ключи", "Регулярное обновление подписки"),
+    ("free-ru", "lg", "blue", "bolt", "Получить VPN-ключи", "Бесплатно, обновление каждые 2 часа"),
     ("stable-ru", "lg", "red", "rocket", "Устали менять серверы?", "Попробуйте стабильный VPN бесплатно"),
-    ("star-ru", "lg", "amber", "star", "Поддержать проект", "Бесплатно для тебя, важно для нас"),
+    ("star-ru", "lg", "amber", "star", "Сохранить VPN на будущее", "Поставьте звезду, чтобы не потерять проект"),
     ("stable-md-ru", "md", "red", "rocket", "Устали менять серверы?", "Попробуйте стабильный VPN бесплатно"),
-    ("save-star-ru", "md", "amber", "star", "Поставить звезду", "Чтобы не потерять проект"),
+    ("save-star-ru", "md", "amber", "star", "Сохранить VPN на будущее", "Поставьте звезду, чтобы не потерять проект"),
     ("save-fork-ru", "md", "slate", "fork", "Сохранить через Fork", "Своя копия на случай блокировки"),
     ("save-bookmark-ru", "md", "slate", "bookmark", "Добавить в закладки", "Ссылка всегда под рукой"),
     ("issue-ru", "md", "violet", "bug", "Сообщить о проблеме", "Создать Issue на GitHub"),
@@ -112,18 +112,18 @@ RU = [
     ("docs-ru", "sm", "slate", "book", "Все инструкции"),
     ("back-ru", "sm", "slate", "back", "На главную"),
     ("site-ru", "sm", "blue", "globe", "Сайт проекта"),
-    ("free-sm-ru", "sm", "blue", "bolt", "Бесплатные VPN-ключи"),
-    ("star-sm-ru", "sm", "amber", "star", "Поставить звезду"),
+    ("free-sm-ru", "sm", "blue", "bolt", "Получить VPN-ключи"),
+    ("star-sm-ru", "sm", "amber", "star", "Сохранить на будущее"),
 ]
 
 FOREIGN = {
-    "en": dict(free=("Get free VPN configs", "No sign-up, no payment"), star=("Support the project", "Free for you, important for us"),
+    "en": dict(free=("Get free VPN configs", "No sign-up, no payment"), star=("Save it for later", "Star it so you don't lose the project"),
                issue=("Report a problem", "Open an issue on GitHub"), docs="All guides", back="Back to main page", site="Project website",
-               freesm="Free subscription", starsm="Star the project"),
-    "zh": dict(free=("获取免费节点", "无需注册，无需付费"), star=("支持本项目", "对你免费，对我们很重要"), issue=("反馈问题", "在 GitHub 提交 Issue")),
-    "fa": dict(free=("دریافت کانفیگ رایگان", "بدون ثبت‌نام و پرداخت"), star=("حمایت از پروژه", "برای شما رایگان، برای ما مهم"), issue=("گزارش مشکل", "ثبت Issue در GitHub"), rtl=True),
-    "tr": dict(free=("Ücretsiz VPN al", "Kayıt ve ödeme yok"), star=("Projeye destek ol", "Senin için ücretsiz, bizim için önemli"), issue=("Sorun bildir", "GitHub'da Issue aç")),
-    "ar": dict(free=("احصل على VPN مجاني", "بدون تسجيل أو دفع"), star=("ادعم المشروع", "مجاني لك، ومهم لنا"), issue=("الإبلاغ عن مشكلة", "افتح Issue على GitHub"), rtl=True),
+               freesm="Free subscription", starsm="Save for later"),
+    "zh": dict(free=("获取免费节点", "无需注册，无需付费"), star=("收藏以备后用", "点 Star，以免找不到项目"), issue=("反馈问题", "在 GitHub 提交 Issue")),
+    "fa": dict(free=("دریافت کانفیگ رایگان", "بدون ثبت‌نام و پرداخت"), star=("ذخیره برای بعد", "با ستاره، پروژه را گم نکنید"), issue=("گزارش مشکل", "ثبت Issue در GitHub"), rtl=True),
+    "tr": dict(free=("Ücretsiz VPN al", "Kayıt ve ödeme yok"), star=("Sonrası için kaydet", "Yıldız ver, projeyi kaybetme"), issue=("Sorun bildir", "GitHub'da Issue aç")),
+    "ar": dict(free=("احصل على VPN مجاني", "بدون تسجيل أو دفع"), star=("احفظه لوقت لاحق", "أضف نجمة كي لا تفقد المشروع"), issue=("الإبلاغ عن مشكلة", "افتح Issue على GitHub"), rtl=True),
 }
 
 
