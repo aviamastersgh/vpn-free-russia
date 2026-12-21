@@ -19,7 +19,7 @@ import markdown
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
-from site_content import CLIENTS, LANGS, PARTNER  # noqa: E402
+from site_content import CLIENTS, DEEPLINKS, IMPORT_APPS, IMPORT_TEXT, LANGS, PARTNER, STORE  # noqa: E402
 
 SRC, OUT = ROOT / "site", ROOT / "_site"
 SITE = "https://aviamastersgh.github.io/vpn-free-russia/"
@@ -40,6 +40,7 @@ ICON = {
     "file": '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg>',
     "ext": '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>',
     "check": '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg>',
+    "plus": '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>',
     "chev": '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>',
     "menu": '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>',
     "search": '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>',
@@ -244,7 +245,7 @@ def landing(lang, status, guides):
         h = h.format(pool=fmt_num(c["all"], lang), stars=fmt_num(stars, lang) if stars is not None else "")
         fx.append(f'<li>{ICON["check"]}<span>{E(h)}<small>{E(sub)}</small></span></li>')
     facts = "".join(fx)
-    faq = "".join(f"<details><summary>{E(q)}</summary><p>{E(a)}</p></details>" for q, a in t["faq"])
+    faq = "".join(f"<details><summary>{E(q)}</summary><p>{linkify(a, t['copy_short'])}</p></details>" for q, a in t["faq"])
     body = f"""<div class="hero" id="sub"><div class="wrap">
 <div class="hero-text">
 <h1>{E(t['h1'])}</h1>
@@ -258,9 +259,9 @@ def landing(lang, status, guides):
 <div class="url" id="sub-url">{RAW + FILES['verified']}</div>
 <div class="sub-row">
 <button class="btn btn-primary btn-lg" type="button" data-copy-from="#sub-url" data-toast="{E(t['copied'])}" data-done="{E(t['copied'])}" data-ev="copy-subscription">{ICON['copy-lg']}<span class="label">{E(t['copy'])}</span></button>
-<a class="btn btn-ghost btn-lg" id="sub-open" href="{RAW + FILES['verified']}" rel="noopener">{ICON['file']} {E(t['open_raw'])}</a>
+<a class="btn btn-ghost btn-lg" href="{'import/' if lang == 'ru' else 'import/'}" data-ev="open-import">{ICON['plus']} {E(IMPORT_TEXT[lang]['h'].split(' ')[0] if False else t['import_btn'])}</a>
 </div>
-<details class="mirrors"><summary>jsDelivr / githack</summary><ul>{mirrors}</ul></details>
+<details class="mirrors"><summary>{E(t['open_raw'])} · jsDelivr · githack</summary><ul><li data-file><a id="sub-open" href="{RAW + FILES['verified']}" rel="noopener">{E(t['open_raw'])}</a></li>{mirrors}</ul></details>
 <p class="fresh"><span class="dot"></span><span>{E(fresh)}</span></p>
 </div>
 {trial}
@@ -313,6 +314,45 @@ def landing(lang, status, guides):
     return body, jsonld
 
 
+# ---------------------------------------------------------------- one-tap import
+
+def import_page(lang):
+    t, it = LANGS[lang], IMPORT_TEXT[lang]
+    path = f"{lang_prefix(lang)}import/"
+    depth = path.count("/")
+    tabs = "".join(
+        f'<button type="button" role="tab" data-key="{k}" data-hint="{E(h)}" aria-selected="{str(i == 0).lower()}">{E(n)}</button>'
+        for i, (k, n, h) in enumerate(t["tabs"]))
+    dev_tabs = "".join(f'<button type="button" role="tab" data-key="{k}" aria-selected="{str(i == 0).lower()}">{E(n)}</button>'
+                       for i, (k, n) in enumerate(t["devices"]))
+    lists = ""
+    for i, (dev, _) in enumerate(t["devices"]):
+        rows = "".join(
+            f'<div class="imp-row"><a class="btn btn-primary imp-btn" data-app="{app}" data-ev="import-{app.lower()}" href="#">{ICON["copy-lg"].replace("copy", "add") if False else ICON["plus"]} {E(it["add"].format(app=app))}</a>'
+            f'<a class="btn btn-ghost btn-sm" href="{STORE[(app, dev)]}" rel="noopener">{E(it["get"])} {ICON["ext"]}</a></div>'
+            for app in IMPORT_APPS[dev])
+        lists += f'<div class="imp-list" data-dev="{dev}"{"" if i == 0 else " hidden"}>{rows}</div>'
+    body = f"""<div class="wrap" style="padding:32px 0 64px;max-width:720px">
+<h1 style="font-size:clamp(28px,4vw,40px)">{E(it['h'])}</h1>
+<p class="lead" style="margin:12px 0 24px">{E(it['p'])}</p>
+<div class="card sub">
+<div class="seg" id="sub-seg" role="tablist">{tabs}</div>
+<p class="seg-hint" id="sub-hint">{E(t['tabs'][0][2])}</p>
+<div class="seg seg-4" id="dev-seg" role="tablist">{dev_tabs}</div>
+{lists}
+<p class="note">{E(it['miss'])}</p>
+</div>
+<div class="card sub" style="margin-top:16px">
+<p>{E(it['other'])}</p>
+<div class="url" id="sub-url">{RAW + FILES['verified']}</div>
+<div class="sub-row"><button class="btn btn-ghost" type="button" data-copy-from="#sub-url" data-toast="{E(t['copied'])}" data-ev="copy-import-page">{ICON['copy']}<span class="label">{E(t['copy'])}</span></button>
+<a class="btn btn-ghost" id="sub-open" href="{RAW + FILES['verified']}" rel="noopener">{ICON['file']} {E(t['open_raw'])}</a></div>
+</div>
+</div>"""
+    return path, page(lang, path, f"{it['title']} – vpn-free-russia", it["desc"], body, depth,
+                      alternates={c: f"{lang_prefix(c)}import/" for c in LANGS}, data={"deeplinks": DEEPLINKS, "subName": "vpn-free-russia"})
+
+
 # ---------------------------------------------------------------- guides
 
 def load_guides():
@@ -334,6 +374,16 @@ def load_guides():
     return out
 
 
+def icon_copy(url, label):
+    return f'<button class="copy icon" type="button" data-copy="{url}" aria-label="{E(label)}" title="{E(label)}">{ICON["copy"]}</button>'
+
+
+def linkify(text, label):
+    """Escape plain text, then turn bare URLs into code + icon copy button."""
+    out = E(text)
+    return re.sub(r"(https?://[^\s<]+[^\s<.,;:)])", lambda m: f"<code>{m.group(1)}</code>{icon_copy(m.group(1), label)}", out)
+
+
 def md_to_html(md_text, slugs, copy_label="Copy"):
     def link(m):
         target = m.group(2)
@@ -352,7 +402,10 @@ def md_to_html(md_text, slugs, copy_label="Copy"):
         u = m.group(1)
         return (f'<div class="url">{u}</div><p><button class="copy" type="button" data-copy="{u}">{ICON["copy"]}'
                 f'<span class="label">{copy_label}</span></button></p>')
-    return re.sub(r"<p><code>(https?://[^<\s]+)</code></p>", urlblock, out)
+    out = re.sub(r"<p><code>(https?://[^<\s]+)</code></p>", urlblock, out)
+    # every other URL in code (inline or in a block) gets an icon copy button
+    out = re.sub(r"<pre><code(?: class=\"[^\"]*\")?>(https?://[^<\s]+)\s*</code></pre>", urlblock, out)
+    return re.sub(r"(?<!<div class=\"url\">)<code>(https?://[^<\s]+)</code>", lambda m: m.group(0) + icon_copy(m.group(1), copy_label), out)
 
 
 def guide_page(g, slugs):
@@ -512,6 +565,10 @@ def main():
         pages.append((p, None))
     write("guides/", guides_index(guides))
     pages.append(("guides/", None))
+    for lang in LANGS:
+        p, h = import_page(lang)
+        write(p, h)
+        pages.append((p, None))
     for lang in ("ru", "en"):
         p, h = stats_page(lang, status)
         write(p, h)

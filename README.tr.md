@@ -19,7 +19,7 @@
 **Ücretsiz, herkese açık V2Ray / Xray abonelikleri: VLESS Reality, Hysteria2, Trojan, VMess, Shadowsocks ve TUIC — açık kaynaklardan toplanır, tekrarlar silinir ve yaklaşık her 2 saatte bir TCP ile kontrol edilir.**
 
 <p>
-<a href="https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/verified_configs.txt"><img src="assets/buttons/free-tr.svg" alt="Ücretsiz VPN al — Kayıt ve ödeme yok" height="76"></a>
+<a href="https://aviamastersgh.github.io/vpn-free-russia/tr/import/"><img src="assets/buttons/free-tr.svg" alt="Ücretsiz VPN al — Kayıt ve ödeme yok" height="76"></a>
 <a href="https://github.com/aviamastersgh/vpn-free-russia/stargazers"><img src="assets/buttons/star-tr.svg" alt=" Projeye destek ol — Senin için ücretsiz, bizim için önemli" height="76"></a>
 </p>
 

@@ -19,7 +19,7 @@
 **اشتراكات V2Ray / Xray عامة ومجانية: VLESS Reality و Hysteria2 و Trojan و VMess و Shadowsocks و TUIC — تُجمع من مصادر مفتوحة، وتُزال المكررات، وتُفحص عبر TCP كل ساعتين تقريباً.**
 
 <p>
-<a href="https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/verified_configs.txt"><img src="assets/buttons/free-ar.svg" alt="احصل على VPN مجاني — بدون تسجيل أو دفع" height="76"></a>
+<a href="https://aviamastersgh.github.io/vpn-free-russia/ar/import/"><img src="assets/buttons/free-ar.svg" alt="احصل على VPN مجاني — بدون تسجيل أو دفع" height="76"></a>
 <a href="https://github.com/aviamastersgh/vpn-free-russia/stargazers"><img src="assets/buttons/star-ar.svg" alt=" ادعم المشروع — مجاني لك، ومهم لنا" height="76"></a>
 </p>
 
