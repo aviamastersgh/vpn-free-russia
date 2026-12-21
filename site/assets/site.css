@@ -97,6 +97,8 @@ html[dir=rtl][data-theme=dark] .switch::after{transform:translateX(-16px)}
 .copy{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 10px;border-radius:var(--r-sm);border:1px solid var(--line-2);background:var(--surface);color:var(--ink);font:600 13px var(--font);cursor:pointer;white-space:nowrap}
 .copy:hover{border-color:var(--blue);color:var(--blue-ink)}
 .copy.done{border-color:var(--ok);color:var(--ok)}
+.copy.icon{width:30px;height:30px;padding:0;justify-content:center;vertical-align:middle;margin-inline-start:6px}
+.faq code,.prose p code{word-break:break-all}
 
 /* hero */
 .hero{padding:56px 0 32px}
@@ -262,3 +264,7 @@ footer nav a{color:var(--text)}
   .top-actions .btn-label{display:none}
   .wrap{width:min(1120px,100% - 32px)}
 }
+.imp-list{display:grid;gap:8px}
+.imp-row{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center}
+.imp-btn{justify-content:flex-start;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.imp-row .btn-sm{height:48px}

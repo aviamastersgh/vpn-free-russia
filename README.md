@@ -19,12 +19,12 @@
 **Бесплатные рабочие VPN-конфиги и VPN-подписки для России: VLESS Reality, Hysteria2, Trojan, VMess, Shadowsocks и TUIC.**
 
 <p>
-  <a href="https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/verified_configs.txt"><img src="assets/buttons/free-ru.svg" alt=" Получить бесплатный VPN – без регистрации и оплаты" height="76"></a>
-  <a href="https://t.me/NosokVPNBot?start=partner_8655864538"><img src="assets/buttons/stable-ru.svg" alt=" Попробовать VPN бесплатно – для стабильного ежедневного подключения" height="76"></a>
+  <a href="https://aviamastersgh.github.io/vpn-free-russia/import/"><img src="assets/buttons/free-ru.svg" alt="Бесплатные VPN-ключи – регулярное обновление подписки" height="76"></a>
+  <a href="https://t.me/NosokVPNBot?start=partner_8655864538"><img src="assets/buttons/stable-ru.svg" alt="Устали менять серверы? Попробуйте стабильный VPN бесплатно" height="76"></a>
 </p>
 
 <!-- STATS_START -->
-<p><a href="https://github.com/aviamastersgh/vpn-free-russia/stargazers"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badges/stars-ru-dark.svg?v=202612211459"><img src="assets/badges/stars-ru-light.svg?v=202612211459" alt="Звёзды на GitHub" height="40"></picture></a></p>
+<p><a href="https://github.com/aviamastersgh/vpn-free-russia"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badges/stars-ru-dark.svg?v=202612211459"><img src="assets/badges/stars-ru-light.svg?v=202612211459" alt="Звёзды на GitHub" height="40"></picture></a></p>
 <p><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badges/stats-ru-dark.svg?v=202612211459"><img src="assets/badges/stats-ru-light.svg?v=202612211459" alt="Конфигов: 11230 · TCP-проверку прошли: 500 · для белых списков РФ: 31 · обновляется автоматически" height="62"></picture></p>
 <!-- STATS_END -->
 
@@ -39,7 +39,7 @@
 Интернет и доступ к отдельным сайтам могут работать нестабильно. Поэтому **не откладывайте на потом**: сохраните эту страницу себе, добавьте репозиторий в закладки или сделайте Fork, чтобы у вас остался источник инструкций и ссылок.
 
 <p align="center">
-  <a href="https://github.com/aviamastersgh/vpn-free-russia/stargazers"><img src="assets/buttons/save-star-ru.svg" alt=" Поставить звезду – чтобы не потерять проект" height="60"></a>
+  <a href="https://github.com/aviamastersgh/vpn-free-russia"><img src="assets/buttons/save-star-ru.svg" alt=" Поставить звезду – чтобы не потерять проект" height="60"></a>
   <a href="https://github.com/aviamastersgh/vpn-free-russia/fork"><img src="assets/buttons/save-fork-ru.svg" alt=" Сохранить через Fork – своя копия на случай блокировки" height="60"></a>
   <a href="https://github.com/aviamastersgh/vpn-free-russia"><img src="assets/buttons/save-bookmark-ru.svg" alt=" Добавить в закладки – ссылка всегда под рукой" height="60"></a>
 </p>
@@ -129,7 +129,7 @@ https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/verified_co
 Если бесплатные публичные серверы часто перегружаются и вам нужен более стабильный вариант для ежедневного использования:
 
 <p align="center">
-  <a href="https://t.me/NosokVPNBot?start=partner_8655864538"><img src="assets/buttons/stable-md-ru.svg" alt=" Попробовать VPN бесплатно – пробный период в Telegram-боте" height="60"></a>
+  <a href="https://t.me/NosokVPNBot?start=partner_8655864538"><img src="assets/buttons/stable-md-ru.svg" alt="Устали менять серверы? Попробуйте стабильный VPN бесплатно" height="60"></a>
 </p>
 
 <p align="center"><sub><a href="https://t.me/NosokVPNBot?start=partner_8655864538">или откройте бота напрямую →</a></sub></p>
@@ -697,7 +697,7 @@ https://cdn.jsdelivr.net/gh/aviamastersgh/vpn-free-russia@main/verified_configs.
 
 ### Пожалуйста, сделайте хотя бы одно:
 
- [Поставьте Star](https://github.com/aviamastersgh/vpn-free-russia/stargazers)
+ [Поставьте Star](https://github.com/aviamastersgh/vpn-free-russia)
 
  [Сделайте Fork](https://github.com/aviamastersgh/vpn-free-russia/fork)
 
@@ -738,7 +738,7 @@ https://cdn.jsdelivr.net/gh/aviamastersgh/vpn-free-russia@main/verified_configs.
 - самостоятельно разбираться с каждым нерабочим узлом.
 
 <p align="center">
-  <a href="https://t.me/NosokVPNBot?start=partner_8655864538"><img src="assets/buttons/stable-md-ru.svg" alt=" Попробовать VPN бесплатно – пробный период в Telegram-боте" height="60"></a>
+  <a href="https://t.me/NosokVPNBot?start=partner_8655864538"><img src="assets/buttons/stable-md-ru.svg" alt="Устали менять серверы? Попробуйте стабильный VPN бесплатно" height="60"></a>
 </p>
 
 <p align="center"><sub><a href="https://t.me/NosokVPNBot?start=partner_8655864538">Открыть @NosokVPNBot →</a></sub></p>
@@ -940,7 +940,12 @@ TCP ping проверяет сетевую доступность порта.
 <details>
 <summary><strong>Как добавить подписку в Happ?</strong></summary>
 
-1. Скопируйте ссылку `https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/verified_configs.txt`.
+1. Скопируйте ссылку:
+
+   ```text
+   https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/verified_configs.txt
+   ```
+
 2. Откройте Happ и нажмите `+`.
 3. Выберите вставку из буфера обмена – подписка появится в списке.
 4. Обновите подписку и выберите сервер с наименьшей задержкой.
@@ -1103,7 +1108,7 @@ ru_configs.txt
 **Спасибо, что сохраняете проект и возвращаетесь за обновлениями.**
 
 <p align="center">
-  <a href="https://github.com/aviamastersgh/vpn-free-russia/stargazers"><img src="assets/buttons/save-star-ru.svg" alt=" Поставить звезду" height="60"></a>
+  <a href="https://github.com/aviamastersgh/vpn-free-russia"><img src="assets/buttons/save-star-ru.svg" alt=" Поставить звезду" height="60"></a>
   <a href="https://github.com/aviamastersgh/vpn-free-russia/fork"><img src="assets/buttons/save-fork-ru.svg" alt=" Сделать Fork" height="60"></a>
   <a href="https://github.com/aviamastersgh/vpn-free-russia/discussions"><img src="assets/buttons/review-ru.svg" alt=" Оставить отзыв" height="60"></a>
 </p>
@@ -1137,13 +1142,13 @@ ru_configs.txt
 Нужен прокси только для Telegram – [MTProto-прокси в mtproto-free-russia](https://github.com/aviamastersgh/mtproto-free-russia).
 
 <p>
-  <a href="https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/verified_configs.txt"><img src="assets/buttons/free-sm-ru.svg" alt=" Бесплатная подписка" height="44"></a>
-  <a href="https://github.com/aviamastersgh/vpn-free-russia/stargazers"><img src="assets/buttons/star-sm-ru.svg" alt=" Поставить звезду" height="44"></a>
+  <a href="https://aviamastersgh.github.io/vpn-free-russia/import/"><img src="assets/buttons/free-sm-ru.svg" alt="Бесплатные VPN-ключи" height="44"></a>
+  <a href="https://github.com/aviamastersgh/vpn-free-russia"><img src="assets/buttons/star-sm-ru.svg" alt=" Поставить звезду" height="44"></a>
   <a href="https://aviamastersgh.github.io/vpn-free-russia/"><img src="assets/buttons/site-ru.svg" alt=" Сайт проекта" height="44"></a>
   <a href="docs/README.md"><img src="assets/buttons/docs-ru.svg" alt=" Все инструкции" height="44"></a>
 </p>
 
-<a href="https://github.com/aviamastersgh/vpn-free-russia/stargazers"> Star</a>
+<a href="https://github.com/aviamastersgh/vpn-free-russia"> Star</a>
 &nbsp; · &nbsp;
 <a href="https://github.com/aviamastersgh/vpn-free-russia/fork"> Fork</a>
 &nbsp; · &nbsp;

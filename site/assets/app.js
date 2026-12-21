@@ -46,6 +46,7 @@
     if (!text || !(await copyText(text))) return;
     showToast(btn.dataset.toast || T.copied);
     const label = $(".label", btn);
+    if (!label) { btn.classList.add("done"); setTimeout(() => btn.classList.remove("done"), 1600); }
     if (label) {
       const prev = label.textContent; label.textContent = btn.dataset.done || T.copiedShort;
       btn.classList.add("done"); setTimeout(() => { label.textContent = prev; btn.classList.remove("done"); }, 1600);
@@ -70,13 +71,30 @@
     const url = T.lists[key];
     $("#sub-url").textContent = url;
     $("#sub-hint").textContent = b.dataset.hint;
-    $("#sub-open").href = url;
+    const so = $("#sub-open"); if (so) so.href = url;
     $$("[data-mirror]").forEach((el) => { const m = el.dataset.mirror.replace("{file}", T.files[key]); $("code", el).textContent = m; $(".copy", el).dataset.copy = m; });
   });
 
+  /* one-tap import: build deep links for the selected list; pick device from user agent */
+  const buildLinks = () => {
+    if (!T.deeplinks) return;
+    const url = $("#sub-url")?.textContent.trim();
+    $$("[data-app]").forEach((a) => {
+      const tpl = T.deeplinks[a.dataset.app];
+      a.href = tpl.replace("{u}", url).replace("{e}", encodeURIComponent(url)).replace("{n}", encodeURIComponent(T.subName));
+    });
+  };
+  if (subSeg) subSeg.addEventListener("click", () => setTimeout(buildLinks, 0));
+  buildLinks();
+
   /* clients by device */
   const devSeg = $("#dev-seg");
-  if (devSeg) bindSeg(devSeg, (key) => { $$("[data-dev]").forEach((l) => { l.hidden = l.dataset.dev !== key; }); });
+  if (devSeg) {
+    bindSeg(devSeg, (key) => { $$("[data-dev]").forEach((l) => { l.hidden = l.dataset.dev !== key; }); });
+    const ua = navigator.userAgent;
+    const dev = /Android/i.test(ua) ? "android" : /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1) ? "ios" : /Windows/i.test(ua) ? "windows" : /Macintosh/i.test(ua) ? "macos" : "";
+    if (dev) $(`button[data-key="${dev}"]`, devSeg)?.click();
+  }
 
   /* servers catalog – loaded only on request */
   const box = $("#servers-box");

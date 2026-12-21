@@ -99,10 +99,10 @@ def button(name, size, color, icon, title, sub="", rtl=False):
 
 # name, size, color, icon, title, subtitle
 RU = [
-    ("free-ru", "lg", "blue", "bolt", "Получить бесплатный VPN", "Без регистрации и оплаты"),
-    ("stable-ru", "lg", "red", "rocket", "Попробовать VPN бесплатно", "Для стабильного ежедневного подключения"),
+    ("free-ru", "lg", "blue", "bolt", "Бесплатные VPN-ключи", "Регулярное обновление подписки"),
+    ("stable-ru", "lg", "red", "rocket", "Устали менять серверы?", "Попробуйте стабильный VPN бесплатно"),
     ("star-ru", "lg", "amber", "star", "Поддержать проект", "Бесплатно для тебя, важно для нас"),
-    ("stable-md-ru", "md", "red", "rocket", "Попробовать VPN бесплатно", "Пробный период в Telegram-боте"),
+    ("stable-md-ru", "md", "red", "rocket", "Устали менять серверы?", "Попробуйте стабильный VPN бесплатно"),
     ("save-star-ru", "md", "amber", "star", "Поставить звезду", "Чтобы не потерять проект"),
     ("save-fork-ru", "md", "slate", "fork", "Сохранить через Fork", "Своя копия на случай блокировки"),
     ("save-bookmark-ru", "md", "slate", "bookmark", "Добавить в закладки", "Ссылка всегда под рукой"),
@@ -112,7 +112,7 @@ RU = [
     ("docs-ru", "sm", "slate", "book", "Все инструкции"),
     ("back-ru", "sm", "slate", "back", "На главную"),
     ("site-ru", "sm", "blue", "globe", "Сайт проекта"),
-    ("free-sm-ru", "sm", "blue", "bolt", "Бесплатная подписка"),
+    ("free-sm-ru", "sm", "blue", "bolt", "Бесплатные VPN-ключи"),
     ("star-sm-ru", "sm", "amber", "star", "Поставить звезду"),
 ]
 

@@ -6,6 +6,56 @@ Partner trial block exists only in RU (the bot is Russian-only).
 
 PARTNER = "https://t.me/NosokVPNBot?start=partner_8655864538"
 
+# One-tap import links (verified formats). {u} = raw URL, {e} = URL-encoded, {n} = name.
+DEEPLINKS = {
+    "Hiddify": "hiddify://import/{u}#{n}",
+    "Happ": "happ://add/{u}",
+    "v2rayNG": "v2rayng://install-config?url={e}&name={n}",
+    "Streisand": "streisand://import/{u}#{n}",
+    "Karing": "karing://install-config?url={e}&name={n}",
+    "v2Box": "v2box://install-sub?url={e}&name={n}",
+}
+IMPORT_APPS = {
+    "android": ["Hiddify", "Happ", "v2rayNG", "Karing"],
+    "ios": ["Streisand", "Happ", "v2Box", "Karing"],
+    "windows": ["Hiddify", "Happ", "Karing"],
+    "macos": ["Hiddify", "Happ", "Karing"],
+}
+STORE = {
+    ("Hiddify", "android"): "https://github.com/hiddify/hiddify-next/releases",
+    ("Hiddify", "windows"): "https://github.com/hiddify/hiddify-next/releases", ("Hiddify", "macos"): "https://github.com/hiddify/hiddify-next/releases",
+    ("Happ", "android"): "https://play.google.com/store/apps/details?id=com.happproxy", ("Happ", "ios"): "https://apps.apple.com/us/app/happ-proxy-utility/id6504287215",
+    ("Happ", "windows"): "https://github.com/Happ-proxy/happ-desktop/releases", ("Happ", "macos"): "https://apps.apple.com/us/app/happ-proxy-utility/id6504287215",
+    ("v2rayNG", "android"): "https://github.com/2dust/v2rayNG/releases",
+    ("Streisand", "ios"): "https://apps.apple.com/us/app/streisand/id6450534064",
+    ("v2Box", "ios"): "https://apps.apple.com/us/app/v2box-v2ray-client/id6446814690",
+    ("Karing", "android"): "https://github.com/KaringX/karing/releases", ("Karing", "ios"): "https://apps.apple.com/us/app/karing/id6472431552",
+    ("Karing", "windows"): "https://github.com/KaringX/karing/releases", ("Karing", "macos"): "https://github.com/KaringX/karing/releases",
+}
+
+IMPORT_TEXT = {
+    "ru": dict(title="Добавить VPN-подписку в приложение в одно касание", desc="Импорт бесплатной VPN-подписки в Hiddify, Happ, v2rayNG, Streisand, Karing и v2Box одним нажатием.",
+               h="Добавить подписку в приложение", p="Выберите установленное приложение – подписка добавится сама. Устройство определено автоматически.",
+               add="Добавить в {app}", get="Скачать", miss="Если приложение не открылось, оно не установлено. Скачайте его и нажмите кнопку ещё раз.",
+               other="Другой клиент (NekoBox, v2rayN и другие): скопируйте ссылку и добавьте её вручную."),
+    "en": dict(title="Add a VPN subscription to your app in one tap", desc="One-tap import of the free VPN subscription into Hiddify, Happ, v2rayNG, Streisand, Karing and v2Box.",
+               h="Add the subscription to an app", p="Pick an installed app – the subscription is added automatically. Your device is detected for you.",
+               add="Add to {app}", get="Download", miss="If nothing opened, the app is not installed. Install it and tap the button again.",
+               other="Another client (NekoBox, v2rayN and others): copy the link and add it manually."),
+    "zh": dict(title="一键将 VPN 订阅导入客户端", desc="一键把免费 VPN 订阅导入 Hiddify、Happ、v2rayNG、Streisand、Karing 和 v2Box。",
+               h="导入到客户端", p="选择已安装的客户端，订阅会自动添加。已自动识别你的设备。",
+               add="导入到 {app}", get="下载", miss="如果没有打开应用，说明尚未安装。安装后再点一次。", other="其他客户端（NekoBox、v2rayN 等）：复制链接后手动添加。"),
+    "fa": dict(title="افزودن سابسکریپشن VPN به برنامه با یک لمس", desc="افزودن سابسکریپشن رایگان به Hiddify، Happ، v2rayNG، Streisand، Karing و v2Box با یک لمس.",
+               h="افزودن سابسکریپشن به برنامه", p="برنامه نصب‌شده را انتخاب کنید تا سابسکریپشن خودکار اضافه شود. دستگاه شما خودکار تشخیص داده شد.",
+               add="افزودن به {app}", get="دانلود", miss="اگر برنامه باز نشد، نصب نیست. آن را نصب کنید و دوباره بزنید.", other="کلاینت دیگر (NekoBox، v2rayN و ...): لینک را کپی و دستی اضافه کنید."),
+    "tr": dict(title="VPN aboneliğini uygulamaya tek dokunuşla ekle", desc="Ücretsiz VPN aboneliğini Hiddify, Happ, v2rayNG, Streisand, Karing ve v2Box'a tek dokunuşla ekle.",
+               h="Aboneliği uygulamaya ekle", p="Yüklü uygulamayı seç – abonelik otomatik eklenir. Cihazın otomatik algılandı.",
+               add="{app} uygulamasına ekle", get="İndir", miss="Uygulama açılmadıysa yüklü değildir. Yükleyip düğmeye tekrar bas.", other="Başka istemci (NekoBox, v2rayN vb.): bağlantıyı kopyala ve elle ekle."),
+    "ar": dict(title="أضف اشتراك VPN إلى التطبيق بلمسة واحدة", desc="استيراد اشتراك VPN المجاني إلى Hiddify و Happ و v2rayNG و Streisand و Karing و v2Box بلمسة واحدة.",
+               h="إضافة الاشتراك إلى التطبيق", p="اختر التطبيق المثبّت وسيُضاف الاشتراك تلقائياً. تم التعرف على جهازك تلقائياً.",
+               add="إضافة إلى {app}", get="تنزيل", miss="إذا لم يُفتح التطبيق فهو غير مثبّت. ثبّته ثم اضغط الزر مرة أخرى.", other="عميل آخر (NekoBox و v2rayN وغيرها): انسخ الرابط وأضفه يدوياً."),
+}
+
 CLIENTS = {
     "android": [("v2rayNG", "https://github.com/2dust/v2rayNG/releases"),
                 ("Hiddify", "https://github.com/hiddify/hiddify-next/releases"),
@@ -40,8 +90,8 @@ LANGS = {
     copy="Скопировать ссылку", copied="Ссылка скопирована", copy_short="Скопировать", copied_short="Скопировано",
     fresh="Обновлено {date} в {time} {tz}. TCP-проверку прошли {n} серверов.",
     open_raw="Открыть файл",
-    trial_h="Публичные серверы перегружены?",
-    trial_p="Стабильный VPN для ежедневной работы: пробный период бесплатно, подключение в Telegram-боте.",
+    trial_h="Устали менять серверы?",
+    trial_p="Попробуйте стабильный VPN бесплатно – пробный период и подключение в Telegram-боте.",
     trial_btn="Попробовать VPN бесплатно",
     steps_h="Как подключить",
     steps=[("Скопируйте ссылку", "Кнопка «Скопировать ссылку» выше. Начните со списка «Проверенные»."),
@@ -156,7 +206,7 @@ LANGS["zh"] = _short(
     [("android", "Android"), ("ios", "iPhone / iPad"), ("windows", "Windows"), ("macos", "macOS")], "所有客户端均免费，链接指向官方页面。",
     "节点", "用于手动导入的单个节点。日常使用建议订阅，它会自动更新。", "显示节点", "按服务器、国家或协议搜索", "全部协议",
     "没有匹配的结果", "正在加载…", "加载失败，请刷新页面或在 GitHub 打开文件。", "第", "上一页", "下一页", "找到",
-    "常见问题", [("真的免费吗？", "是的。订阅公开，无需注册或付费。"), ("raw.githubusercontent.com 打不开怎么办？", "使用 jsDelivr 镜像：cdn.jsdelivr.net/gh/aviamastersgh/vpn-free-russia@main/verified_configs.txt"), ("为什么节点会失效？", "公共节点容易拥堵或被封。更新订阅并换一个节点。")],
+    "常见问题", [("真的免费吗？", "是的。订阅公开，无需注册或付费。"), ("raw.githubusercontent.com 打不开怎么办？", "使用 jsDelivr 镜像：https://cdn.jsdelivr.net/gh/aviamastersgh/vpn-free-russia@main/verified_configs.txt"), ("为什么节点会失效？", "公共节点容易拥堵或被封。更新订阅并换一个节点。")],
     "有帮助吗？", "在 GitHub 点个 Star，让更多人找到这个项目。", "在 GitHub 点 Star",
     "公共 VPN 配置的独立聚合项目。服务器属于第三方，不保证可用性。", ("页面不存在", "该页面不存在。订阅和说明在首页。", "返回首页"))
 
@@ -221,3 +271,7 @@ _EXTRA = {
 for _k, (_th, _facts) in _EXTRA.items():
     LANGS[_k]["th"] = _th
     LANGS[_k]["facts"] = _facts
+
+_IMPORT_BTN = {'ru': 'Добавить в приложение', 'en': 'Add to app', 'zh': '导入客户端', 'fa': 'افزودن به برنامه', 'tr': 'Uygulamaya ekle', 'ar': 'أضف إلى التطبيق'}
+for _k, _v in _IMPORT_BTN.items():
+    LANGS[_k]['import_btn'] = _v
