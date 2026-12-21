@@ -29,6 +29,6 @@ https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/verified_co
   <a href="https://aviamastersgh.github.io/vpn-free-russia/import/"><img src="../../assets/buttons/free-ru.svg" alt="Бесплатные VPN-ключи – регулярное обновление подписки" height="76"></a>
   <a href="https://t.me/NosokVPNBot?start=partner_8655864538"><img src="../../assets/buttons/stable-ru.svg" alt="Устали менять серверы? Попробуйте стабильный VPN бесплатно" height="76"></a>
   <br>
-  <a href="https://github.com/aviamastersgh/vpn-free-russia/stargazers"><img src="../../assets/buttons/star-sm-ru.svg" alt=" Поставить звезду" height="44"></a>
+  <a href="https://github.com/aviamastersgh/vpn-free-russia"><img src="../../assets/buttons/star-sm-ru.svg" alt=" Поставить звезду" height="44"></a>
 </p>
 <!-- CTA:END -->

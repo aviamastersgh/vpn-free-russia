@@ -176,7 +176,7 @@ def page(lang, path, title, desc, body, depth, *, alternates=None, jsonld=None, 
 <button class="row" id="theme-toggle" type="button" role="switch" aria-checked="false">{E(t['menu_theme'])}<span class="switch" aria-hidden="true"></span></button>
 <div class="sheet-bottom">
 <a href="{GH}" rel="noopener">{E(t['menu_github'])} {ICON['github']}</a>
-<a class="btn btn-ghost btn-block" href="{GH}/stargazers" rel="noopener">{ICON['star']} {E(t['star_btn'])}</a>
+<a class="btn btn-ghost btn-block" href="{GH}" rel="noopener">{ICON['star']} {E(t['star_btn'])}</a>
 </div></div></div>
 <main id="main">
 {body}
@@ -305,7 +305,7 @@ def landing(lang, status, guides):
 <section><div class="wrap">
 <div class="card star">
 <div class="star-l">{ICON['star-lg']}<div><h3>{E(t['star_h'])}</h3><p>{E(t['star_p'])}</p></div></div>
-<a class="btn btn-ghost" href="{GH}/stargazers" rel="noopener" data-ev="star">{ICON['github']} {E(t['star_btn'])}</a>
+<a class="btn btn-ghost" href="{GH}" rel="noopener" data-ev="star">{ICON['github']} {E(t['star_btn'])}</a>
 </div>
 </div></section>
 """
@@ -418,7 +418,7 @@ def guide_page(g, slugs):
 <button class="btn btn-primary btn-block" type="button" data-copy-from="#sub-url" data-toast="{E(t['copied'])}">{ICON['copy']}<span class="label">{E(t['copy'])}</span></button>
 </div>
 {f'<div class="card"><h3>{E(t["trial_h"])}</h3><p>{E(t["trial_p"])}</p><a class="btn btn-black btn-block" href="{PARTNER}" rel="noopener" data-ev="trial-guide">{ICON["tg"]} {E(t["trial_btn"])}</a></div>' if g['lang'] == 'ru' else ''}
-<div class="card"><a class="btn btn-ghost btn-block" href="{GH}/stargazers" rel="noopener">{ICON['star']} {E(t['star_btn'])}</a></div>
+<div class="card"><a class="btn btn-ghost btn-block" href="{GH}" rel="noopener">{ICON['star']} {E(t['star_btn'])}</a></div>
 </aside>"""
     body = f"""<div class="wrap">
 <nav class="crumbs" aria-label="breadcrumbs"><a href="{home}">{E(t['crumbs_home'])}</a><span>/</span><a href="../">{E(t['guides_h'])}</a><span>/</span><span>{E(g['title'])}</span></nav>

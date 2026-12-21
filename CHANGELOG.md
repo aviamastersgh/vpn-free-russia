@@ -45,6 +45,6 @@ All notable changes to this project are documented here.
 
 <!-- CTA:START -->
 <p align="center">
-  <a href="https://github.com/aviamastersgh/vpn-free-russia/stargazers"><img src="assets/buttons/star-sm-en.svg" alt=" Support the project" height="44"></a>
+  <a href="https://github.com/aviamastersgh/vpn-free-russia"><img src="assets/buttons/star-sm-en.svg" alt=" Support the project" height="44"></a>
 </p>
 <!-- CTA:END -->
