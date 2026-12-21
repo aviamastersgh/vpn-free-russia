@@ -1,137 +1,62 @@
-name: Publish GitHub Pages
+name: Build and deploy site
 
+# Called by vpn-update.yml after a fresh dataset is committed, and run on its
+# own for manual site/docs changes. A push made with GITHUB_TOKEN does not
+# start other workflows, so the updater calls this one directly.
 on:
   push:
     branches: [main]
+    paths: ['site/**', 'docs/**', 'assets/**', 'scripts/build_site.py', '.github/workflows/pages.yml']
+  pull_request:
+    branches: [main]
   workflow_dispatch:
+  workflow_call:
+    inputs:
+      ref:
+        description: Commit to build (the one the updater just pushed)
+        type: string
+        required: false
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
-  group: publish-pages
-  cancel-in-progress: true
+  group: pages-deploy
+  cancel-in-progress: false
 
 jobs:
-  publish:
+  build:
     runs-on: ubuntu-latest
-
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
         with:
-          fetch-depth: 1
-
-      - name: Generate configs.json
+          ref: ${{ inputs.ref || github.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Build site
+        run: python3 scripts/build_site.py
+      - name: Check site
         run: |
-          set -e
+          set -euo pipefail
+          for f in index.html configs.json status.json sitemap.xml robots.txt .nojekyll; do
+            test -e "_site/$f" || { echo "missing _site/$f"; exit 1; }
+          done
+          python3 -c "import json;d=json.load(open('_site/configs.json'));assert len(d['verified'])>0 and len(d['all'])>0"
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
 
-          python3 - <<'PY'
-          import json
-          from datetime import datetime, timezone
-          from pathlib import Path
-
-          root = Path.cwd()
-          site = root / "site"
-          site.mkdir(exist_ok=True)
-
-          def load_file(name):
-              p = root / name
-
-              if not p.exists():
-                  return []
-
-              result = []
-              seen = set()
-
-              for line in p.read_text(
-                  encoding="utf-8",
-                  errors="replace"
-              ).splitlines():
-
-                  value = line.strip()
-
-                  if not value:
-                      continue
-
-                  if value.startswith("#"):
-                      continue
-
-                  if value in seen:
-                      continue
-
-                  seen.add(value)
-                  result.append(value)
-
-              return result
-
-          verified = load_file("verified_configs.txt")
-          all_configs = load_file("all_configs.txt")
-
-          data = {
-              "updated": datetime.now(timezone.utc).isoformat(),
-              "verified": verified,
-              "all": all_configs
-          }
-
-          output = site / "configs.json"
-
-          output.write_text(
-              json.dumps(
-                  data,
-                  ensure_ascii=False,
-                  separators=(",", ":")
-              ),
-              encoding="utf-8"
-          )
-
-          print("verified:", len(verified))
-          print("all:", len(all_configs))
-          print("file:", output)
-          print("size:", output.stat().st_size)
-          PY
-
-          test -s site/configs.json
-
-      - name: Prepare site
-        run: |
-          set -e
-
-          test -f site/index.html
-          test -f site/configs.json
-
-          rm -rf /tmp/gh-pages
-          mkdir -p /tmp/gh-pages
-
-          cp -a site/. /tmp/gh-pages/
-
-          touch /tmp/gh-pages/.nojekyll
-
-          echo "=== PUBLISHED FILES ==="
-          find /tmp/gh-pages -maxdepth 1 -type f \
-            -printf '%f %s bytes\n' | sort
-
-      - name: Publish gh-pages
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          set -e
-
-          git config --global user.name "github-actions[bot]"
-          git config --global user.email \
-            "41898282+github-actions[bot]@users.noreply.github.com"
-
-          cd /tmp/gh-pages
-
-          git init
-          git checkout -b gh-pages
-
-          git add -A
-          git commit -m "deploy: update VPN site"
-
-          git remote add origin \
-            "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
-
-          git push --force origin gh-pages
-
-          echo "=== DEPLOYED ==="
+  deploy:
+    if: github.event_name != 'pull_request'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
