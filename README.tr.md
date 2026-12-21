@@ -19,7 +19,7 @@
 **Ücretsiz, herkese açık V2Ray / Xray abonelikleri: VLESS Reality, Hysteria2, Trojan, VMess, Shadowsocks ve TUIC — açık kaynaklardan toplanır, tekrarlar silinir ve yaklaşık her 2 saatte bir TCP ile kontrol edilir.**
 
 <p>
-<a href="https://aviamastersgh.github.io/vpn-free-russia/tr/import/?auto=1&list=all"><img src="assets/buttons/free-tr.svg" alt="Ücretsiz VPN al — Kayıt ve ödeme yok" height="76"></a>
+<a href="https://aviamastersgh.github.io/vpn-free-russia/tr/import/?auto=1&list=ru"><img src="assets/buttons/free-tr.svg" alt="Ücretsiz VPN al — Kayıt ve ödeme yok" height="76"></a>
 <a href="https://aviamastersgh.github.io/vpn-free-russia/tr/star/"><img src="assets/buttons/star-tr.svg" alt=" Projeye destek ol — Senin için ücretsiz, bizim için önemli" height="76"></a>
 </p>
 
@@ -37,7 +37,13 @@
 **1. Abonelik bağlantısını kopyala**
 
 ```text
-https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/verified_configs.txt
+https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/ru_configs.txt
+```
+
+İkinci adım – ana listede çalışan sunucu azsa:
+
+```text
+https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/all_configs.txt
 ```
 
 **2. İstemciye ekle:** `+` → *Panodan içe aktar* / *Abonelik ekle*.
@@ -48,15 +54,16 @@ https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/verified_co
 
 | Dosya | Açıklama | Bağlantı |
 |---|---|---|
-| `verified_configs.txt` | Önerilen. host:port TCP kontrolünden geçen yapılandırmalar (en fazla 500) | [raw](https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/verified_configs.txt) |
-| `all_configs.txt` | Tekrarsız tam herkese açık havuz (~11.000) | [raw](https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/all_configs.txt) |
-| `ru_configs.txt` | Yalnızca Rusya: mobil internet beyaz liste senaryosu | [raw](https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/ru_configs.txt) |
+| `ru_configs.txt` | Ana liste. Beyaz listeyle kısıtlanan ağlar için seçilmiş Rus IP aralıklarındaki sunucular | [raw](https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/ru_configs.txt) |
+| `all_configs.txt` | İkinci adım: tekrarsız tam havuz (~11.000), Rus sunucular önde | [raw](https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/all_configs.txt) |
+| `verified_configs.txt` | Yalnızca TCP kontrolünü geçen sunucular (en fazla 500) | [raw](https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/verified_configs.txt) |
 
 ## 🪞 Aynalar (raw.githubusercontent.com engelliyse)
 
 ```text
+https://cdn.jsdelivr.net/gh/aviamastersgh/vpn-free-russia@main/ru_configs.txt
+https://raw.githack.com/aviamastersgh/vpn-free-russia/main/ru_configs.txt
 https://cdn.jsdelivr.net/gh/aviamastersgh/vpn-free-russia@main/verified_configs.txt
-https://raw.githack.com/aviamastersgh/vpn-free-russia/main/verified_configs.txt
 https://cdn.jsdelivr.net/gh/aviamastersgh/vpn-free-russia@main/all_configs.txt
 ```
 

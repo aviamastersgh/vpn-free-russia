@@ -206,8 +206,8 @@ def landing(lang, status, guides):
         f'<button type="button" role="tab" data-key="{k}" data-hint="{E(h)}" aria-selected="{str(i == 0).lower()}">{E(n)}</button>'
         for i, (k, n, h) in enumerate(t["tabs"]))
     mirrors = "".join(
-        f'<li data-mirror="{m}"><code>{E(m.format(file=FILES["verified"]))}</code>'
-        f'<button class="copy" type="button" data-copy="{E(m.format(file=FILES["verified"]))}">{ICON["copy"]}<span class="label">{E(t["copy_short"])}</span></button></li>'
+        f'<li data-mirror="{m}"><code>{E(m.format(file=FILES[t["tabs"][0][0]]))}</code>'
+        f'<button class="copy" type="button" data-copy="{E(m.format(file=FILES[t["tabs"][0][0]]))}">{ICON["copy"]}<span class="label">{E(t["copy_short"])}</span></button></li>'
         for m in MIRRORS)
     trial = ""
     if lang == "ru":
@@ -257,12 +257,12 @@ def landing(lang, status, guides):
 <div class="card sub">
 <div class="seg" id="sub-seg" role="tablist">{tabs}</div>
 <p class="seg-hint" id="sub-hint">{E(t['tabs'][0][2])}</p>
-<div class="url" id="sub-url">{RAW + FILES['verified']}</div>
+<div class="url" id="sub-url">{RAW + FILES[t['tabs'][0][0]]}</div>
 <div class="sub-row">
 <button class="btn btn-primary btn-lg" type="button" data-copy-from="#sub-url" data-toast="{E(t['copied'])}" data-done="{E(t['copied'])}" data-ev="copy-subscription">{ICON['copy-lg']}<span class="label">{E(t['copy'])}</span></button>
-<a class="btn btn-ghost btn-lg" href="import/?auto=1&list=all" data-ev="open-import">{ICON['plus']} {E(IMPORT_TEXT[lang]['h'].split(' ')[0] if False else t['import_btn'])}</a>
+<a class="btn btn-ghost btn-lg" href="import/?auto=1&list=ru" data-ev="open-import">{ICON['plus']} {E(IMPORT_TEXT[lang]['h'].split(' ')[0] if False else t['import_btn'])}</a>
 </div>
-<details class="mirrors"><summary>{E(t['open_raw'])} · jsDelivr · githack</summary><ul><li data-file><a id="sub-open" href="{RAW + FILES['verified']}" rel="noopener">{E(t['open_raw'])}</a></li>{mirrors}</ul></details>
+<details class="mirrors"><summary>{E(t['open_raw'])} · jsDelivr · githack</summary><ul><li data-file><a id="sub-open" href="{RAW + FILES[t['tabs'][0][0]]}" rel="noopener">{E(t['open_raw'])}</a></li>{mirrors}</ul></details>
 <p class="fresh"><span class="dot"></span><span>{E(fresh)}</span></p>
 </div>
 {trial}
@@ -346,9 +346,9 @@ def import_page(lang):
 </div>
 <div class="card sub" style="margin-top:16px">
 <p>{E(it['other'])}</p>
-<div class="url" id="sub-url">{RAW + FILES['verified']}</div>
+<div class="url" id="sub-url">{RAW + FILES[t['tabs'][0][0]]}</div>
 <div class="sub-row"><button class="btn btn-ghost" type="button" data-copy-from="#sub-url" data-toast="{E(t['copied'])}" data-ev="copy-import-page">{ICON['copy']}<span class="label">{E(t['copy'])}</span></button>
-<a class="btn btn-ghost" id="sub-open" href="{RAW + FILES['verified']}" rel="noopener">{ICON['file']} {E(t['open_raw'])}</a></div>
+<a class="btn btn-ghost" id="sub-open" href="{RAW + FILES[t['tabs'][0][0]]}" rel="noopener">{ICON['file']} {E(t['open_raw'])}</a></div>
 </div>
 </div>"""
     return path, page(lang, path, f"{it['title']} – vpn-free-russia", it["desc"], body, depth,
@@ -442,7 +442,7 @@ def guide_page(g, slugs):
     home = "../../" + lang_prefix(g["lang"])
     aside = f"""<aside class="aside">
 <div class="card"><h3>{E(t['h1'])}</h3><p>{E(t['tabs'][0][2])}</p>
-<div class="url" id="sub-url">{RAW + FILES['verified']}</div>
+<div class="url" id="sub-url">{RAW + FILES[t['tabs'][0][0]]}</div>
 <button class="btn btn-primary btn-block" type="button" data-copy-from="#sub-url" data-toast="{E(t['copied'])}">{ICON['copy']}<span class="label">{E(t['copy'])}</span></button>
 </div>
 {f'<div class="card"><h3>{E(t["trial_h"])}</h3><p>{E(t["trial_p"])}</p><a class="btn btn-black btn-block" href="{PARTNER}" rel="noopener" data-ev="trial-guide">{ICON["tg"]} {E(t["trial_btn"])}</a></div>' if g['lang'] == 'ru' else ''}
