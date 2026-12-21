@@ -19,7 +19,7 @@
 **سابسکریپشن رایگان و عمومی V2Ray / Xray: VLESS Reality، Hysteria2، Trojan، VMess، Shadowsocks و TUIC — از منابع عمومی جمع‌آوری، حذف تکراری و تقریباً هر ۲ ساعت با TCP بررسی می‌شود.**
 
 <p>
-<a href="https://aviamastersgh.github.io/vpn-free-russia/fa/import/?auto=1&list=all"><img src="assets/buttons/free-fa.svg" alt="دریافت کانفیگ رایگان — بدون ثبت‌نام و پرداخت" height="76"></a>
+<a href="https://aviamastersgh.github.io/vpn-free-russia/fa/import/?auto=1&list=ru"><img src="assets/buttons/free-fa.svg" alt="دریافت کانفیگ رایگان — بدون ثبت‌نام و پرداخت" height="76"></a>
 <a href="https://aviamastersgh.github.io/vpn-free-russia/fa/star/"><img src="assets/buttons/star-fa.svg" alt=" حمایت از پروژه — برای شما رایگان، برای ما مهم" height="76"></a>
 </p>
 
@@ -39,7 +39,13 @@
 **۱. لینک سابسکریپشن را کپی کنید**
 
 ```text
-https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/verified_configs.txt
+https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/ru_configs.txt
+```
+
+قدم دوم – اگر سرور کارآمد در لیست اصلی کم است:
+
+```text
+https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/all_configs.txt
 ```
 
 **۲. در کلاینت اضافه کنید:** `+` ← *Import from clipboard* / *افزودن سابسکریپشن*.
@@ -50,15 +56,16 @@ https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/verified_co
 
 | فایل | توضیح | لینک |
 |---|---|---|
-| `verified_configs.txt` | پیشنهادی. کانفیگ‌هایی که host:port آن‌ها تست TCP را رد کرده (حداکثر ۵۰۰) | [raw](https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/verified_configs.txt) |
-| `all_configs.txt` | کل مجموعه عمومی بدون تکرار (حدود ۱۱٬۰۰۰) | [raw](https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/all_configs.txt) |
-| `ru_configs.txt` | فقط برای روسیه (لیست سفید اینترنت موبایل) | [raw](https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/ru_configs.txt) |
+| `ru_configs.txt` | لیست اصلی. سرورهای روی رنج IP روسیه، انتخاب‌شده برای شبکه‌های دارای لیست سفید | [raw](https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/ru_configs.txt) |
+| `all_configs.txt` | قدم دوم: کل مجموعه بدون تکرار (حدود ۱۱٬۰۰۰)، سرورهای روسیه در ابتدا | [raw](https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/all_configs.txt) |
+| `verified_configs.txt` | فقط سرورهایی که تست TCP را رد کرده‌اند (حداکثر ۵۰۰) | [raw](https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/verified_configs.txt) |
 
 ## 🪞 لینک‌های جایگزین (اگر raw.githubusercontent.com فیلتر است)
 
 ```text
+https://cdn.jsdelivr.net/gh/aviamastersgh/vpn-free-russia@main/ru_configs.txt
+https://raw.githack.com/aviamastersgh/vpn-free-russia/main/ru_configs.txt
 https://cdn.jsdelivr.net/gh/aviamastersgh/vpn-free-russia@main/verified_configs.txt
-https://raw.githack.com/aviamastersgh/vpn-free-russia/main/verified_configs.txt
 https://cdn.jsdelivr.net/gh/aviamastersgh/vpn-free-russia@main/all_configs.txt
 ```
 

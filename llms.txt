@@ -4,9 +4,9 @@
 
 ## Subscriptions
 
-- [TCP-checked list (recommended)](https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/verified_configs.txt): up to 500 servers whose host:port accepted a TCP connection at check time
-- [Russia allowlist list](https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/ru_configs.txt): for restricted mobile internet in Russia
-- [Full pool](https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/all_configs.txt): about 11,000 deduplicated configurations, not checked
+- [Main list (recommended)](https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/ru_configs.txt): servers on Russian IP ranges picked for allowlist-restricted networks, including mobile internet
+- [Full pool – second step](https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/all_configs.txt): about 11,000 deduplicated configurations, Russian servers first
+- [TCP-checked list](https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/verified_configs.txt): up to 500 servers whose host:port accepted a TCP connection at check time
 - [Live counts and check time](https://aviamastersgh.github.io/vpn-free-russia/status.json)
 
 ## Site

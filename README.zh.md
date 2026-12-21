@@ -19,7 +19,7 @@
 **免费公共 V2Ray / Xray 订阅：VLESS Reality、Hysteria2、Trojan、VMess、Shadowsocks、TUIC。从公开来源收集、去重，约每 2 小时进行一次 TCP 检测。**
 
 <p>
-<a href="https://aviamastersgh.github.io/vpn-free-russia/zh/import/?auto=1&list=all"><img src="assets/buttons/free-zh.svg" alt="获取免费节点 — 无需注册，无需付费" height="76"></a>
+<a href="https://aviamastersgh.github.io/vpn-free-russia/zh/import/?auto=1&list=ru"><img src="assets/buttons/free-zh.svg" alt="获取免费节点 — 无需注册，无需付费" height="76"></a>
 <a href="https://aviamastersgh.github.io/vpn-free-russia/zh/star/"><img src="assets/buttons/star-zh.svg" alt=" 支持本项目 — 对你免费，对我们很重要" height="76"></a>
 </p>
 
@@ -37,7 +37,13 @@
 **1. 复制订阅链接**
 
 ```text
-https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/verified_configs.txt
+https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/ru_configs.txt
+```
+
+第二步——如果主列表可用节点太少：
+
+```text
+https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/all_configs.txt
 ```
 
 **2. 导入客户端：** `+` → *从剪贴板导入* / *添加订阅*。
@@ -48,15 +54,16 @@ https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/verified_co
 
 | 文件 | 说明 | 链接 |
 |---|---|---|
-| `verified_configs.txt` | 推荐。host:port 通过 TCP 检测的节点（最多 500 个） | [raw](https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/verified_configs.txt) |
-| `all_configs.txt` | 完整去重公共节点池（约 11000 个） | [raw](https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/all_configs.txt) |
-| `ru_configs.txt` | 仅适用于俄罗斯移动网络白名单场景 | [raw](https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/ru_configs.txt) |
+| `ru_configs.txt` | 主列表。为白名单受限网络挑选的俄罗斯 IP 段节点 | [raw](https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/ru_configs.txt) |
+| `all_configs.txt` | 第二步：完整去重节点池（约 11000 个），俄罗斯节点在前 | [raw](https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/all_configs.txt) |
+| `verified_configs.txt` | 仅通过 TCP 检测的节点（最多 500 个） | [raw](https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/verified_configs.txt) |
 
 ## 🪞 镜像（raw.githubusercontent.com 被墙时使用）
 
 ```text
+https://cdn.jsdelivr.net/gh/aviamastersgh/vpn-free-russia@main/ru_configs.txt
+https://raw.githack.com/aviamastersgh/vpn-free-russia/main/ru_configs.txt
 https://cdn.jsdelivr.net/gh/aviamastersgh/vpn-free-russia@main/verified_configs.txt
-https://raw.githack.com/aviamastersgh/vpn-free-russia/main/verified_configs.txt
 https://cdn.jsdelivr.net/gh/aviamastersgh/vpn-free-russia@main/all_configs.txt
 ```
 

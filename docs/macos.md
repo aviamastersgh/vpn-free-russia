@@ -13,7 +13,7 @@ Use a compatible Xray / sing-box client that supports subscription URLs.
 ## Subscription
 
 ```text
-https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/verified_configs.txt
+https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/ru_configs.txt
 ```
 Add the URL to your client's subscription manager, update the profile and test several servers.
 
@@ -23,7 +23,7 @@ If the public configurations are unreliable for your network, see [Stable VPN](s
 
 <!-- CTA:START -->
 <p align="center">
-  <a href="https://aviamastersgh.github.io/vpn-free-russia/en/import/?auto=1&list=all"><img src="../assets/buttons/free-en.svg" alt=" Get free VPN configs" height="76"></a>
+  <a href="https://aviamastersgh.github.io/vpn-free-russia/en/import/?auto=1&list=ru"><img src="../assets/buttons/free-en.svg" alt=" Get free VPN configs" height="76"></a>
   <a href="https://aviamastersgh.github.io/vpn-free-russia/en/star/"><img src="../assets/buttons/star-en.svg" alt=" Support the project" height="76"></a>
 </p>
 <!-- CTA:END -->

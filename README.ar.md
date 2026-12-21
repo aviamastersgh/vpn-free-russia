@@ -19,7 +19,7 @@
 **اشتراكات V2Ray / Xray عامة ومجانية: VLESS Reality و Hysteria2 و Trojan و VMess و Shadowsocks و TUIC — تُجمع من مصادر مفتوحة، وتُزال المكررات، وتُفحص عبر TCP كل ساعتين تقريباً.**
 
 <p>
-<a href="https://aviamastersgh.github.io/vpn-free-russia/ar/import/?auto=1&list=all"><img src="assets/buttons/free-ar.svg" alt="احصل على VPN مجاني — بدون تسجيل أو دفع" height="76"></a>
+<a href="https://aviamastersgh.github.io/vpn-free-russia/ar/import/?auto=1&list=ru"><img src="assets/buttons/free-ar.svg" alt="احصل على VPN مجاني — بدون تسجيل أو دفع" height="76"></a>
 <a href="https://aviamastersgh.github.io/vpn-free-russia/ar/star/"><img src="assets/buttons/star-ar.svg" alt=" ادعم المشروع — مجاني لك، ومهم لنا" height="76"></a>
 </p>
 
@@ -39,7 +39,13 @@
 **١. انسخ رابط الاشتراك**
 
 ```text
-https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/verified_configs.txt
+https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/ru_configs.txt
+```
+
+الخطوة الثانية – إذا كانت الخوادم العاملة في القائمة الرئيسية قليلة:
+
+```text
+https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/all_configs.txt
 ```
 
 **٢. أضفه إلى العميل:** `+` ← *Import from clipboard* / *إضافة اشتراك*.
@@ -50,15 +56,16 @@ https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/verified_co
 
 | الملف | الوصف | الرابط |
 |---|---|---|
-| `verified_configs.txt` | موصى به. إعدادات اجتاز فيها host:port فحص TCP (حتى 500) | [raw](https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/verified_configs.txt) |
-| `all_configs.txt` | المجموعة العامة الكاملة بدون تكرار (~11,000) | [raw](https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/all_configs.txt) |
-| `ru_configs.txt` | لروسيا فقط: سيناريو القوائم البيضاء للإنترنت المحمول | [raw](https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/ru_configs.txt) |
+| `ru_configs.txt` | القائمة الرئيسية. خوادم على نطاقات IP روسية مختارة للشبكات المقيّدة بالقوائم البيضاء | [raw](https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/ru_configs.txt) |
+| `all_configs.txt` | الخطوة الثانية: المجموعة الكاملة بدون تكرار (~11,000)، الخوادم الروسية أولاً | [raw](https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/all_configs.txt) |
+| `verified_configs.txt` | خوادم اجتازت فحص TCP فقط (حتى 500) | [raw](https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/verified_configs.txt) |
 
 ## 🪞 روابط بديلة (إذا كان raw.githubusercontent.com محجوباً)
 
 ```text
+https://cdn.jsdelivr.net/gh/aviamastersgh/vpn-free-russia@main/ru_configs.txt
+https://raw.githack.com/aviamastersgh/vpn-free-russia/main/ru_configs.txt
 https://cdn.jsdelivr.net/gh/aviamastersgh/vpn-free-russia@main/verified_configs.txt
-https://raw.githack.com/aviamastersgh/vpn-free-russia/main/verified_configs.txt
 https://cdn.jsdelivr.net/gh/aviamastersgh/vpn-free-russia@main/all_configs.txt
 ```
 
@@ -110,7 +117,7 @@ https://cdn.jsdelivr.net/gh/aviamastersgh/vpn-free-russia@main/all_configs.txt
 
 <details><summary><strong>أين أجد رابط اشتراك V2Ray مجاني؟</strong></summary>
 
-انسخ رابط `verified_configs.txt` من قسم البدء السريع؛ إنه رابط اشتراك قياسي تستورده تطبيقات v2rayNG و Hiddify و Karing مباشرة، ويُحدَّث كل ساعتين تقريباً.
+انسخ رابط `ru_configs.txt` من قسم البدء السريع؛ إنه رابط اشتراك قياسي تستورده تطبيقات v2rayNG و Hiddify و Karing مباشرة، ويُحدَّث كل ساعتين تقريباً.
 </details>
 
 <details><summary><strong>هل يوجد VPN مجاني للآيفون؟</strong></summary>

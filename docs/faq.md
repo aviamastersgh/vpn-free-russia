@@ -52,7 +52,7 @@ If constantly testing and replacing public configurations is inconvenient, see:
 
 <!-- CTA:START -->
 <p align="center">
-  <a href="https://aviamastersgh.github.io/vpn-free-russia/en/import/?auto=1&list=all"><img src="../assets/buttons/free-en.svg" alt=" Get free VPN configs" height="76"></a>
+  <a href="https://aviamastersgh.github.io/vpn-free-russia/en/import/?auto=1&list=ru"><img src="../assets/buttons/free-en.svg" alt=" Get free VPN configs" height="76"></a>
   <a href="https://aviamastersgh.github.io/vpn-free-russia/en/star/"><img src="../assets/buttons/star-en.svg" alt=" Support the project" height="76"></a>
 </p>
 <!-- CTA:END -->
