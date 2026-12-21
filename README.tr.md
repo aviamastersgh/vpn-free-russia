@@ -20,10 +20,10 @@
 
 <p>
 <a href="https://aviamastersgh.github.io/vpn-free-russia/tr/import/?auto=1"><img src="assets/buttons/free-tr.svg" alt="Ücretsiz VPN al — Kayıt ve ödeme yok" height="76"></a>
-<a href="https://github.com/aviamastersgh/vpn-free-russia#start-of-content"><img src="assets/buttons/star-tr.svg" alt=" Projeye destek ol — Senin için ücretsiz, bizim için önemli" height="76"></a>
+<a href="https://aviamastersgh.github.io/vpn-free-russia/tr/star/"><img src="assets/buttons/star-tr.svg" alt=" Projeye destek ol — Senin için ücretsiz, bizim için önemli" height="76"></a>
 </p>
 
-<p><a href="https://github.com/aviamastersgh/vpn-free-russia#start-of-content"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badges/stars-tr-dark.svg"><img src="assets/badges/stars-tr-light.svg" alt="GitHub stars" height="40"></picture></a></p>
+<p><a href="https://aviamastersgh.github.io/vpn-free-russia/tr/star/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badges/stars-tr-dark.svg"><img src="assets/badges/stars-tr-light.svg" alt="GitHub stars" height="40"></picture></a></p>
 <p><a href="status.json"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badges/stats-tr-dark.svg"><img src="assets/badges/stats-tr-light.svg" alt="Live stats: status.json" height="62"></picture></a></p>
 
 <sub>**v2rayNG, Hiddify, Karing, NekoBox, v2rayN, Streisand, v2Box** ve diğer Xray / sing-box istemcileriyle çalışır.</sub>
@@ -129,7 +129,7 @@ Başka bir sunucu dene, istemcide Global modu aç ve aboneliği güncelle. Bazı
 Yıldızlar projeyi GitHub aramasında üste taşır, böylece daha fazla kişi bulabilir.
 
 <p align="center">
-<a href="https://github.com/aviamastersgh/vpn-free-russia#start-of-content"><img src="assets/buttons/star-tr.svg" alt=" Projeye destek ol" height="76"></a>
+<a href="https://aviamastersgh.github.io/vpn-free-russia/tr/star/"><img src="assets/buttons/star-tr.svg" alt=" Projeye destek ol" height="76"></a>
 </p>
 <p align="center"><sub>★ Star düğmesi depo sayfasının sağ üstündedir.</sub></p>
 
