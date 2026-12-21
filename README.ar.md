@@ -19,11 +19,11 @@
 **اشتراكات V2Ray / Xray عامة ومجانية: VLESS Reality و Hysteria2 و Trojan و VMess و Shadowsocks و TUIC — تُجمع من مصادر مفتوحة، وتُزال المكررات، وتُفحص عبر TCP كل ساعتين تقريباً.**
 
 <p>
-<a href="https://aviamastersgh.github.io/vpn-free-russia/ar/import/"><img src="assets/buttons/free-ar.svg" alt="احصل على VPN مجاني — بدون تسجيل أو دفع" height="76"></a>
-<a href="https://github.com/aviamastersgh/vpn-free-russia"><img src="assets/buttons/star-ar.svg" alt=" ادعم المشروع — مجاني لك، ومهم لنا" height="76"></a>
+<a href="https://aviamastersgh.github.io/vpn-free-russia/ar/import/?auto=1"><img src="assets/buttons/free-ar.svg" alt="احصل على VPN مجاني — بدون تسجيل أو دفع" height="76"></a>
+<a href="https://github.com/aviamastersgh/vpn-free-russia#start-of-content"><img src="assets/buttons/star-ar.svg" alt=" ادعم المشروع — مجاني لك، ومهم لنا" height="76"></a>
 </p>
 
-<p><a href="https://github.com/aviamastersgh/vpn-free-russia"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badges/stars-ar-dark.svg"><img src="assets/badges/stars-ar-light.svg" alt="GitHub stars" height="40"></picture></a></p>
+<p><a href="https://github.com/aviamastersgh/vpn-free-russia#start-of-content"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badges/stars-ar-dark.svg"><img src="assets/badges/stars-ar-light.svg" alt="GitHub stars" height="40"></picture></a></p>
 <p><a href="status.json"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badges/stats-ar-dark.svg"><img src="assets/badges/stats-ar-light.svg" alt="Live stats: status.json" height="62"></picture></a></p>
 
 <sub>تعمل مع **v2rayNG و Hiddify و Karing و NekoBox و v2rayN و Streisand و v2Box** وغيرها من عملاء Xray / sing-box.</sub>
@@ -132,8 +132,9 @@ https://cdn.jsdelivr.net/gh/aviamastersgh/vpn-free-russia@main/all_configs.txt
 النجوم ترفع المشروع في بحث GitHub ليجده عدد أكبر من الناس.
 
 <p align="center">
-<a href="https://github.com/aviamastersgh/vpn-free-russia"><img src="assets/buttons/star-ar.svg" alt=" ادعم المشروع" height="76"></a>
+<a href="https://github.com/aviamastersgh/vpn-free-russia#start-of-content"><img src="assets/buttons/star-ar.svg" alt=" ادعم المشروع" height="76"></a>
 </p>
+<p align="center"><sub>زر ★ Star أعلى يمين صفحة المستودع.</sub></p>
 
 ## 🗂️ المصادر
 

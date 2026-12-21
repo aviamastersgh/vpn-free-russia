@@ -10,14 +10,15 @@ PARTNER = "https://t.me/NosokVPNBot?start=partner_8655864538"
 DEEPLINKS = {
     "Hiddify": "hiddify://import/{u}#{n}",
     "Happ": "happ://add/{u}",
+    "INCY": "incy://import/{u}",
     "v2rayNG": "v2rayng://install-config?url={e}&name={n}",
     "Streisand": "streisand://import/{u}#{n}",
     "Karing": "karing://install-config?url={e}&name={n}",
     "v2Box": "v2box://install-sub?url={e}&name={n}",
 }
 IMPORT_APPS = {
-    "android": ["Hiddify", "Happ", "v2rayNG", "Karing"],
-    "ios": ["Streisand", "Happ", "v2Box", "Karing"],
+    "android": ["Happ", "INCY", "Hiddify", "v2rayNG", "Karing"],
+    "ios": ["Happ", "INCY", "Streisand", "v2Box", "Karing"],
     "windows": ["Hiddify", "Happ", "Karing"],
     "macos": ["Hiddify", "Happ", "Karing"],
 }
@@ -26,6 +27,7 @@ STORE = {
     ("Hiddify", "windows"): "https://github.com/hiddify/hiddify-next/releases", ("Hiddify", "macos"): "https://github.com/hiddify/hiddify-next/releases",
     ("Happ", "android"): "https://play.google.com/store/apps/details?id=com.happproxy", ("Happ", "ios"): "https://apps.apple.com/us/app/happ-proxy-utility/id6504287215",
     ("Happ", "windows"): "https://github.com/Happ-proxy/happ-desktop/releases", ("Happ", "macos"): "https://apps.apple.com/us/app/happ-proxy-utility/id6504287215",
+    ("INCY", "android"): "https://docs.incy.cc/", ("INCY", "ios"): "https://docs.incy.cc/",
     ("v2rayNG", "android"): "https://github.com/2dust/v2rayNG/releases",
     ("Streisand", "ios"): "https://apps.apple.com/us/app/streisand/id6450534064",
     ("v2Box", "ios"): "https://apps.apple.com/us/app/v2box-v2ray-client/id6446814690",
@@ -34,13 +36,13 @@ STORE = {
 }
 
 IMPORT_TEXT = {
-    "ru": dict(title="Добавить VPN-подписку в приложение в одно касание", desc="Импорт бесплатной VPN-подписки в Hiddify, Happ, v2rayNG, Streisand, Karing и v2Box одним нажатием.",
+    "ru": dict(title="Добавить VPN-подписку в приложение в одно касание", desc="Импорт бесплатной VPN-подписки в Happ, INCY, Hiddify, v2rayNG, Streisand, Karing и v2Box одним нажатием.",
                h="Добавить подписку в приложение", p="Выберите установленное приложение – подписка добавится сама. Устройство определено автоматически.",
-               add="Добавить в {app}", get="Скачать", miss="Если приложение не открылось, оно не установлено. Скачайте его и нажмите кнопку ещё раз.",
+               add="Добавить в {app}", get="Скачать", miss="Если приложение не открылось, оно не установлено. Скачайте его кнопкой справа и нажмите «Добавить» ещё раз.",
                other="Другой клиент (NekoBox, v2rayN и другие): скопируйте ссылку и добавьте её вручную."),
     "en": dict(title="Add a VPN subscription to your app in one tap", desc="One-tap import of the free VPN subscription into Hiddify, Happ, v2rayNG, Streisand, Karing and v2Box.",
                h="Add the subscription to an app", p="Pick an installed app – the subscription is added automatically. Your device is detected for you.",
-               add="Add to {app}", get="Download", miss="If nothing opened, the app is not installed. Install it and tap the button again.",
+               add="Add to {app}", get="Download", miss="If nothing opened, the app is not installed. Download it with the button on the right and tap “Add” again.",
                other="Another client (NekoBox, v2rayN and others): copy the link and add it manually."),
     "zh": dict(title="一键将 VPN 订阅导入客户端", desc="一键把免费 VPN 订阅导入 Hiddify、Happ、v2rayNG、Streisand、Karing 和 v2Box。",
                h="导入到客户端", p="选择已安装的客户端，订阅会自动添加。已自动识别你的设备。",
@@ -275,3 +277,8 @@ for _k, (_th, _facts) in _EXTRA.items():
 _IMPORT_BTN = {'ru': 'Добавить в приложение', 'en': 'Add to app', 'zh': '导入客户端', 'fa': 'افزودن به برنامه', 'tr': 'Uygulamaya ekle', 'ar': 'أضف إلى التطبيق'}
 for _k, _v in _IMPORT_BTN.items():
     LANGS[_k]['import_btn'] = _v
+
+_AUTO = {'ru': ('Ищем установленный клиент…', 'Установленный клиент не найден. Выберите приложение ниже или скачайте его.'), 'en': ('Looking for an installed client…', 'No installed client found. Pick an app below or download one.'), 'zh': ('正在查找已安装的客户端…', '未找到已安装的客户端。请在下方选择或下载。'), 'fa': ('در حال جستجوی کلاینت نصب\u200cشده…', 'کلاینت نصب\u200cشده\u200cای پیدا نشد. یکی را از پایین انتخاب یا دانلود کنید.'), 'tr': ('Yüklü istemci aranıyor…', 'Yüklü istemci bulunamadı. Aşağıdan bir uygulama seç veya indir.'), 'ar': ('جارٍ البحث عن عميل مثبّت…', 'لم يُعثر على عميل مثبّت. اختر تطبيقاً أدناه أو نزّله.')}
+for _k, (_a, _b) in _AUTO.items():
+    IMPORT_TEXT[_k]['trying'] = _a
+    IMPORT_TEXT[_k]['notfound'] = _b
