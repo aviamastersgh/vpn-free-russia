@@ -1,3 +1,10 @@
+<!-- NAV:START -->
+<p align="center">
+  <a href="README.md"><img src="assets/buttons/back-ru.svg" alt="← На главную" height="44"></a>
+  <a href="https://aviamastersgh.github.io/vpn-free-russia/"><img src="assets/buttons/site-ru.svg" alt=" Сайт проекта" height="44"></a>
+</p>
+<!-- NAV:END -->
+
 # Contributing
 
 Спасибо за интерес к **VPN Free Russia**. Приветствуются улучшения документации, автоматизации, проверки конфигураций и структуры проекта.
@@ -80,3 +87,11 @@
 ## License
 
 Код и документация проекта распространяются по лицензии [MIT](LICENSE). Отправляя изменения, вы соглашаетесь, что они будут опубликованы на тех же условиях.
+
+---
+
+<!-- CTA:START -->
+<p align="center">
+  <a href="https://github.com/aviamastersgh/vpn-free-russia/stargazers"><img src="assets/buttons/star-sm-ru.svg" alt=" Поставить звезду" height="44"></a>
+</p>
+<!-- CTA:END -->
