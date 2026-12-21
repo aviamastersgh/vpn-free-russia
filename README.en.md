@@ -19,7 +19,7 @@
 **Free public V2Ray / Xray subscriptions: VLESS Reality, Hysteria2, Trojan, VMess, Shadowsocks and TUIC — collected from open sources, deduplicated and TCP-checked every ~2 hours.**
 
 <p>
-<a href="https://aviamastersgh.github.io/vpn-free-russia/en/import/?auto=1&list=all"><img src="assets/buttons/free-en.svg" alt="Get free VPN configs — No sign-up, no payment" height="76"></a>
+<a href="https://aviamastersgh.github.io/vpn-free-russia/en/import/?auto=1&list=ru"><img src="assets/buttons/free-en.svg" alt="Get free VPN configs — No sign-up, no payment" height="76"></a>
 <a href="https://aviamastersgh.github.io/vpn-free-russia/en/star/"><img src="assets/buttons/star-en.svg" alt=" Support the project — Free for you, important for us" height="76"></a>
 </p>
 
@@ -37,7 +37,13 @@
 **1. Copy the subscription URL**
 
 ```text
-https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/verified_configs.txt
+https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/ru_configs.txt
+```
+
+Second step – if the main list has too few working servers:
+
+```text
+https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/all_configs.txt
 ```
 
 **2. Add it to your client:** `+` → *Import from clipboard* / *Add subscription*.
@@ -48,15 +54,16 @@ https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/verified_co
 
 | File | What it is | Link |
 |---|---|---|
-| `verified_configs.txt` | Recommended. Configs whose host:port answered a TCP check (up to 500) | [raw](https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/verified_configs.txt) |
-| `all_configs.txt` | Full deduplicated public pool (~11,000) | [raw](https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/all_configs.txt) |
-| `ru_configs.txt` | Russia-only: mobile-internet allowlist scenarios | [raw](https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/ru_configs.txt) |
+| `ru_configs.txt` | Main list. Servers on Russian IP ranges picked for allowlist-restricted networks | [raw](https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/ru_configs.txt) |
+| `all_configs.txt` | Second step: full deduplicated pool (~11,000), Russian servers first | [raw](https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/all_configs.txt) |
+| `verified_configs.txt` | TCP-checked servers only (up to 500) | [raw](https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/verified_configs.txt) |
 
 ## 🪞 Mirrors (if raw.githubusercontent.com is blocked)
 
 ```text
+https://cdn.jsdelivr.net/gh/aviamastersgh/vpn-free-russia@main/ru_configs.txt
+https://raw.githack.com/aviamastersgh/vpn-free-russia/main/ru_configs.txt
 https://cdn.jsdelivr.net/gh/aviamastersgh/vpn-free-russia@main/verified_configs.txt
-https://raw.githack.com/aviamastersgh/vpn-free-russia/main/verified_configs.txt
 https://cdn.jsdelivr.net/gh/aviamastersgh/vpn-free-russia@main/all_configs.txt
 ```
 
@@ -107,7 +114,7 @@ No public VPN can promise that. Do not send sensitive data through unknown serve
 
 <details><summary><strong>Where can I get a free V2Ray / VLESS subscription link?</strong></summary>
 
-Copy `verified_configs.txt` from the quick start above – it is a standard subscription URL that v2rayNG, Hiddify, Karing, NekoBox and v2rayN import directly. It refreshes about every 2 hours.
+Copy `ru_configs.txt` from the quick start above – it is a standard subscription URL that v2rayNG, Hiddify, Karing, NekoBox and v2rayN import directly. It refreshes about every 2 hours.
 </details>
 
 <details><summary><strong>How do I add the subscription to Hiddify?</strong></summary>
