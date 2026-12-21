@@ -272,3 +272,10 @@ footer nav a{color:var(--text)}
 .imp-btn{justify-content:flex-start;min-width:0;overflow:hidden;text-overflow:ellipsis}
 .imp-get{width:48px;padding:0}
 .auto-status{padding:12px 16px;border-radius:var(--r-md);background:var(--blue-soft);color:var(--blue-ink);font-weight:600;margin:0 0 16px}
+.gh-demo{padding:16px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;direction:ltr}
+.gh-repo{font-size:16px;color:var(--blue-ink)}
+.gh-btns{display:flex;gap:8px}
+.gh-btn{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border:1px solid var(--line-2);border-radius:6px;background:var(--surface-2);font-weight:600;font-size:14px;color:var(--ink)}
+.gh-star{outline:3px solid var(--amber);outline-offset:3px}
+.gh-star svg{color:var(--amber)}
+.gh-count{margin-inline-start:4px;padding:0 6px;border-radius:10px;background:var(--line);font-size:12px}

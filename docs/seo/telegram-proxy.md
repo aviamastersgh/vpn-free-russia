@@ -18,9 +18,9 @@ Telegram поддерживает подключение через MTProto-пр
 
 <!-- CTA:START -->
 <p align="center">
-  <a href="https://aviamastersgh.github.io/vpn-free-russia/import/?auto=1"><img src="../../assets/buttons/free-ru.svg" alt="Бесплатные VPN-ключи – регулярное обновление подписки" height="76"></a>
+  <a href="https://aviamastersgh.github.io/vpn-free-russia/import/?auto=1&list=all"><img src="../../assets/buttons/free-ru.svg" alt="Бесплатные VPN-ключи – регулярное обновление подписки" height="76"></a>
   <a href="https://t.me/NosokVPNBot?start=partner_8655864538"><img src="../../assets/buttons/stable-ru.svg" alt="Устали менять серверы? Попробуйте стабильный VPN бесплатно" height="76"></a>
   <br>
-  <a href="https://github.com/aviamastersgh/vpn-free-russia#start-of-content"><img src="../../assets/buttons/star-sm-ru.svg" alt=" Поставить звезду" height="44"></a>
+  <a href="https://aviamastersgh.github.io/vpn-free-russia/star/"><img src="../../assets/buttons/star-sm-ru.svg" alt=" Поставить звезду" height="44"></a>
 </p>
 <!-- CTA:END -->

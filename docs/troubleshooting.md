@@ -64,7 +64,7 @@ No public VPN configuration can be guaranteed to work for every user, ISP, regio
 
 <!-- CTA:START -->
 <p align="center">
-  <a href="https://aviamastersgh.github.io/vpn-free-russia/en/import/?auto=1"><img src="../assets/buttons/free-en.svg" alt=" Get free VPN configs" height="76"></a>
-  <a href="https://github.com/aviamastersgh/vpn-free-russia#start-of-content"><img src="../assets/buttons/star-en.svg" alt=" Support the project" height="76"></a>
+  <a href="https://aviamastersgh.github.io/vpn-free-russia/en/import/?auto=1&list=all"><img src="../assets/buttons/free-en.svg" alt=" Get free VPN configs" height="76"></a>
+  <a href="https://aviamastersgh.github.io/vpn-free-russia/en/star/"><img src="../assets/buttons/star-en.svg" alt=" Support the project" height="76"></a>
 </p>
 <!-- CTA:END -->
