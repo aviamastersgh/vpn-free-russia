@@ -115,18 +115,18 @@ def fmt(n):
 
 LOCALES = {
     # tz, time label, labels (pool, tcp, ru, updated), stars text, stars tail, rtl, digits
-    "ru": ("Europe/Moscow", "МСК", ("конфигов в пуле", "прошли TCP-проверку", "для белых списков РФ", "последнее обновление"),
-           "{n} звёзд на GitHub", "Поставь свою, чтобы проект находили", False, None),
-    "en": ("UTC", "UTC", ("configs in pool", "passed TCP check", "RU allowlist configs", "last update"),
-           "{n} stars on GitHub", "Add yours so others can find it", False, None),
-    "zh": ("Asia/Shanghai", "北京", ("节点总数", "通过 TCP 检测", "俄罗斯白名单节点", "最后更新"),
-           "GitHub 上 {n} 颗星", "点个 Star，帮助更多人找到", False, None),
-    "fa": ("Asia/Tehran", "تهران", ("کانفیگ در مجموعه", "تست TCP موفق", "کانفیگ لیست سفید روسیه", "آخرین به‌روزرسانی"),
-           "{n} ستاره در GitHub", "ستاره بدهید تا دیگران هم پیدا کنند", True, "۰۱۲۳۴۵۶۷۸۹"),
-    "tr": ("Europe/Istanbul", "TSİ", ("havuzdaki yapılandırma", "TCP kontrolünü geçti", "RU beyaz liste", "son güncelleme"),
-           "GitHub'da {n} yıldız", "Sen de ver, başkaları da bulsun", False, None),
-    "ar": ("Asia/Riyadh", "مكة", ("إعداد في المجموعة", "اجتازت فحص TCP", "قائمة روسيا البيضاء", "آخر تحديث"),
-           "{n} نجمة على GitHub", "أضف نجمتك ليجده الآخرون", True, None),
+    "ru": ("Europe/Moscow", "МСК", ("все конфиги", "прошли TCP-проверку", "основной список (RU)", "последнее обновление"),
+           "{n} звёзд на GitHub", "Поставьте звезду, чтобы не потерять проект", False, None),
+    "en": ("UTC", "UTC", ("all configs", "passed TCP check", "main list (RU)", "last update"),
+           "{n} stars on GitHub", "Star it so you don't lose the project", False, None),
+    "zh": ("Asia/Shanghai", "北京", ("节点总数", "通过 TCP 检测", "主列表（RU）", "最后更新"),
+           "GitHub 上 {n} 颗星", "点 Star，以免找不到项目", False, None),
+    "fa": ("Asia/Tehran", "تهران", ("کانفیگ در مجموعه", "تست TCP موفق", "لیست اصلی (RU)", "آخرین به‌روزرسانی"),
+           "{n} ستاره در GitHub", "با ستاره، پروژه را گم نکنید", True, "۰۱۲۳۴۵۶۷۸۹"),
+    "tr": ("Europe/Istanbul", "TSİ", ("havuzdaki yapılandırma", "TCP kontrolünü geçti", "ana liste (RU)", "son güncelleme"),
+           "GitHub'da {n} yıldız", "Yıldız ver, projeyi kaybetme", False, None),
+    "ar": ("Asia/Riyadh", "مكة", ("إعداد في المجموعة", "اجتازت فحص TCP", "القائمة الرئيسية (RU)", "آخر تحديث"),
+           "{n} نجمة على GitHub", "أضف نجمة كي لا تفقد المشروع", True, None),
 }
 
 
@@ -159,7 +159,7 @@ def stats_card(path, items, theme, rtl=False):
 
 def stars_pill(path, label, tail, theme, rtl=False):
     t = THEMES[theme]
-    w, h = 480, 40
+    w, h = 540, 40
     star = f'<path transform="translate({w-24 if rtl else 24} 20) scale(.62)" d="M0 -15l4.6 9.4 10.4 1.5-7.5 7.3 1.8 10.3L0 8.6l-9.3 4.9 1.8-10.3-7.5-7.3 10.4-1.5z" fill="#f5a524"/>'
     if rtl:
         a = f'<text x="{w-42}" y="25" direction="rtl" text-anchor="start" fill="{t["stext"]}" font-family="{FONT}" font-size="14.5" font-weight="700">{escape(label)}</text>'
@@ -182,8 +182,9 @@ def localized_cards(counts, stars, now):
     for code, (tz, tzlabel, labels, s_label, s_tail, rtl, digits) in LOCALES.items():
         local = now.astimezone(ZoneInfo(tz))
         upd = localize_digits(local.strftime("%d.%m %H:%M") + " " + tzlabel, digits)
-        vals = [localize_digits(fmt(counts[k]), digits) for k in ("all", "tcp_reachable", "ru")]
-        items = list(zip(vals + [upd], labels))
+        # same order as everywhere: main (RU) → all → TCP-checked → updated
+        order = (("ru", 2), ("all", 0), ("tcp_reachable", 1))
+        items = [(localize_digits(fmt(counts[k]), digits), labels[i]) for k, i in order] + [(upd, labels[3])]
         n = localize_digits(fmt(stars), digits) if stars is not None else "★"
         for theme in THEMES:
             stats_card(BADGES / f"stats-{code}-{theme}.svg", items, theme, rtl)

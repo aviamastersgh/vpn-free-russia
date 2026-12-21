@@ -20,10 +20,10 @@
 
 <p>
 <a href="https://aviamastersgh.github.io/vpn-free-russia/en/import/?auto=1&list=ru"><img src="assets/buttons/free-en.svg" alt="Get free VPN configs — No sign-up, no payment" height="76"></a>
-<a href="https://aviamastersgh.github.io/vpn-free-russia/en/star/"><img src="assets/buttons/star-en.svg" alt=" Support the project — Free for you, important for us" height="76"></a>
+<a href="https://github.com/aviamastersgh/vpn-free-russia"><img src="assets/buttons/star-en.svg" alt=" Support the project — Free for you, important for us" height="76"></a>
 </p>
 
-<p><a href="https://aviamastersgh.github.io/vpn-free-russia/en/star/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badges/stars-en-dark.svg"><img src="assets/badges/stars-en-light.svg" alt="GitHub stars" height="40"></picture></a></p>
+<p><a href="https://github.com/aviamastersgh/vpn-free-russia"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badges/stars-en-dark.svg"><img src="assets/badges/stars-en-light.svg" alt="GitHub stars" height="40"></picture></a></p>
 <p><a href="status.json"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badges/stats-en-dark.svg"><img src="assets/badges/stats-en-light.svg" alt="Live stats: status.json" height="62"></picture></a></p>
 
 <sub>Works with **v2rayNG, Hiddify, Karing, NekoBox, v2rayN, Streisand, v2Box** and other Xray / sing-box clients. For users in China, Iran, Turkey, the Middle East, Russia and other restricted networks.</sub>
@@ -136,7 +136,7 @@ Usually VLESS Reality and Hysteria2: Reality disguises traffic as a regular HTTP
 Stars push the project up in GitHub search, so more people in restricted networks can find it.
 
 <p align="center">
-<a href="https://aviamastersgh.github.io/vpn-free-russia/en/star/"><img src="assets/buttons/star-en.svg" alt=" Support the project" height="76"></a>
+<a href="https://github.com/aviamastersgh/vpn-free-russia"><img src="assets/buttons/star-en.svg" alt=" Support the project" height="76"></a>
 </p>
 <p align="center"><sub>The ★ Star button is at the top right of the repository page.</sub></p>
 
