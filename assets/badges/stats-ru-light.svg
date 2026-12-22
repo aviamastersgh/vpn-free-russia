@@ -1,12 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="720" height="62" viewBox="0 0 720 62" role="img" aria-label="30 основной список (RU) · 9 848 все конфиги · 500 прошли TCP-проверку · 22.12 21:32 МСК последнее обновление">
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="62" viewBox="0 0 720 62" role="img" aria-label="35 основной список (RU) · 10 038 все конфиги · 500 прошли TCP-проверку · 23.12 00:26 МСК последнее обновление">
 <rect x=".5" y=".5" width="719" height="61" rx="12" fill="#f6f8fa" stroke="#d0d7de"/>
 
-<text x="90.0" y="30" text-anchor="middle" fill="#1f2328" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="17" font-weight="700">30</text>
+<text x="90.0" y="30" text-anchor="middle" fill="#1f2328" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="17" font-weight="700">35</text>
 <text x="90.0" y="48" text-anchor="middle" fill="#59636e" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11.5">основной список (RU)</text><line x1="180" y1="14" x2="180" y2="48" stroke="#d0d7de"/>
-<text x="270.0" y="30" text-anchor="middle" fill="#1f2328" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="17" font-weight="700">9 848</text>
+<text x="270.0" y="30" text-anchor="middle" fill="#1f2328" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="17" font-weight="700">10 038</text>
 <text x="270.0" y="48" text-anchor="middle" fill="#59636e" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11.5">все конфиги</text><line x1="360" y1="14" x2="360" y2="48" stroke="#d0d7de"/>
 <text x="450.0" y="30" text-anchor="middle" fill="#1f2328" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="17" font-weight="700">500</text>
 <text x="450.0" y="48" text-anchor="middle" fill="#59636e" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11.5">прошли TCP-проверку</text><line x1="540" y1="14" x2="540" y2="48" stroke="#d0d7de"/>
-<text x="630.0" y="30" text-anchor="middle" fill="#1f2328" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="17" font-weight="700">22.12 21:32 МСК</text>
+<text x="630.0" y="30" text-anchor="middle" fill="#1f2328" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="17" font-weight="700">23.12 00:26 МСК</text>
 <text x="630.0" y="48" text-anchor="middle" fill="#59636e" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11.5">последнее обновление</text>
 </svg>
