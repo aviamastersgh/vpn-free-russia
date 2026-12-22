@@ -59,8 +59,8 @@
 
 <!-- CTA:START -->
 <p align="center">
-  <a href="https://aviamastersgh.github.io/vpn-free-russia/import/?auto=1&list=ru"><img src="../assets/buttons/free-ru.svg" alt="Получить VPN-ключи – бесплатно, обновление каждые 2 часа" height="76"></a>
-  <a href="https://t.me/NosokVPNBot?start=partner_8655864538"><img src="../assets/buttons/stable-ru.svg" alt="Устали менять серверы? Попробуйте стабильный VPN бесплатно" height="76"></a>
+  <a href="https://aviamastersgh.github.io/vpn-free-russia/import/?auto=1&list=ru"><img src="../assets/buttons/free-ru.svg" alt="Подключить VPN – автообновление каждые 2 часа" height="76"></a>
+  <a href="https://t.me/NosokVPNBot?start=partner_8655864538"><img src="../assets/buttons/stable-ru.svg" alt="VPN часто отключается? Попробуйте альтернативу" height="76"></a>
   <br>
   <a href="https://github.com/aviamastersgh/vpn-free-russia"><img src="../assets/buttons/star-sm-ru.svg" alt="Сохранить на будущее" height="44"></a>
 </p>

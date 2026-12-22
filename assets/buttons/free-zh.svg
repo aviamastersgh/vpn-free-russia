@@ -1,10 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="205" height="76" viewBox="0 0 205 76" role="img" aria-label="获取免费节点 — 无需注册，无需付费">
-<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2563eb"/><stop offset="1" stop-color="#0ea5e9"/></linearGradient>
-<filter id="s" x="-10%" y="-20%" width="120%" height="160%"><feDropShadow dx="0" dy="2.5" stdDeviation="2.6" flood-opacity=".25"/></filter></defs>
-<rect x="4" y="2" width="197" height="68" rx="16" fill="url(#g)" filter="url(#s)"/>
-<rect x="4.5" y="2.5" width="196" height="67" rx="15.5" fill="none" stroke="#fff" stroke-opacity=".22"/>
-<circle cx="33" cy="37.0" r="19" fill="#fff" fill-opacity=".17"/>
-<g transform="translate(33 37.0) scale(1.0)"><path d="M3 -14 L-9 3 H-1 L-4 14 L9 -4 H1 Z" fill="#fff"/></g>
-<text x="62" y="36.9"  fill="#fff" font-family="Segoe UI,Helvetica,Arial,Noto Sans,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Vazirmatn,Tahoma,sans-serif" font-size="19" font-weight="700">获取免费节点</text>
-<text x="62" y="54.5"  fill="#fff" fill-opacity=".9" font-family="Segoe UI,Helvetica,Arial,Noto Sans,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Vazirmatn,Tahoma,sans-serif" font-size="13.5">无需注册，无需付费</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="76" viewBox="0 0 240 76" role="img" aria-label="获取免费节点 – 无需注册，无需付费">
+<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f7bff"/><stop offset="1" stop-color="#1d5fe6"/></linearGradient></defs>
+<rect x="2" y="8" width="236" height="66" rx="16" fill="#123f9e"/>
+<rect x="2" y="2" width="236" height="66" rx="16" fill="url(#g)"/>
+<rect x="2.75" y="2.75" width="234.5" height="64.5" rx="15.25" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="1.5"/>
+<g transform="translate(33 35.0) scale(1.0)"><path d="M3 -14 L-9 3 H-1 L-4 14 L9 -4 H1 Z" fill="#fff"/></g>
+<text x="60" y="34.9"  fill="#fff" font-family="Segoe UI,Helvetica,Arial,Noto Sans,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Vazirmatn,Tahoma,sans-serif" font-size="19" font-weight="700">获取免费节点</text>
+<text x="60" y="52.5"  fill="#fff" font-family="Segoe UI,Helvetica,Arial,Noto Sans,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Vazirmatn,Tahoma,sans-serif" font-size="13.5">无需注册，无需付费</text>
+<circle cx="211" cy="35.0" r="14" fill="#fff"/>
+<path transform="translate(211 35.0) scale(1.000 1.000)" d="M-2.5 -6L3.5 0L-2.5 6" fill="none" stroke="#1d5fe6" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>
