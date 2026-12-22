@@ -1,10 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="245" height="60" viewBox="0 0 245 60" role="img" aria-label="Открыть Discussions — Вопросы, советы, идеи">
-<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#16a34a"/><stop offset="1" stop-color="#0d9488"/></linearGradient>
-<filter id="s" x="-10%" y="-20%" width="120%" height="160%"><feDropShadow dx="0" dy="2.5" stdDeviation="2.6" flood-opacity=".25"/></filter></defs>
-<rect x="4" y="2" width="237" height="52" rx="13" fill="url(#g)" filter="url(#s)"/>
-<rect x="4.5" y="2.5" width="236" height="51" rx="12.5" fill="none" stroke="#fff" stroke-opacity=".22"/>
-<circle cx="29" cy="29.0" r="15" fill="#fff" fill-opacity=".17"/>
-<g transform="translate(29 29.0) scale(0.8)"><path d="M-12 -10h24v15h-14l-7 6v-6h-3z" fill="none" stroke="#fff" stroke-width="2.6" stroke-linejoin="round"/></g>
-<text x="54" y="28.3"  fill="#fff" font-family="Segoe UI,Helvetica,Arial,Noto Sans,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Vazirmatn,Tahoma,sans-serif" font-size="15.5" font-weight="700">Открыть Discussions</text>
-<text x="54" y="44.5"  fill="#fff" fill-opacity=".9" font-family="Segoe UI,Helvetica,Arial,Noto Sans,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Vazirmatn,Tahoma,sans-serif" font-size="11.5">Вопросы, советы, идеи</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="274" height="60" viewBox="0 0 274 60" role="img" aria-label="Открыть Discussions – Вопросы, советы, идеи">
+<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#12924a"/><stop offset="1" stop-color="#0c7a45"/></linearGradient></defs>
+<rect x="2" y="7" width="270" height="51" rx="13" fill="#074f2d"/>
+<rect x="2" y="2" width="270" height="51" rx="13" fill="url(#g)"/>
+<rect x="2.75" y="2.75" width="268.5" height="49.5" rx="12.25" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="1.5"/>
+<g transform="translate(29 27.5) scale(0.8)"><path d="M-12 -10h24v15h-14l-7 6v-6h-3z" fill="none" stroke="#fff" stroke-width="2.6" stroke-linejoin="round"/></g>
+<text x="52" y="26.8"  fill="#fff" font-family="Segoe UI,Helvetica,Arial,Noto Sans,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Vazirmatn,Tahoma,sans-serif" font-size="15.5" font-weight="700">Открыть Discussions</text>
+<text x="52" y="43.0"  fill="#fff" font-family="Segoe UI,Helvetica,Arial,Noto Sans,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Vazirmatn,Tahoma,sans-serif" font-size="11.5">Вопросы, советы, идеи</text>
+<circle cx="248" cy="27.5" r="11" fill="#fff"/>
+<path transform="translate(248 27.5) scale(0.786 0.786)" d="M-2.5 -6L3.5 0L-2.5 6" fill="none" stroke="#0c7a45" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>

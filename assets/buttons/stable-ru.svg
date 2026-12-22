@@ -1,10 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="344" height="76" viewBox="0 0 344 76" role="img" aria-label="Устали менять серверы? — Попробуйте стабильный VPN бесплатно">
-<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f97316"/><stop offset="1" stop-color="#e11d48"/></linearGradient>
-<filter id="s" x="-10%" y="-20%" width="120%" height="160%"><feDropShadow dx="0" dy="2.5" stdDeviation="2.6" flood-opacity=".25"/></filter></defs>
-<rect x="4" y="2" width="336" height="68" rx="16" fill="url(#g)" filter="url(#s)"/>
-<rect x="4.5" y="2.5" width="335" height="67" rx="15.5" fill="none" stroke="#fff" stroke-opacity=".22"/>
-<circle cx="33" cy="37.0" r="19" fill="#fff" fill-opacity=".17"/>
-<g transform="translate(33 37.0) scale(1.0)"><g fill="#fff"><path d="M0 -16c6 4 9 11 8 19l-3 4h-10l-3-4c-1-8 2-15 8-19z"/><circle cy="-5" r="3" fill="#e8461f"/><path d="M-8 1l-5 5 1 5 6-4zM8 1l5 5-1 5-6-4z"/><path d="M-3 9h6l-3 7z" fill-opacity=".85"/></g></g>
-<text x="62" y="36.9"  fill="#fff" font-family="Segoe UI,Helvetica,Arial,Noto Sans,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Vazirmatn,Tahoma,sans-serif" font-size="19" font-weight="700">Устали менять серверы?</text>
-<text x="62" y="54.5"  fill="#fff" fill-opacity=".9" font-family="Segoe UI,Helvetica,Arial,Noto Sans,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Vazirmatn,Tahoma,sans-serif" font-size="13.5">Попробуйте стабильный VPN бесплатно</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="376" height="76" viewBox="0 0 376 76" role="img" aria-label="VPN часто отключается? – Попробуйте альтернативу">
+<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4502f"/><stop offset="1" stop-color="#dc2f2f"/></linearGradient></defs>
+<rect x="2" y="8" width="372" height="66" rx="16" fill="#951c22"/>
+<rect x="2" y="2" width="372" height="66" rx="16" fill="url(#g)"/>
+<rect x="2.75" y="2.75" width="370.5" height="64.5" rx="15.25" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="1.5"/>
+<g transform="translate(33 35.0) scale(1.0)"><g fill="#fff"><path d="M0 -16c6 4 9 11 8 19l-3 4h-10l-3-4c-1-8 2-15 8-19z"/><circle cy="-5" r="3" fill="#e8461f"/><path d="M-8 1l-5 5 1 5 6-4zM8 1l5 5-1 5-6-4z"/><path d="M-3 9h6l-3 7z" fill-opacity=".85"/></g></g>
+<text x="60" y="34.9"  fill="#fff" font-family="Segoe UI,Helvetica,Arial,Noto Sans,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Vazirmatn,Tahoma,sans-serif" font-size="19" font-weight="700">VPN часто отключается?</text>
+<text x="60" y="52.5"  fill="#fff" font-family="Segoe UI,Helvetica,Arial,Noto Sans,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Vazirmatn,Tahoma,sans-serif" font-size="13.5">Попробуйте альтернативу</text>
+<circle cx="347" cy="35.0" r="14" fill="#fff"/>
+<path transform="translate(347 35.0) scale(1.000 1.000)" d="M-2.5 -6L3.5 0L-2.5 6" fill="none" stroke="#dc2f2f" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>

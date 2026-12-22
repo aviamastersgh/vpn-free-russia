@@ -19,9 +19,10 @@
 **Бесплатные рабочие VPN-конфиги и VPN-подписки для России: VLESS Reality, Hysteria2, Trojan, VMess, Shadowsocks и TUIC.**
 
 <p>
-  <a href="https://aviamastersgh.github.io/vpn-free-russia/import/?auto=1&list=ru"><img src="assets/buttons/free-ru.svg" alt="Получить VPN-ключи – бесплатно, обновление каждые 2 часа" height="76"></a>
-  <a href="https://t.me/NosokVPNBot?start=partner_8655864538"><img src="assets/buttons/stable-ru.svg" alt="Устали менять серверы? Попробуйте стабильный VPN бесплатно" height="76"></a>
+  <a href="https://aviamastersgh.github.io/vpn-free-russia/import/?auto=1&list=ru"><img src="assets/buttons/free-ru.svg" alt="Подключить VPN – автообновление каждые 2 часа" height="76"></a>
+  <a href="https://t.me/NosokVPNBot?start=partner_8655864538"><img src="assets/buttons/stable-ru.svg" alt="VPN часто отключается? Попробуйте альтернативу" height="76"></a>
 </p>
+<p><sub>Нажмите на кнопку: синяя добавит VPN в приложение, красная откроет Telegram-бота.</sub></p>
 
 <!-- STATS_START -->
 <p><a href="https://github.com/aviamastersgh/vpn-free-russia"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badges/stars-ru-dark.svg?v=202612212259"><img src="assets/badges/stars-ru-light.svg?v=202612212259" alt="Звёзды на GitHub" height="40"></picture></a></p>
@@ -138,7 +139,7 @@ https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/ru_configs.
 Если бесплатные публичные серверы часто перегружаются и вам нужен более стабильный вариант для ежедневного использования:
 
 <p align="center">
-  <a href="https://t.me/NosokVPNBot?start=partner_8655864538"><img src="assets/buttons/stable-md-ru.svg" alt="Устали менять серверы? Попробуйте стабильный VPN бесплатно" height="60"></a>
+  <a href="https://t.me/NosokVPNBot?start=partner_8655864538"><img src="assets/buttons/stable-md-ru.svg" alt="VPN часто отключается? Попробуйте альтернативу" height="60"></a>
 </p>
 
 <p align="center"><sub><a href="https://t.me/NosokVPNBot?start=partner_8655864538">или откройте бота напрямую →</a></sub></p>
@@ -747,7 +748,7 @@ https://cdn.jsdelivr.net/gh/aviamastersgh/vpn-free-russia@main/verified_configs.
 - самостоятельно разбираться с каждым нерабочим узлом.
 
 <p align="center">
-  <a href="https://t.me/NosokVPNBot?start=partner_8655864538"><img src="assets/buttons/stable-md-ru.svg" alt="Устали менять серверы? Попробуйте стабильный VPN бесплатно" height="60"></a>
+  <a href="https://t.me/NosokVPNBot?start=partner_8655864538"><img src="assets/buttons/stable-md-ru.svg" alt="VPN часто отключается? Попробуйте альтернативу" height="60"></a>
 </p>
 
 <p align="center"><sub><a href="https://t.me/NosokVPNBot?start=partner_8655864538">Открыть @NosokVPNBot →</a></sub></p>
@@ -1156,7 +1157,7 @@ ru_configs.txt
 Нужен прокси только для Telegram – [MTProto-прокси в mtproto-free-russia](https://github.com/aviamastersgh/mtproto-free-russia).
 
 <p>
-  <a href="https://aviamastersgh.github.io/vpn-free-russia/import/?auto=1&list=ru"><img src="assets/buttons/free-sm-ru.svg" alt="Получить VPN-ключи" height="44"></a>
+  <a href="https://aviamastersgh.github.io/vpn-free-russia/import/?auto=1&list=ru"><img src="assets/buttons/free-sm-ru.svg" alt="Подключить VPN" height="44"></a>
   <a href="https://github.com/aviamastersgh/vpn-free-russia"><img src="assets/buttons/star-sm-ru.svg" alt="Сохранить на будущее" height="44"></a>
   <a href="https://aviamastersgh.github.io/vpn-free-russia/"><img src="assets/buttons/site-ru.svg" alt=" Сайт проекта" height="44"></a>
   <a href="docs/README.md"><img src="assets/buttons/docs-ru.svg" alt=" Все инструкции" height="44"></a>

@@ -51,47 +51,55 @@ ICONS = {
     "back": '<path d="M5 -10l-10 10 10 10" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>',
 }
 
-COLORS = {
-    "blue": ("#2563eb", "#0ea5e9"),
-    "red": ("#f97316", "#e11d48"),
-    "amber": ("#f59e0b", "#d97706"),
-    "slate": ("#475569", "#334155"),
-    "violet": ("#7c3aed", "#6d28d9"),
-    "green": ("#16a34a", "#0d9488"),
+COLORS = {  # top, bottom, side edge (makes the button look raised)
+    "blue": ("#2f7bff", "#1d5fe6", "#123f9e"),
+    "red": ("#f4502f", "#dc2f2f", "#951c22"),
+    "amber": ("#d98207", "#bd6a04", "#804503"),
+    "slate": ("#566579", "#42505f", "#272f3a"),
+    "violet": ("#8247ee", "#6d2fd6", "#46198f"),
+    "green": ("#12924a", "#0c7a45", "#074f2d"),
 }
 
-SIZES = {  # height, title px, sub px, icon radius, icon scale
-    "lg": (76, 19, 13.5, 19, 1.0),
-    "md": (60, 15.5, 11.5, 15, 0.8),
-    "sm": (44, 14, 0, 12, 0.62),
+SIZES = {  # height, title px, sub px, icon radius, icon scale, edge, arrow radius
+    "lg": (76, 19, 13.5, 19, 1.0, 6, 14),
+    "md": (60, 15.5, 11.5, 15, 0.8, 5, 11),
+    "sm": (44, 14, 0, 12, 0.62, 4, 9),
 }
 
 
-def button(name, size, color, icon, title, sub="", rtl=False):
-    h, ts, ss, r, sc = SIZES[size]
-    pad = 10 + r * 2 + 14
+def button(name, size, color, icon, title, sub="", rtl=False, min_w=0):
+    h, ts, ss, r, sc, edge, ar = SIZES[size]
+    arrow = icon != "back"
+    pad = 10 + r * 2 + (12 if sub else 10)
     tw = max(text_w(title, ts, True), text_w(sub, ss, False) if sub else 0)
-    w = int(pad + tw + 26)
-    c1, c2 = COLORS[color]
-    cy = h / 2 - 1
+    if rtl:
+        tw *= 1.12  # Arabic script renders wider than measured
+    w = max(min_w, int(pad + tw + (ar * 2 + 15 + 14 + (6 if sub else 0) if arrow else 22)))
+    c1, c2, c3 = COLORS[color]
+    face = h - 4 - edge  # height of the front side
+    cy = 2 + face / 2
     cx = w - (10 + r) - 4 if rtl else 10 + r + 4
     tx = w - pad if rtl else pad
+    ax = ar + 15 if rtl else w - ar - 15
     anchor = 'direction="rtl" text-anchor="start"' if rtl else ""
     if sub:
         t_y, s_y = cy - 3 + ts * 0.15, cy + ss + 4
         texts = (f'<text x="{tx}" y="{t_y:.1f}" {anchor} fill="#fff" font-family="{FONT}" font-size="{ts}" font-weight="700">{escape(title)}</text>\n'
-                 f'<text x="{tx}" y="{s_y:.1f}" {anchor} fill="#fff" fill-opacity=".9" font-family="{FONT}" font-size="{ss}">{escape(sub)}</text>')
+                 f'<text x="{tx}" y="{s_y:.1f}" {anchor} fill="#fff" font-family="{FONT}" font-size="{ss}">{escape(sub)}</text>')
     else:
         texts = f'<text x="{tx}" y="{cy + ts * 0.36:.1f}" {anchor} fill="#fff" font-family="{FONT}" font-size="{ts}" font-weight="700">{escape(title)}</text>'
     rr = 16 if size == "lg" else (13 if size == "md" else 11)
-    svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="{escape(title + (' — ' + sub if sub else ''))}">
-<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="{c1}"/><stop offset="1" stop-color="{c2}"/></linearGradient>
-<filter id="s" x="-10%" y="-20%" width="120%" height="160%"><feDropShadow dx="0" dy="2.5" stdDeviation="2.6" flood-opacity=".25"/></filter></defs>
-<rect x="4" y="2" width="{w - 8}" height="{h - 8}" rx="{rr}" fill="url(#g)" filter="url(#s)"/>
-<rect x="4.5" y="2.5" width="{w - 9}" height="{h - 9}" rx="{rr - .5}" fill="none" stroke="#fff" stroke-opacity=".22"/>
-<circle cx="{cx}" cy="{cy}" r="{r}" fill="#fff" fill-opacity=".17"/>
+    k = ar / 14 * (-1 if rtl else 1)
+    arrow_svg = (f'<circle cx="{ax}" cy="{cy}" r="{ar}" fill="#fff"/>\n'
+                 f'<path transform="translate({ax} {cy}) scale({k:.3f} {abs(k):.3f})" d="M-2.5 -6L3.5 0L-2.5 6" fill="none" stroke="{c2}" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>') if arrow else ""
+    svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="{escape(title + (' – ' + sub if sub else ''))}">
+<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{c1}"/><stop offset="1" stop-color="{c2}"/></linearGradient></defs>
+<rect x="2" y="{2 + edge}" width="{w - 4}" height="{face}" rx="{rr}" fill="{c3}"/>
+<rect x="2" y="2" width="{w - 4}" height="{face}" rx="{rr}" fill="url(#g)"/>
+<rect x="2.75" y="2.75" width="{w - 5.5}" height="{face - 1.5}" rx="{rr - .75}" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="1.5"/>
 <g transform="translate({cx} {cy}) scale({sc})">{ICONS[icon]}</g>
 {texts}
+{arrow_svg}
 </svg>
 '''
     (OUT / f"{name}.svg").write_text(svg, encoding="utf-8")
@@ -99,10 +107,10 @@ def button(name, size, color, icon, title, sub="", rtl=False):
 
 # name, size, color, icon, title, subtitle
 RU = [
-    ("free-ru", "lg", "blue", "bolt", "Получить VPN-ключи", "Бесплатно, обновление каждые 2 часа"),
-    ("stable-ru", "lg", "red", "rocket", "Устали менять серверы?", "Попробуйте стабильный VPN бесплатно"),
+    ("free-ru", "lg", "blue", "bolt", "Подключить VPN", "Автообновление каждые 2 часа", False, 376),
+    ("stable-ru", "lg", "red", "rocket", "VPN часто отключается?", "Попробуйте альтернативу", False, 376),
     ("star-ru", "lg", "amber", "star", "Сохранить VPN на будущее", "Поставьте звезду, чтобы не потерять проект"),
-    ("stable-md-ru", "md", "red", "rocket", "Устали менять серверы?", "Попробуйте стабильный VPN бесплатно"),
+    ("stable-md-ru", "md", "red", "rocket", "VPN часто отключается?", "Попробуйте альтернативу"),
     ("save-star-ru", "md", "amber", "star", "Сохранить VPN на будущее", "Поставьте звезду, чтобы не потерять проект"),
     ("save-fork-ru", "md", "slate", "fork", "Сохранить через Fork", "Своя копия на случай блокировки"),
     ("save-bookmark-ru", "md", "slate", "bookmark", "Добавить в закладки", "Ссылка всегда под рукой"),
@@ -112,7 +120,7 @@ RU = [
     ("docs-ru", "sm", "slate", "book", "Все инструкции"),
     ("back-ru", "sm", "slate", "back", "На главную"),
     ("site-ru", "sm", "blue", "globe", "Сайт проекта"),
-    ("free-sm-ru", "sm", "blue", "bolt", "Получить VPN-ключи"),
+    ("free-sm-ru", "sm", "blue", "bolt", "Подключить VPN"),
     ("star-sm-ru", "sm", "amber", "star", "Сохранить на будущее"),
 ]
 
