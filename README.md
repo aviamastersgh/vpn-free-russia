@@ -16,13 +16,12 @@
 
 # 🇷🇺 Бесплатный VPN для России – рабочие VPN-конфиги VLESS, Reality
 
-**Бесплатные рабочие VPN-конфиги и VPN-подписки для России: VLESS Reality, Hysteria2, Trojan, VMess, Shadowsocks и TUIC.**
+<sub>Бесплатные рабочие VPN-конфиги и VPN-подписки для России: VLESS Reality, Hysteria2, Trojan, VMess, Shadowsocks и TUIC.</sub>
 
 <p>
   <a href="https://aviamastersgh.github.io/vpn-free-russia/import/?auto=1&list=ru"><img src="assets/buttons/free-ru.svg" alt="Подключить VPN – автообновление каждые 2 часа" height="76"></a>
   <a href="https://t.me/NosokVPNBot?start=partner_8655864538"><img src="assets/buttons/stable-ru.svg" alt="VPN часто отключается? Попробуйте альтернативу" height="76"></a>
 </p>
-<p><sub>Нажмите на кнопку: синяя добавит VPN в приложение, красная откроет Telegram-бота.</sub></p>
 
 <!-- STATS_START -->
 <p><a href="https://github.com/aviamastersgh/vpn-free-russia"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badges/stars-ru-dark.svg?v=202612220022"><img src="assets/badges/stars-ru-light.svg?v=202612220022" alt="Звёзды на GitHub" height="40"></picture></a></p>
