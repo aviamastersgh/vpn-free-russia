@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-25T19:32:09Z",
-  "last_successful_check_at": "2026-12-25T19:32:09Z",
-  "dataset_version": "4e1aa352eb3b",
+  "generated_at": "2026-12-25T19:48:03Z",
+  "last_successful_check_at": "2026-12-25T19:48:03Z",
+  "dataset_version": "fdf190e3a5ca",
   "counts": {
     "all": 9263,
     "tcp_reachable": 500,
@@ -18,10 +18,10 @@
       "tuic": 1
     },
     "tcp_reachable": {
-      "vless": 280,
-      "ss": 140,
-      "vmess": 60,
-      "trojan": 20
+      "vless": 272,
+      "ss": 130,
+      "vmess": 79,
+      "trojan": 19
     }
   },
   "method": {
