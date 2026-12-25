@@ -1,12 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="720" height="62" viewBox="0 0 720 62" role="img" aria-label="۲۵.۱۲ ۱۷:۰۸ تهران آخرین به‌روزرسانی · ۵۰۰ تست TCP موفق · ۹ ۱۵۲ کانفیگ در مجموعه · ۳۲ لیست اصلی (RU)">
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="62" viewBox="0 0 720 62" role="img" aria-label="۲۵.۱۲ ۲۰:۰۲ تهران آخرین به‌روزرسانی · ۵۰۰ تست TCP موفق · ۹ ۱۸۰ کانفیگ در مجموعه · ۵۶ لیست اصلی (RU)">
 <rect x=".5" y=".5" width="719" height="61" rx="12" fill="#f6f8fa" stroke="#d0d7de"/>
 
-<text x="90.0" y="30" text-anchor="middle" direction="rtl" fill="#1f2328" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="17" font-weight="700">۲۵.۱۲ ۱۷:۰۸ تهران</text>
+<text x="90.0" y="30" text-anchor="middle" direction="rtl" fill="#1f2328" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="17" font-weight="700">۲۵.۱۲ ۲۰:۰۲ تهران</text>
 <text x="90.0" y="48" text-anchor="middle" direction="rtl" fill="#59636e" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11.5">آخرین به‌روزرسانی</text><line x1="180" y1="14" x2="180" y2="48" stroke="#d0d7de"/>
 <text x="270.0" y="30" text-anchor="middle" direction="rtl" fill="#1f2328" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="17" font-weight="700">۵۰۰</text>
 <text x="270.0" y="48" text-anchor="middle" direction="rtl" fill="#59636e" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11.5">تست TCP موفق</text><line x1="360" y1="14" x2="360" y2="48" stroke="#d0d7de"/>
-<text x="450.0" y="30" text-anchor="middle" direction="rtl" fill="#1f2328" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="17" font-weight="700">۹ ۱۵۲</text>
+<text x="450.0" y="30" text-anchor="middle" direction="rtl" fill="#1f2328" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="17" font-weight="700">۹ ۱۸۰</text>
 <text x="450.0" y="48" text-anchor="middle" direction="rtl" fill="#59636e" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11.5">کانفیگ در مجموعه</text><line x1="540" y1="14" x2="540" y2="48" stroke="#d0d7de"/>
-<text x="630.0" y="30" text-anchor="middle" direction="rtl" fill="#1f2328" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="17" font-weight="700">۳۲</text>
+<text x="630.0" y="30" text-anchor="middle" direction="rtl" fill="#1f2328" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="17" font-weight="700">۵۶</text>
 <text x="630.0" y="48" text-anchor="middle" direction="rtl" fill="#59636e" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11.5">لیست اصلی (RU)</text>
 </svg>
