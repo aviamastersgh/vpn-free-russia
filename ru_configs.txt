@@ -1,8 +1,19 @@
 # RU CIDR Configs | NosokVPNBot
-# Обновлено: 2026-12-25 23:56 UTC
-# Строк: 3
+# Обновлено: 2026-12-26 03:01 UTC
+# Строк: 14
 # Telegram: https://t.me/NosokVPNBot?start=partner_8655864538
 #
+vless://7a84171f-d290-4243-a78a-56b805f01fb8@volnagrid.top:443?type=grpc&security=tls&sni=volnagrid.top&alpn=h2&serviceName=r7Kp4mN9tQ2v&mode=gun&fp=android#%F0%9F%87%A8%F0%9F%87%BF%20Czechia%20%7C%20%5B%2ACIDR%5D
+vless://7a84171f-d290-4243-a78a-56b805f01fb8@volnagrid.top:443?type=grpc&security=tls&sni=volnagrid.top&alpn=h2&serviceName=r7Kp4mN9tQ2v&mode=gun&fp=chrome#%F0%9F%87%A8%F0%9F%87%BF%20Czechia%20%7C%20%5B%2ACIDR%5D
+vless://7a84171f-d290-4243-a78a-56b805f01fb8@volnagrid.top:443?type=grpc&security=tls&sni=volnagrid.top&alpn=h2&serviceName=r7Kp4mN9tQ2v&mode=gun&fp=firefox#%F0%9F%87%A8%F0%9F%87%BF%20Czechia%20%7C%20%5B%2ACIDR%5D
+vless://7a84171f-d290-4243-a78a-56b805f01fb8@volnagrid.top:443?type=grpc&security=tls&sni=volnagrid.top&alpn=h2&serviceName=r7Kp4mN9tQ2v&mode=gun&fp=qq#%F0%9F%87%A8%F0%9F%87%BF%20Czechia%20%7C%20%5B%2ACIDR%5D
+vless://7a84171f-d290-4243-a78a-56b805f01fb8@volnagrid.top:443?type=grpc&security=tls&sni=volnagrid.top&alpn=h2&serviceName=r7Kp4mN9tQ2v&mode=gun&fp=safari#%F0%9F%87%A8%F0%9F%87%BF%20Czechia%20%7C%20%5B%2ACIDR%5D
+vless://953b1e3b-89c6-4c44-9cd7-1d44c2f5dbfc@217.16.29.65:10443?path=%2Fmediansk&security=tls&alpn=http%2F1.1&encryption=none&insecure=0&host=web.max.vapery.ru&type=ws&allowInsecure=0&sni=web.max.vapery.ru&fp=chrome#%F0%9F%87%B3%F0%9F%87%B1%20The%20Netherlands%20%7C%20%F0%9F%8C%90%20%7C%20%5B%2ACIDR%5D%20VK
+vless://953b1e3b-89c6-4c44-9cd7-1d44c2f5dbfc@217.16.29.65:10443?path=%2Fmediansk&security=tls&alpn=http%2F1.1&encryption=none&insecure=0&host=web.max.vapery.ru&type=ws&allowInsecure=0&sni=web.max.vapery.ru&fp=firefox#%F0%9F%87%B3%F0%9F%87%B1%20The%20Netherlands%20%7C%20%F0%9F%8C%90%20%7C%20%5B%2ACIDR%5D%20VK
+vless://953b1e3b-89c6-4c44-9cd7-1d44c2f5dbfc@217.16.29.65:10443?path=%2Fmediansk&security=tls&alpn=http%2F1.1&encryption=none&insecure=0&host=web.max.vapery.ru&type=ws&allowInsecure=0&sni=web.max.vapery.ru&fp=safari#%F0%9F%8C%90%20Anycast-IP%20%7C%20%F0%9F%87%A9%F0%9F%87%AA%20%F0%9F%87%B3%F0%9F%87%B4%20%5B%2ACIDR%5D%20VK
+vless://953b1e3b-89c6-4c44-9cd7-1d44c2f5dbfc@217.16.29.65:10443?path=%2Fmediansk&security=tls&alpn=http%2F1.1&encryption=none&insecure=0&host=web.max.vapery.ru&type=ws&allowInsecure=0&sni=web.max.vapery.ru&fp=ios#%F0%9F%8C%90%20Anycast-IP%20%7C%20%F0%9F%87%B3%F0%9F%87%B1%20%5B%2ACIDR%5D%20VK
+vless://953b1e3b-89c6-4c44-9cd7-1d44c2f5dbfc@217.16.29.65:10443?path=%2Fmediansk&security=tls&alpn=http%2F1.1&encryption=none&insecure=0&host=web.max.vapery.ru&type=ws&allowInsecure=0&sni=web.max.vapery.ru&fp=qq#%F0%9F%8C%90%20Anycast-IP%20%7C%20%F0%9F%87%B3%F0%9F%87%B1%20%5B%2ACIDR%5D%20VK
 hysteria2://7914b0c4-dbef-437c-8034-13f45ea204ea@46.8.210.180:44445?security=tls&sni=althys.superbuba.top&fp=chrome#%F0%9F%87%A9%F0%9F%87%AA%20Germany%20%7C%20%F0%9F%8C%90%20%5B%2ACIDR%5D
 hysteria2://7914b0c4-dbef-437c-8034-13f45ea204ea@althys2.superbuba.top:44445?sni=althys2.superbuba.top#%F0%9F%87%A9%F0%9F%87%AA%20Germany%20%7C%20%F0%9F%8C%90%20%5B%2ACIDR%5D
 hysteria2://7914b0c4-dbef-437c-8034-13f45ea204ea@althys2.superbuba.top:44445?sni=althys2.superbuba.top&alpn=h3#%F0%9F%87%A9%F0%9F%87%AA%20Germany%20%7C%20%F0%9F%8C%90%20%5B%2ACIDR%5D
+hysteria2://904a1c0e-6884-4a63-9956-2f319c5e0afc@46.8.210.117:18241?sni=work.sywl2live.us#%F0%9F%8C%90%20Anycast-IP%20%7C%20%F0%9F%87%A8%F0%9F%87%BF%20%F0%9F%87%B1%F0%9F%87%BB%20%5B%2ACIDR%5D

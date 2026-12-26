@@ -24,8 +24,8 @@
 </p>
 
 <!-- STATS_START -->
-<p><a href="https://github.com/aviamastersgh/vpn-free-russia"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badges/stars-ru-dark.svg?v=202612252356"><img src="assets/badges/stars-ru-light.svg?v=202612252356" alt="Звёзды на GitHub" height="40"></picture></a></p>
-<p><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badges/stats-ru-dark.svg?v=202612252356"><img src="assets/badges/stats-ru-light.svg?v=202612252356" alt="Конфигов: 1527 · TCP-проверку прошли: 500 · для белых списков РФ: 3 · обновляется автоматически" height="62"></picture></p>
+<p><a href="https://github.com/aviamastersgh/vpn-free-russia"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badges/stars-ru-dark.svg?v=202612260301"><img src="assets/badges/stars-ru-light.svg?v=202612260301" alt="Звёзды на GitHub" height="40"></picture></a></p>
+<p><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badges/stats-ru-dark.svg?v=202612260301"><img src="assets/badges/stats-ru-light.svg?v=202612260301" alt="Конфигов: 12818 · TCP-проверку прошли: 500 · для белых списков РФ: 14 · обновляется автоматически" height="62"></picture></p>
 <!-- STATS_END -->
 
 <sub>Работают через совместимые клиенты: **v2rayNG, v2rayN, Karing, Hiddify, Happ, NekoBox, Streisand, v2Box** и другие клиенты на базе Xray / sing-box / совместимых ядер.</sub>
