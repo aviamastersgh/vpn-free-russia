@@ -40,5 +40,12 @@
   "tcp_reachable": 500,
   "ru": 38,
   "stars": 116
+ },
+ {
+  "date": "2026-12-27",
+  "all": 9314,
+  "tcp_reachable": 500,
+  "ru": 30,
+  "stars": 116
  }
 ]
