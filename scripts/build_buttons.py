@@ -67,8 +67,9 @@ SIZES = {  # height, title px, sub px, icon radius, icon scale, edge, arrow radi
 }
 
 
-def button(name, size, color, icon, title, sub="", rtl=False, min_w=0):
+def button(name, size, color, icon, title, sub="", rtl=False, min_w=0, title_px=0):
     h, ts, ss, r, sc, edge, ar = SIZES[size]
+    ts = title_px or ts
     arrow = icon != "back"
     pad = 10 + r * 2 + (12 if sub else 10)
     tw = max(text_w(title, ts, True), text_w(sub, ss, False) if sub else 0)
@@ -107,10 +108,10 @@ def button(name, size, color, icon, title, sub="", rtl=False, min_w=0):
 
 # name, size, color, icon, title, subtitle
 RU = [
-    ("free-ru", "lg", "blue", "bolt", "Подключить VPN", "Автообновление каждые 2 часа", False, 376),
-    ("stable-ru", "lg", "red", "rocket", "VPN часто отключается?", "Попробуйте альтернативу", False, 376),
+    ("free-ru", "lg", "blue", "bolt", "ОТКРЫТЬ БЕСПЛАТНУЮ ПОДПИСКУ", "", False, 0, 16),
+    ("stable-ru", "lg", "red", "rocket", "ПОЛУЧИТЬ СТАБИЛЬНЫЙ VPN", "", False, 0, 16),
     ("star-ru", "lg", "amber", "star", "Сохранить VPN на будущее", "Поставьте звезду, чтобы не потерять проект"),
-    ("stable-md-ru", "md", "red", "rocket", "VPN часто отключается?", "Попробуйте альтернативу"),
+    ("stable-md-ru", "md", "red", "rocket", "ПОЛУЧИТЬ СТАБИЛЬНЫЙ VPN"),
     ("save-star-ru", "md", "amber", "star", "Сохранить VPN на будущее", "Поставьте звезду, чтобы не потерять проект"),
     ("save-fork-ru", "md", "slate", "fork", "Сохранить через Fork", "Своя копия на случай блокировки"),
     ("save-bookmark-ru", "md", "slate", "bookmark", "Добавить в закладки", "Ссылка всегда под рукой"),
@@ -120,7 +121,7 @@ RU = [
     ("docs-ru", "sm", "slate", "book", "Все инструкции"),
     ("back-ru", "sm", "slate", "back", "На главную"),
     ("site-ru", "sm", "blue", "globe", "Сайт проекта"),
-    ("free-sm-ru", "sm", "blue", "bolt", "Подключить VPN"),
+    ("free-sm-ru", "sm", "blue", "bolt", "ОТКРЫТЬ БЕСПЛАТНУЮ ПОДПИСКУ"),
     ("star-sm-ru", "sm", "amber", "star", "Сохранить на будущее"),
 ]
 
