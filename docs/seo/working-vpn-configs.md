@@ -26,8 +26,8 @@ verified означает только TCP-доступность host:port.
 
 <!-- CTA:START -->
 <p align="center">
-  <a href="https://aviamastersgh.github.io/vpn-free-russia/import/?auto=1&list=ru"><img src="../../assets/buttons/free-ru.svg" alt="Подключить VPN – автообновление каждые 2 часа" height="76"></a>
-  <a href="https://t.me/NosokVPNBot?start=partner_8655864538"><img src="../../assets/buttons/stable-ru.svg" alt="VPN часто отключается? Попробуйте альтернативу" height="76"></a>
+  <a href="https://aviamastersgh.github.io/vpn-free-russia/import/?auto=1&list=ru"><img src="../../assets/buttons/free-ru.svg" alt="Открыть бесплатную подписку" height="76"></a>
+  <a href="https://t.me/NosokVPNBot?start=partner_8655864538"><img src="../../assets/buttons/stable-ru.svg" alt="Получить стабильный VPN" height="76"></a>
   <br>
   <a href="https://github.com/aviamastersgh/vpn-free-russia"><img src="../../assets/buttons/star-sm-ru.svg" alt="Сохранить на будущее" height="44"></a>
 </p>
