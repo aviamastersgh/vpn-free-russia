@@ -1,27 +1,27 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-28T09:02:17Z",
-  "last_successful_check_at": "2026-12-28T09:02:17Z",
-  "dataset_version": "30aa7cf271ae",
+  "generated_at": "2026-12-28T12:02:23Z",
+  "last_successful_check_at": "2026-12-28T12:02:23Z",
+  "dataset_version": "95e38c36307f",
   "counts": {
-    "all": 9952,
+    "all": 9823,
     "tcp_reachable": 500,
-    "ru": 81
+    "ru": 120
   },
   "protocols": {
     "all": {
-      "vless": 5755,
-      "ss": 2694,
-      "vmess": 1128,
-      "trojan": 268,
-      "hysteria2": 105,
-      "wireguard": 2
+      "vless": 5810,
+      "ss": 2545,
+      "vmess": 1102,
+      "trojan": 255,
+      "hysteria2": 110,
+      "wireguard": 1
     },
     "tcp_reachable": {
-      "vless": 270,
-      "ss": 149,
-      "vmess": 64,
-      "trojan": 17
+      "vless": 293,
+      "ss": 143,
+      "vmess": 54,
+      "trojan": 10
     }
   },
   "method": {
