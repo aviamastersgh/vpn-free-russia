@@ -9,6 +9,15 @@
 
 All notable changes to this project are documented here.
 
+## 2026-12-29 – site v2
+
+- Fixed: the main “Copy link” button did nothing, and presses were counted as copies.
+- Fixed: dead download links. Happ left Google Play, most iPhone clients left the Russian App Store. The site now offers what can really be installed.
+- New first screen: the device is detected, one button opens the app and adds the subscription.
+- Russian guides for Happ, v2rayNG, Karing, Hiddify, v2rayN, Android, iPhone, Windows, macOS and “VPN not working”.
+- The list age is shown as it is instead of “every 2 hours”.
+- `scripts/check_site.py` stops a broken build before deploy.
+
 ## 2026-12-21 – growth v1
 
 - Single updater in GitHub Actions every 2 hours with direct Pages deploy; the site no longer freezes after bot commits.

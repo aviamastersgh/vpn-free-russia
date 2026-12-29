@@ -1,3 +1,4 @@
+<!-- page: title=Karing free subscription and setup | desc=Free VLESS subscription for Karing and how to import it on iPhone, Android, Windows and macOS. | short=Karing | icon=tablet | date=2026-12-29 -->
 <!-- NAV:START -->
 <p align="center">
   <a href="../README.en.md"><img src="../assets/buttons/back-en.svg" alt="← Back to main page" height="44"></a>
