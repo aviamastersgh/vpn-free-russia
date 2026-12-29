@@ -8,15 +8,20 @@
     set(k, v) { try { localStorage.setItem(k, v); } catch { /* storage unavailable */ } },
   };
 
-  /* cookie-free event counter. Sends event names only – never links, keys or clipboard contents. The site works the same without it. */
-  const queue = [];
-  const track = (name) => {
-    const g = window.goatcounter;
-    if (g && g.count) g.count({ path: `ev-${name}`, title: name, event: true }); else if (T.counter && queue.length < 20) queue.push(name);
+  /* cookie-free event counter, schema 2: ev2-<action>-<detail>. Detail is a button, an app, a device or a list – never a link, a key or clipboard contents.
+     Names and meanings: docs/analytics/README.md. Delivery is best effort: the site works the same when the counter is blocked. */
+  const MAX = 20;
+  const waiting = () => { try { const v = JSON.parse(sessionStorage.getItem("ev2") || "[]"); return Array.isArray(v) ? v.filter((x) => /^[a-z_]+(-[\w.]+)?$/i.test(x)).slice(0, MAX) : []; } catch { return []; } };
+  const keep = (v) => { try { if (v.length) sessionStorage.setItem("ev2", JSON.stringify(v)); else sessionStorage.removeItem("ev2"); } catch { /* storage unavailable */ } };
+  let queue = T.counter ? waiting() : [];
+  const send = (name) => { try { window.goatcounter.count({ path: `ev2-${name}`, title: name, event: true }); } catch { /* counter failed: the page goes on */ } };
+  const track = (action, detail = "") => {
+    const name = detail ? `${action}-${String(detail).toLowerCase()}` : action;
+    if (window.goatcounter?.count) send(name); else if (T.counter && queue.length < MAX) { queue.push(name); keep(queue); }
   };
   if (T.counter) addEventListener("load", () => setTimeout(() => {
     const c = document.createElement("script"); c.async = true; c.dataset.goatcounter = T.counter; c.src = "https://gc.zgo.at/count.js";
-    c.onload = () => queue.splice(0).forEach(track); document.body.append(c);
+    c.onload = () => { const q = queue; queue = []; keep([]); q.forEach(send); }; document.body.append(c);
   }, 300));
   document.addEventListener("click", (e) => { const el = e.target.closest("[data-ev]"); if (el) track(el.dataset.ev); });
 
@@ -56,13 +61,13 @@
     if (!btn) return;
     const text = btn.dataset.copy || (btn.dataset.copyFrom === "#sub-url" ? subUrl?.textContent.trim() : "");
     const place = btn.dataset.evCopy || "text";
-    track(`copy-try-${place}`);
+    track("copy_attempt", place);
     if (!text || !(await copyText(text))) {
-      track(`copy-fail-${place}`); showToast(T.failed, 5000);
-      if (subUrl && text === subUrl.textContent.trim()) { if (more) more.open = true; const r = document.createRange(); r.selectNodeContents(subUrl); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); subUrl.scrollIntoView({ block: "center" }); }
+      track("copy_failure", place); showToast(T.failed, 5000);
+      if (subUrl && text === subUrl.textContent.trim()) { track("manual_copy_instruction", place); if (more) more.open = true; const r = document.createRange(); r.selectNodeContents(subUrl); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); subUrl.scrollIntoView({ block: "center" }); }
       return;
     }
-    track(`copy-ok-${place}`); showToast(T.copied);
+    track("copy_success", place); showToast(T.copied);
     const label = $(".label", btn), icon = $("svg", btn);
     if (btn.classList.contains("done")) return;
     const was = [label?.textContent, icon?.outerHTML];
@@ -85,15 +90,16 @@
     return (key) => { const b = tabs.find((x) => x.dataset.key === key); if (b) pick(b); return !!b; };
   };
 
-  /* freshness: real age of the list, not the date of the page */
+  /* freshness: real age of the last successful check. A broken or future date is shown as it was built, never as "just now" */
   const live = $("#live[data-iso]");
   if (live) {
-    const min = Math.round((Date.now() - Date.parse(live.dataset.iso)) / 6e4), time = $("time", live);
-    if (min >= 0 && window.Intl?.RelativeTimeFormat) {
-      const rel = new Intl.RelativeTimeFormat(T.lang, { numeric: "auto" });
+    const at = Date.parse(live.dataset.iso), min = Math.round((Date.now() - at) / 6e4), time = $("time", live);
+    if (!Number.isFinite(min) || min < -10) live.classList.add("stale");
+    else if (window.Intl?.RelativeTimeFormat) {
+      const m = Math.max(0, min), rel = new Intl.RelativeTimeFormat(T.lang, { numeric: "auto" });
       time.title = time.textContent;
-      time.textContent = `${T.updated} ${min < 60 ? rel.format(-min, "minute") : min < 2880 ? rel.format(-Math.round(min / 60), "hour") : rel.format(-Math.round(min / 1440), "day")}`;
-      if (min > 720) { live.classList.add("stale"); time.textContent += `. ${T.stale}`; }
+      time.textContent = `${T.updated} ${m < 60 ? rel.format(-m, "minute") : m < 2880 ? rel.format(-Math.round(m / 60), "hour") : rel.format(-Math.round(m / 1440), "day")}`;
+      if (m > 720) { live.classList.add("stale"); time.textContent += `. ${T.stale}`; }
     }
   }
 
@@ -102,25 +108,38 @@
   const isAndroid = /Android/i.test(ua), isIos = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
   const panel = $("#connect"), U = T.ui || {};
   const deep = (app, url) => { const tpl = T.deeplinks?.[app]; return tpl ? tpl.replace("{u}", url).replace("{e}", encodeURIComponent(url)).replace("{n}", encodeURIComponent(T.subName)) : ""; };
-  let missTimer;
+  /* A page cannot know whether another app opened. The browser going to the background is only a hint, silence for two seconds is only a hint too.
+     One attempt gives at most one outcome; a new attempt, leaving the page or coming back from history cancels the previous one. */
+  let attempt = null;
+  const cancelAttempt = () => { if (attempt) { clearTimeout(attempt.timer); attempt.stop.abort(); attempt = null; } };
+  const watchOpen = (app, onTimeout) => {
+    cancelAttempt();
+    const me = attempt = { stop: new AbortController(), timer: 0 };
+    const finish = (away) => { if (attempt !== me) return; cancelAttempt(); track(away ? "possible_app_switch" : "deep_link_timeout", app); if (!away) onTimeout(); };
+    document.addEventListener("visibilitychange", () => { if (document.hidden) finish(true); }, { signal: me.stop.signal });
+    me.timer = setTimeout(() => finish(document.hidden || !document.hasFocus()), 2200);
+  };
+  addEventListener("pagehide", cancelAttempt);
   if (panel) {
     const paint = (dev, app) => {
       const pickEl = $(`[data-pick="${app}"]`, dev), main = $("[data-main]", dev), get = $("[data-get-link]", dev), url = subUrl.textContent.trim(), link = deep(app, url);
       $$("[data-pick]", dev).forEach((x) => { if (x === pickEl) x.setAttribute("aria-current", "true"); else x.removeAttribute("aria-current"); });
       $("[data-name]", dev).textContent = app; $("[data-note]", dev).textContent = pickEl.dataset.note;
       $(".tile", dev).replaceWith($(".tile", pickEl).cloneNode(true));
-      get.href = pickEl.dataset.get; get.dataset.ev = `get-${app.toLowerCase()}`;
-      main.dataset.app = app; main.dataset.ev = link ? `connect-${app.toLowerCase()}` : "connect-manual";
-      $("span", main).textContent = link ? U.connect : U.copy;
+      get.href = pickEl.dataset.get; get.dataset.ev = `download_click-${app.toLowerCase()}`;
+      main.dataset.app = app;
+      $("span", main).textContent = link ? U.connect.replace("{app}", app) : U.copy;
       if (link) { main.href = link; delete main.dataset.copyFrom; delete main.dataset.evCopy; } else { main.href = "#connect"; main.dataset.copyFrom = "#sub-url"; main.dataset.evCopy = "manual"; }
       $("[data-hint]", dev).textContent = (link ? U.connect_p : U.copy_p).replace("{app}", app);
       $("[data-miss]", dev).hidden = true; $("[data-miss-h]", dev).textContent = U.miss.replace("{app}", app);
     };
     const current = () => $(".dev:not([hidden])", panel);
     const repaint = () => $$(".dev", panel).forEach((d) => paint(d, $("[data-main]", d).dataset.app));
-    const setDev = bindSeg($("#dev-seg"), (key) => { $$(".dev", panel).forEach((d) => { d.hidden = d.dataset.dev !== key; }); });
+    let byHand = false; /* choices made by the page itself are not visitor actions */
+    const setDev = bindSeg($("#dev-seg"), (key) => { cancelAttempt(); $$(".dev", panel).forEach((d) => { d.hidden = d.dataset.dev !== key; }); if (byHand) track("device_select", key); });
     const setList = bindSeg($("#sub-seg"), (key, b) => {
-      if (!T.lists[key]) return;
+      if (!Object.hasOwn(T.lists, key)) return;
+      cancelAttempt(); if (byHand) track("list_select", key);
       subUrl.textContent = T.lists[key]; $("#sub-hint").textContent = b.dataset.hint; $("#sub-open").href = T.lists[key];
       $$("[data-mirror]", panel).forEach((el) => { const m = el.dataset.mirror.replace("{file}", T.files[key]); $("code", el).textContent = m; $(".copy", el).dataset.copy = m; });
       repaint();
@@ -132,46 +151,43 @@
 
     panel.addEventListener("click", (e) => {
       const p = e.target.closest("[data-pick]");
-      if (p) { e.preventDefault(); const d = p.closest(".dev"); paint(d, p.dataset.pick); store.set(`app-${d.dataset.dev}`, p.dataset.pick); return; }
+      if (p) { e.preventDefault(); const d = p.closest(".dev"); cancelAttempt(); track("client_select", p.dataset.pick); paint(d, p.dataset.pick); store.set(`app-${d.dataset.dev}`, p.dataset.pick); return; }
       const m = e.target.closest("[data-main]");
       if (!m) return;
       if (m.dataset.copyFrom) { e.preventDefault(); return; }
-      watchOpen(m.closest(".dev"));
+      const d = m.closest(".dev"), app = m.dataset.app;
+      track("deep_link_attempt", app); watchOpen(app, () => offerInstall(d, app));
     });
-    /* a link to an app that is not installed does nothing: say so instead of leaving the visitor alone */
-    const watchOpen = (d) => {
-      clearTimeout(missTimer);
-      const left = () => { clearTimeout(missTimer); };
-      addEventListener("blur", left, { once: true }); document.addEventListener("visibilitychange", left, { once: true });
-      missTimer = setTimeout(() => { removeEventListener("blur", left); const box = $("[data-miss]", d); box.hidden = false; $("[data-get-link]", d).classList.add("attention"); track("app-missing"); }, 2200);
-    };
-    /* the bar at the bottom does the same thing as the main button */
+    const offerInstall = (d, app) => { $("[data-miss]", d).hidden = false; $("[data-get-link]", d).classList.add("attention"); track("fallback_shown", app); };
+    /* the bar at the bottom only brings the visitor back to the panel */
     const bar = $("#bar-cta");
     $("[data-connect]", bar || document)?.addEventListener("click", (e) => { e.preventDefault(); panel.scrollIntoView({ block: "start", behavior: "instant" }); const m = $("[data-main]", current()); m.focus({ preventScroll: true }); });
     if (bar && window.IntersectionObserver) new IntersectionObserver(([x]) => { bar.hidden = x.isIntersecting; }).observe(panel);
 
-    /* README buttons: ?auto=1&list=ru. Android tries apps one by one, iOS tries one app */
+    /* README buttons: ?auto=1&list=ru. An app is opened without a click only on this special link, never on a page from search.
+       Android tries apps one by one, iOS tries one app. Every step has a number, so the chain cannot loop */
     const st = $("#auto-status"), q = new URLSearchParams(location.search);
     const listQ = Object.hasOwn(T.lists, q.get("list")) ? q.get("list") : "ru";
     if (q.get("list")) setList(listQ);
+    const source = new URLSearchParams([...q].filter(([k, v]) => /^(utm_(source|medium|campaign|content|term)|ref)$/.test(k) && /^[\w.~-]{1,60}$/.test(v)));
     if (st && T.autoChain && ["1", "done"].includes(q.get("auto"))) {
-      const url = T.lists[listQ];
-      const done = () => { st.hidden = false; st.textContent = st.dataset.notfound; history.replaceState(null, "", location.pathname); $("[data-get-link]", current()).classList.add("attention"); };
+      const url = T.lists[listQ], from = source.toString(), tail = from && `&${from}`;
+      const done = (app) => { st.hidden = false; st.textContent = st.dataset.notfound; history.replaceState(null, "", location.pathname + (from && `?${from}`)); $("[data-get-link]", current()).classList.add("attention"); track("fallback_shown", app || "auto"); };
       const step = /^\d{1,2}$/.test(q.get("step") || "0") ? Number(q.get("step") || 0) : 99, chain = T.autoChain.android;
       if (q.get("auto") === "done" || (isAndroid && step >= chain.length)) done();
       else if (isAndroid) {
-        st.hidden = false; st.textContent = st.dataset.trying;
-        const next = `${location.origin}${location.pathname}?auto=${step + 1 < chain.length ? "1" : "done"}&step=${step + 1}&list=${listQ}`;
+        st.hidden = false; st.textContent = st.dataset.trying; track("auto_import_attempt", chain[step]);
+        const next = `${location.origin}${location.pathname}?auto=${step + 1 < chain.length ? "1" : "done"}&step=${step + 1}&list=${listQ}${tail}`;
         const d = deep(chain[step], url).split("#")[0], cut = d.indexOf("://");
         window.__autoTarget = `intent://${d.slice(cut + 3)}#Intent;scheme=${d.slice(0, cut)};S.browser_fallback_url=${encodeURIComponent(next)};end`;
         location.replace(window.__autoTarget);
       } else if (isIos) {
-        st.hidden = false; st.textContent = st.dataset.trying;
-        const t = setTimeout(done, 1600);
-        document.addEventListener("visibilitychange", () => { if (document.hidden) clearTimeout(t); }, { once: true });
-        window.__autoTarget = deep(T.autoChain.ios[0], url); location.href = window.__autoTarget;
+        const app = T.autoChain.ios[0];
+        st.hidden = false; st.textContent = st.dataset.trying; track("auto_import_attempt", app); watchOpen(app, () => done(app));
+        window.__autoTarget = deep(app, url); location.href = window.__autoTarget;
       }
     }
+    byHand = true;
   }
 
   /* servers catalog – loaded only on request */

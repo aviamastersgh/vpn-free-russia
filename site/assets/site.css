@@ -324,3 +324,4 @@ footer nav a{color:var(--text);padding:6px 0}
 }
 @media (max-width:350px){.logo{font-size:15px;gap:7px}.gh-pill{padding:0 9px}.app-main{gap:9px}.devs button span{font-size:11.5px}.btn-xl{font-size:18px}.app-main .btn{padding:6px 10px}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+.pool .probe{font-size:14px;margin-top:12px;max-width:46ch}
