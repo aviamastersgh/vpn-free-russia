@@ -1,4 +1,4 @@
-<!-- page: title=Бесплатный VPN на Mac: настройка и подписка | desc=Как подключить бесплатный VPN на macOS: Happ, Hiddify или Karing, установка с GitHub, добавление VLESS-подписки. | short=VPN на macOS | icon=laptop | pair=macos | top=9 | date=2026-12-29 -->
+<!-- page: title=Бесплатный VPN на Mac: настройка и подписка | desc=Как подключить бесплатный VPN на macOS: Happ, Hiddify, Karing или INCY, установка с GitHub, добавление VLESS-подписки. | short=VPN на macOS | icon=laptop | pair=macos | top=9 | date=2026-12-29 -->
 
 # Бесплатный VPN на Mac
 
@@ -8,7 +8,9 @@ https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/ru_configs.
 
 ## Установка
 
-Скачайте один из клиентов: [Happ](https://github.com/Happ-proxy/happ-desktop/releases/latest), [Hiddify](https://github.com/hiddify/hiddify-app/releases/latest) или [Karing](https://github.com/KaringX/karing/releases/latest). Нужен файл `.dmg`. Откройте его и перетащите программу в «Программы».
+Скачайте один из клиентов: [Happ](https://github.com/Happ-proxy/happ-desktop/releases/latest), [Hiddify](https://github.com/hiddify/hiddify-app/releases/latest), [Karing](https://github.com/KaringX/karing/releases/latest) или [INCY](https://github.com/INCY-DEV/incy-platforms#desktop). Нужен файл `.dmg`. Откройте его и перетащите программу в «Программы».
+
+У INCY два файла: **Apple Silicon** для Mac с чипом M1 и новее, **Intel** для остальных. Версия для компьютера ранняя, разработчик предупреждает о возможных ошибках.
 
 Если macOS не даёт открыть приложение, зайдите в «Системные настройки» → «Конфиденциальность и безопасность» и разрешите запуск внизу страницы.
 

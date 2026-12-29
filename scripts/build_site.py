@@ -210,6 +210,12 @@ def tile(app, up=""):
     return f'<span class="tile" style="--c:{APPS[app]}" aria-hidden="true">{app[0].upper()}</span>'
 
 
+def guide_ico(x, up=""):
+    """A guide about one app carries that app's icon."""
+    app = next((a for a in APPS if a.lower() == x["slug"]), None)
+    return tile(app, up) if app else f'<span class="ico">{ICON[x["icon"]]}</span>'
+
+
 def panel(lang, place, up=""):
     """Device, app, one button. Works without JavaScript too: every link is already in the page."""
     t, u = LANGS[lang], UI[lang]
@@ -237,12 +243,16 @@ def panel(lang, place, up=""):
 <div class="seg" id="sub-seg" role="tablist" aria-label="{E(u['list_word'])}">{lists}</div>
 <p class="hint" id="sub-hint">{E(t['tabs'][0][2])}</p>
 <ul class="mirrors"><li><code id="sub-url">{RAW + first}</code><a class="copy icon" id="sub-open" href="{RAW + first}" rel="noopener" aria-label="{E(t['open_raw'])}">{ICON['ext']}</a></li>{mirrors}</ul></details>
+<dialog class="install" id="install" aria-labelledby="install-h"><button class="menu-btn install-x" type="button" data-close aria-label="{E(u['close'])}">{ICON['close']}</button>
+<span class="tile"></span><h2 id="install-h"></h2><p>{E(u['inst_p'])}</p>
+<a class="btn btn-primary btn-xl" data-install-get href="{E(apps[t['devices'][0][0]][0][1])}" rel="noopener">{ICON['download']}<span></span></a><small data-install-note></small>
+<button class="btn btn-ghost btn-block" type="button" data-install-retry>{E(u['inst_retry'])}</button></dialog>
 </div>"""
 
 
 def panel_data(lang):
     u = UI[lang]
-    return {"deeplinks": DEEPLINKS, "subName": "vpn-free-russia", "ui": {k: u[k] for k in ("connect", "connect_p", "copy", "copy_p", "miss")}}
+    return {"deeplinks": DEEPLINKS, "subName": "vpn-free-russia", "ui": {k: u[k] for k in ("connect", "connect_p", "copy", "copy_p", "miss", "inst", "inst_get")}}
 
 
 # ---------------------------------------------------------------- landing
@@ -265,7 +275,7 @@ def landing(lang, status, guides):
     offer = lambda place: f"""<div class="offer"><span class="ico">{ICON['tg']}</span><div><p class="h3">{E(u['bot_h'])}</p><p>{E(u['bot_p'])}</p></div>
 <a class="btn btn-dark" href="{PARTNER}" rel="noopener sponsored" data-ev="bot_outbound-{place}">{E(t['trial_btn'])}</a><small>{E(u['bot_ad'])}</small></div>""" if lang == "ru" else ""
     glang = "ru" if lang == "ru" else "en"
-    cards = "".join(f'<a class="guide" href="{up}{x["path"]}"><span class="ico">{ICON[x["icon"]]}</span><span>{E(x["short"])}</span></a>' for x in guides if x["lang"] == glang and x["top"])
+    cards = "".join(f'<a class="guide" href="{up}{x["path"]}">{guide_ico(x, up)}<span>{E(x["short"])}</span></a>' for x in guides if x["lang"] == glang and x["top"])
     guide_block = f"""<section id="guides"><div class="wrap"><div class="sec-head"><h2>{E(u['guides_h'])}</h2><a class="more-link" href="{up}guides/">{E(t['guides_more'])}{ICON['chev']}</a></div>
 <div class="guide-list">{cards}</div></div></section>""" if cards else ""
     list_tabs = "".join(f'<button type="button" role="tab" data-key="{k}" aria-selected="{str(i == 0).lower()}">{E(n)}</button>' for i, (k, n, _) in enumerate(t["tabs"]))
@@ -427,7 +437,7 @@ def guide_page(g, guides):
     up = "../" * path.count("/")
     home = up + lang_prefix(g["lang"])
     same = [x for x in guides if x["lang"] == g["lang"] and x is not g and x["top"]][:6]
-    related = "".join(f'<a class="guide" href="{up}{x["path"]}"><span class="ico">{ICON[x["icon"]]}</span><span>{E(x["short"])}</span></a>' for x in same)
+    related = "".join(f'<a class="guide" href="{up}{x["path"]}">{guide_ico(x, up)}<span>{E(x["short"])}</span></a>' for x in same)
     bot = f"""<div class="side"><h3>{E(u["bot_h"])}</h3><p>{E(u["bot_p"])}</p><a class="btn btn-dark btn-block" href="{PARTNER}" rel="noopener sponsored" data-ev="bot_outbound-guide">{ICON["tg"]}{E(t["trial_btn"])}</a><small>{E(u["bot_ad"])}</small></div>""" if g["lang"] == "ru" else ""
     app = next((a for a in APPS if a.lower() == g["slug"]), "")
     body = f"""<div class="wrap">
@@ -451,7 +461,7 @@ def guides_index(guides):
     t = LANGS["ru"]
     blocks = ""
     for lang in ("ru", "en"):
-        items = "".join(f'<a class="guide" href="../{x["path"]}"><span class="ico">{ICON[x["icon"]]}</span><span>{E(x["short"])}</span></a>' for x in guides if x["lang"] == lang and x["slug"] not in ALIAS)
+        items = "".join(f'<a class="guide" href="../{x["path"]}">{guide_ico(x, "../")}<span>{E(x["short"])}</span></a>' for x in guides if x["lang"] == lang and x["slug"] not in ALIAS)
         if items:
             blocks += f'<h2{"" if lang == "ru" else " lang=en"}>{"На русском" if lang == "ru" else "In English"}</h2><div class="guide-list">{items}</div>'
     body = f"""<div class="wrap plain"><h1>Инструкции по подключению VPN</h1><p class="lead">Как добавить бесплатную подписку на телефоне и компьютере и что делать, если VPN не подключается.</p>{blocks}</div>"""
