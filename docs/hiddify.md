@@ -1,3 +1,4 @@
+<!-- page: title=Hiddify free subscription and setup | desc=Free VLESS subscription for Hiddify and how to add it on Android, Windows and macOS. | short=Hiddify | icon=link | date=2026-12-29 -->
 <!-- NAV:START -->
 <p align="center">
   <a href="../README.en.md"><img src="../assets/buttons/back-en.svg" alt="← Back to main page" height="44"></a>

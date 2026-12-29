@@ -1,3 +1,4 @@
+<!-- page: title=VPN not working: what to check first | desc=VPN connected but no internet, works on Wi-Fi but not mobile data, no server answers: what to check in v2rayNG, Happ, Hiddify and Karing. | short=VPN not working | icon=alert | date=2026-12-29 -->
 <!-- NAV:START -->
 <p align="center">
   <a href="../README.en.md"><img src="../assets/buttons/back-en.svg" alt="← Back to main page" height="44"></a>
