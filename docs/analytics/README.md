@@ -28,7 +28,7 @@ GoatCounter receives event names only: no links, keys, clipboard contents or vis
 | `auto_import_attempt` | a README button (`?auto=1`) tried this app | that the app opened |
 | `possible_app_switch` | the browser went to the background within about two seconds | proof that the app opened |
 | `deep_link_timeout` | nothing of the kind happened | proof that the app is absent |
-| `fallback_shown` | the hint to open or install the app was shown | |
+| `fallback_shown` | the hint and the install window were shown | |
 | `download_click` | went to the download page | an installation |
 | `bot_outbound` | went to the partner bot | a bot start or a payment |
 | `github_outbound`, `star_intent` | went to GitHub; went there to star | a real star |

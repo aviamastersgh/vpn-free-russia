@@ -8,7 +8,7 @@
 |---|---|---|
 | [Karing](https://apps.apple.com/app/karing/id6472431552) | Да | Бесплатно |
 | Shadowrocket | Да | Платное |
-| [Happ](https://apps.apple.com/app/id6504287215), INCY, Streisand, v2Box | Нет, нужен Apple ID другой страны | Бесплатно |
+| [Happ](https://apps.apple.com/app/id6504287215), [INCY](https://apps.apple.com/us/app/incy/id6756943388), Streisand, v2Box | Нет, нужен Apple ID другой страны | Бесплатно |
 
 Уже установленные приложения продолжают работать. Не удаляйте их: заново поставить не получится.
 
