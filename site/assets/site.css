@@ -141,12 +141,20 @@ html[dir=rtl] [aria-checked=true] .switch::after{transform:translateX(-18px)}
 .app-main b{display:block;color:var(--ink);font-size:18px;font-weight:600;line-height:1.25}
 .app-main small{display:block;color:var(--muted);font-size:14px;line-height:1.35}
 .tile{display:grid;place-items:center;width:48px;height:48px;border-radius:14px;background:var(--c);color:#fff;font-weight:800;font-size:22px;flex:none}
-.logo-tile{background:none;overflow:hidden}
+.logo-tile{background:none;overflow:hidden;box-shadow:0 0 0 1px var(--line)}
 .logo-tile img{width:100%;height:100%;object-fit:cover;display:block}
 .hint{font-size:14px;line-height:1.45;color:var(--muted)}
 .miss{display:grid;grid-template-columns:auto 1fr;gap:10px;background:#FFF5E0;color:#5C3B00;border-radius:14px;padding:12px 14px;font-size:14px}
 .miss .i{color:var(--warn)}
 [data-theme=dark] .miss{background:#33280F;color:#FFE1A6}
+.install{position:fixed;inset:0;margin:auto;width:min(400px,calc(100vw - 32px));max-height:calc(100dvh - 32px);overflow:auto;border:0;border-radius:24px;padding:28px 20px 20px;background:var(--surface);color:var(--text);text-align:center;box-shadow:0 24px 60px -12px rgba(8,20,64,.55)}
+.install[open]{display:grid;justify-items:center;gap:12px}
+.install::backdrop{background:rgba(8,16,38,.6)}
+.install .tile{width:72px;height:72px;border-radius:20px}
+.install h2{font-size:24px;line-height:1.2;margin:4px 0 0}
+.install p{font-size:15px;line-height:1.5;margin:0 0 4px}
+.install small{color:var(--muted);font-size:14px}
+.install-x{position:absolute;inset-block-start:8px;inset-inline-end:8px}
 .others>span{font-size:14px;color:var(--muted)}
 .apps{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 .app{display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:4px 12px 4px 5px;border:1px solid var(--line);border-radius:11px;color:var(--ink);font-weight:600;font-size:14px}
@@ -196,7 +204,7 @@ html[dir=rtl] .more-link .i,html[dir=rtl] .crumbs .i{transform:scaleX(-1)}
 .fixes h3{margin-bottom:4px}
 .guide-list{display:grid;grid-template-columns:repeat(3,1fr);gap:0 32px}
 .guide{display:flex;align-items:center;gap:14px;padding:12px 0;color:var(--ink);font-weight:600;border-bottom:1px solid var(--line)}
-.guide .ico{width:42px;height:42px;border-radius:12px}
+.guide .ico,.guide .tile{width:42px;height:42px;border-radius:12px}
 .guide .ico .i{width:21px;height:21px}
 .guide:hover{text-decoration:none;color:var(--blue-ink)}
 
