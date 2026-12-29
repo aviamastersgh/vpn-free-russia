@@ -1,5 +1,5 @@
 # RU CIDR Configs | NosokVPNBot
-# Обновлено: 2026-12-29 01:49 UTC
+# Обновлено: 2026-12-29 01:51 UTC
 # Строк: 81
 # Telegram: https://t.me/NosokVPNBot?start=partner_8655864538
 #
