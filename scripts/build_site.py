@@ -21,6 +21,7 @@ from urllib.parse import quote
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 from site_content import DEEPLINKS, IMPORT_TEXT, LANGS, PARTNER, STAR_TEXT  # noqa: E402
+from site_legal import DATE as LEGAL_DATE, LEGAL  # noqa: E402
 from site_ui import APPS, DEVICE_ICON, ICONS as ICON, SEO, UI, panel_for  # noqa: E402
 
 for _k, (_title, _desc) in SEO.items():
@@ -184,7 +185,7 @@ def page(lang, path, title, desc, body, depth, *, alternates=None, jsonld=None, 
 </main>
 <footer><div class="wrap">
 <p>{E(t['footer'])}</p>
-<nav><a href="{up}{lang_prefix('ru' if lang == 'ru' else 'en')}statistics/">{E(t['stats_link'])}</a><a href="{up}{lang_prefix('ru' if lang == 'ru' else 'en')}methodology/">{E(t['method_link'])}</a><a href="{up}guides/">{E(t['guides_h'])}</a><a href="{GH}" rel="noopener" data-ev="github_outbound-footer">GitHub</a></nav>
+<nav><a href="{up}{lang_prefix('ru' if lang == 'ru' else 'en')}statistics/">{E(t['stats_link'])}</a><a href="{up}{lang_prefix('ru' if lang == 'ru' else 'en')}methodology/">{E(t['method_link'])}</a><a href="{up}guides/">{E(t['guides_h'])}</a>{legal_links(lang, up)}<a href="{GH}" rel="noopener" data-ev="github_outbound-footer">GitHub</a></nav>
 </div></footer>
 {bar}
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -529,6 +530,24 @@ def method_page(lang):
                       alternates={"ru": "methodology/", "en": "en/methodology/"})
 
 
+# ---------------------------------------------------------------- privacy and terms
+
+def legal_links(lang, up):
+    c = "ru" if lang == "ru" else "en"
+    return "".join(f'<a href="{up}{lang_prefix(c)}{k}/">{E(v[c][0])}</a>' for k, v in LEGAL.items())
+
+
+def legal_page(lang, key):
+    """Not an answer to a search query, so it is open to everyone but kept out of the index."""
+    h, desc, parts = LEGAL[key][lang]
+    text = lambda s: re.sub(r"\[([^]]+)\]\((https://[^)]+)\)", r'<a href="\2" rel="noopener">\1</a>', E(s))
+    body = "".join(f"<h2>{E(a)}</h2>" + "".join(f"<p>{text(x)}</p>" for x in ps) for a, ps in parts)
+    path = f"{lang_prefix(lang)}{key}/"
+    date = f'<p><time datetime="{LEGAL_DATE}">{LEGAL_DATE[8:]}.{LEGAL_DATE[5:7]}.{LEGAL_DATE[:4]}</time></p>'
+    return path, page(lang, path, f"{h} – vpn-free-russia", desc, f'<div class="wrap plain"><div><article class="prose"><h1>{E(h)}</h1>{date}{body}</article></div></div>', path.count("/"),
+                      noindex=True, alternates={"ru": f"{key}/", "en": f"en/{key}/"})
+
+
 # ---------------------------------------------------------------- build
 
 def write(path, content):
@@ -605,12 +624,14 @@ def main():
         p, h = method_page(lang)
         write(p, h)
         pages.append((p, None))
+        for key in LEGAL:
+            write(*legal_page(lang, key))
     t = LANGS["ru"]
     nf = f"""<div class="wrap plain">
 <h1>{E(t['notfound_title'])}</h1><p>{E(t['notfound_p'])}</p><p lang="en">{E(LANGS['en']['notfound_p'])}</p>
 <a class="btn btn-primary" href="/vpn-free-russia/">{E(t['notfound_btn'])}</a></div>"""
     (OUT / "404.html").write_text(page("ru", "404.html", t["notfound_title"], t["notfound_p"], nf, 0, noindex=True)
-                                  .replace('href="assets/', 'href="/vpn-free-russia/assets/').replace('src="assets/', 'src="/vpn-free-russia/assets/').replace("url(assets/", "url(/vpn-free-russia/assets/").replace('href="./', 'href="/vpn-free-russia/').replace('href="guides/', 'href="/vpn-free-russia/guides/').replace('href="statistics/', 'href="/vpn-free-russia/statistics/').replace('href="methodology/', 'href="/vpn-free-russia/methodology/'),
+                                  .replace('href="assets/', 'href="/vpn-free-russia/assets/').replace('src="assets/', 'src="/vpn-free-russia/assets/').replace("url(assets/", "url(/vpn-free-russia/assets/").replace('href="./', 'href="/vpn-free-russia/').replace('href="guides/', 'href="/vpn-free-russia/guides/').replace('href="statistics/', 'href="/vpn-free-russia/statistics/').replace('href="methodology/', 'href="/vpn-free-russia/methodology/').replace('href="privacy/', 'href="/vpn-free-russia/privacy/').replace('href="terms/', 'href="/vpn-free-russia/terms/'),
                                   encoding="utf-8")
 
     urls = []
