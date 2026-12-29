@@ -6,7 +6,7 @@ name: Build and deploy site
 on:
   push:
     branches: [main]
-    paths: ['site/**', 'docs/**', 'assets/**', 'stats/**', 'scripts/build_site.py', 'scripts/site_content.py', 'scripts/indexnow.py', '.github/workflows/pages.yml']
+    paths: ['site/**', 'docs/**', 'assets/**', 'stats/**', 'scripts/build_site.py', 'scripts/site_content.py', 'scripts/site_ui.py', 'scripts/check_site.py', 'scripts/indexnow.py', '.github/workflows/pages.yml']
   pull_request:
     branches: [main]
   workflow_dispatch:
@@ -44,6 +44,7 @@ jobs:
           for f in index.html en/index.html guides/index.html statistics/index.html 404.html data/verified.json status.json sitemap.xml robots.txt .nojekyll; do
             test -e "_site/$f" || { echo "missing _site/$f"; exit 1; }
           done
+          python3 scripts/check_site.py
           python3 -c "import json;assert len(json.load(open('_site/data/verified.json')))>0 and len(json.load(open('_site/data/all.json')))>0"
       - uses: actions/upload-pages-artifact@v3
         with:

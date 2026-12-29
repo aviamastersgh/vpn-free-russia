@@ -1,3 +1,4 @@
+<!-- page: title=Free VPN for iPhone: subscription and setup | desc=Free VLESS subscription for iPhone and iPad: how to import the link and what to try when it works on Wi-Fi but not on mobile data. | short=iPhone | date=2026-12-29 -->
 <!-- NAV:START -->
 <p align="center">
   <a href="../README.en.md"><img src="../assets/buttons/back-en.svg" alt="← Back to main page" height="44"></a>

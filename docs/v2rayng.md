@@ -1,3 +1,4 @@
+<!-- page: title=v2rayNG free config: subscription link and setup | desc=Free v2rayNG config as one subscription link: VLESS Reality, Trojan, VMess, Shadowsocks. How to import it and find a working server on Android. | short=v2rayNG | icon=phone | date=2026-12-29 -->
 <!-- NAV:START -->
 <p align="center">
   <a href="../README.en.md"><img src="../assets/buttons/back-en.svg" alt="← Back to main page" height="44"></a>

@@ -13,17 +13,21 @@
 
 ## Быстрый старт
 
-- [Android](android.md)
-- [iPhone / iPad](iphone.md)
-- [Windows](windows.md)
-- [macOS](macos.md)
+- [Android](ru/android.md)
+- [iPhone / iPad](ru/iphone.md)
+- [Windows](ru/windows.md)
+- [macOS](ru/macos.md)
+- [VPN не работает](ru/ne-rabotaet.md)
 
 ## Клиенты
 
-- [v2rayNG](v2rayng.md)
-- [Hiddify](hiddify.md)
-- [NekoBox](nekobox.md)
-- [Karing](karing.md)
+- [Happ](ru/happ.md)
+- [v2rayNG](ru/v2rayng.md)
+- [Hiddify](ru/hiddify.md)
+- [Karing](ru/karing.md)
+- [v2rayN](ru/v2rayn.md)
+
+In English: [Happ](happ.md), [v2rayNG](v2rayng.md), [v2rayN](v2rayn.md), [Hiddify](hiddify.md), [Karing](karing.md), [NekoBox](nekobox.md), [Android](android.md), [iPhone](iphone.md), [Windows](windows.md), [macOS](macos.md)
 
 ## Помощь
 

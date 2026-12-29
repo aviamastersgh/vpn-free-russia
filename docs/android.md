@@ -1,3 +1,4 @@
+<!-- page: title=Free VPN for Android: subscription and setup | desc=Free VLESS subscription for Android: which app to install, how to import the link and how to find a working server. | short=Android | date=2026-12-29 -->
 <!-- NAV:START -->
 <p align="center">
   <a href="../README.en.md"><img src="../assets/buttons/back-en.svg" alt="← Back to main page" height="44"></a>
