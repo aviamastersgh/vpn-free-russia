@@ -16,24 +16,6 @@ DEEPLINKS = {
     "Karing": "karing://install-config?url={e}&name={n}",
     "v2Box": "v2box://install-sub?url={e}&name={n}",
 }
-IMPORT_APPS = {
-    "android": ["Happ", "INCY", "Hiddify", "v2rayNG", "Karing"],
-    "ios": ["Happ", "INCY", "Streisand", "v2Box", "Karing"],
-    "windows": ["Hiddify", "Happ", "Karing"],
-    "macos": ["Hiddify", "Happ", "Karing"],
-}
-STORE = {
-    ("Hiddify", "android"): "https://github.com/hiddify/hiddify-next/releases",
-    ("Hiddify", "windows"): "https://github.com/hiddify/hiddify-next/releases", ("Hiddify", "macos"): "https://github.com/hiddify/hiddify-next/releases",
-    ("Happ", "android"): "https://play.google.com/store/apps/details?id=com.happproxy", ("Happ", "ios"): "https://apps.apple.com/us/app/happ-proxy-utility/id6504287215",
-    ("Happ", "windows"): "https://github.com/Happ-proxy/happ-desktop/releases", ("Happ", "macos"): "https://apps.apple.com/us/app/happ-proxy-utility/id6504287215",
-    ("INCY", "android"): "https://docs.incy.cc/", ("INCY", "ios"): "https://docs.incy.cc/",
-    ("v2rayNG", "android"): "https://github.com/2dust/v2rayNG/releases",
-    ("Streisand", "ios"): "https://apps.apple.com/us/app/streisand/id6450534064",
-    ("v2Box", "ios"): "https://apps.apple.com/us/app/v2box-v2ray-client/id6446814690",
-    ("Karing", "android"): "https://github.com/KaringX/karing/releases", ("Karing", "ios"): "https://apps.apple.com/us/app/karing/id6472431552",
-    ("Karing", "windows"): "https://github.com/KaringX/karing/releases", ("Karing", "macos"): "https://github.com/KaringX/karing/releases",
-}
 
 IMPORT_TEXT = {
     "ru": dict(title="Добавить VPN-подписку в приложение в одно касание", desc="Импорт бесплатной VPN-подписки в Happ, INCY, Hiddify, v2rayNG, Streisand, Karing и v2Box одним нажатием.",
@@ -58,27 +40,10 @@ IMPORT_TEXT = {
                add="إضافة إلى {app}", get="تنزيل", miss="إذا لم يُفتح التطبيق فهو غير مثبّت. ثبّته ثم اضغط الزر مرة أخرى.", other="عميل آخر (NekoBox و v2rayN وغيرها): انسخ الرابط وأضفه يدوياً."),
 }
 
-CLIENTS = {
-    "android": [("v2rayNG", "https://github.com/2dust/v2rayNG/releases"),
-                ("Hiddify", "https://github.com/hiddify/hiddify-next/releases"),
-                ("Karing", "https://github.com/KaringX/karing/releases"),
-                ("NekoBox", "https://github.com/MatsuriDayo/NekoBoxForAndroid/releases"),
-                ("Happ", "https://play.google.com/store/apps/details?id=com.happproxy")],
-    "ios": [("Streisand", "https://apps.apple.com/us/app/streisand/id6450534064"),
-            ("v2Box", "https://apps.apple.com/us/app/v2box-v2ray-client/id6446814690"),
-            ("Karing", "https://apps.apple.com/us/app/karing/id6472431552"),
-            ("Happ", "https://apps.apple.com/us/app/happ-proxy-utility/id6504287215")],
-    "windows": [("v2rayN", "https://github.com/2dust/v2rayN/releases"),
-                ("Hiddify", "https://github.com/hiddify/hiddify-next/releases"),
-                ("Karing", "https://github.com/KaringX/karing/releases")],
-    "macos": [("Hiddify", "https://github.com/hiddify/hiddify-next/releases"),
-              ("Karing", "https://github.com/KaringX/karing/releases"),
-              ("v2rayN", "https://github.com/2dust/v2rayN/releases")],
-}
 
 LANGS = {
 "ru": dict(
-    th=("Протокол", "Сервер", "Название"), facts=[("{pool} конфигураций в пуле", "Собраны из 8 открытых источников"), ("Обновление каждые 2 часа", "Без ручных правок и устаревших ключей"), ("{stars} звёзд на GitHub", "Открытый код и прозрачная проверка")],
+    th=("Протокол", "Сервер", "Название"), facts=[("{pool} конфигураций в пуле", "Собраны из 8 открытых источников"), ("Обновляется несколько раз в день", "Без ручных правок и устаревших ключей"), ("{stars} звёзд на GitHub", "Открытый код и прозрачная проверка")],
     name="Русский", dir="ltr", tz="Europe/Moscow", tzname="по Москве", readme="README.md",
     title="Бесплатный VPN для России – рабочие конфиги VLESS Reality, обновление каждые 2 часа",
     description="Бесплатные VPN-подписки для России: VLESS Reality, Hysteria2, Trojan, VMess, Shadowsocks. Подписка для v2rayNG, Hiddify, Happ, Karing и Streisand без регистрации, обновляется каждые 2 часа.",
@@ -97,7 +62,7 @@ LANGS = {
     steps=[("Скопируйте ссылку", "Кнопка «Скопировать ссылку» выше. Начните со списка «Основной»."),
            ("Добавьте подписку в клиент", "В приложении нажмите «+» и выберите импорт из буфера обмена или добавление подписки."),
            ("Выберите сервер", "Обновите подписку, запустите тест Real Delay и подключитесь к серверу с наименьшей задержкой.")],
-    devices=[("android", "Android"), ("ios", "iPhone и iPad"), ("windows", "Windows"), ("macos", "macOS")],
+    devices=[("android", "Android"), ("ios", "iPhone"), ("windows", "Windows"), ("macos", "macOS")],
     clients_note="Все клиенты бесплатные. Ссылки ведут на официальные страницы.",
     servers_h="Серверы",
     servers_p="Отдельные ключи для ручного импорта. Для ежедневного использования удобнее подписка – она обновляется сама.",
@@ -106,7 +71,9 @@ LANGS = {
     page="Страница", prev="Назад", next="Дальше", found="Найдено",
     guides_h="Инструкции", guides_more="Все инструкции",
     faq_h="Частые вопросы",
-    faq=[("Это действительно бесплатно?", "Да. Подписки публичные, регистрация и оплата не нужны."),
+    faq=[("Это действительно бесплатно?", "Да. Подписки публичные, регистрация и оплата не нужны. Приложения тоже бесплатные."),
+        ("Какое приложение поставить на iPhone?", "Karing: он бесплатный и есть в российском App Store. Happ, INCY, Streisand и v2Box оттуда удалены, для них нужен Apple ID другой страны."),
+        ("Почему Happ нет в Google Play?", "Его удалили из магазина 2 ноября 2026 года. Кнопка «Скачать» ведёт на файл с GitHub разработчика."),
          ("Как обойти белые списки на мобильном интернете?", "Начните со списка «Основной» – он собран под белые списки и проверьте серверы через Real Delay. Состав белых списков у операторов меняется, поэтому список обновляется автоматически."),
          ("Почему сервер не подключается?", "Публичные серверы перегружаются и блокируются. Обновите подписку и выберите другой сервер – одна неудача не значит, что не работает весь список."),
          ("Безопасно ли это?", "Публичный сервер принадлежит неизвестному оператору. Не передавайте через него банковские данные и важные пароли.")],
@@ -119,7 +86,7 @@ LANGS = {
     method_title="Как проверяются VPN-конфигурации", method_desc="Источники, TCP-проверка, лимит выборки и ограничения публичных VPN-серверов.",
     method_h="Как проверяем конфигурации",
     method_body=[
-        "Каждые 2 часа GitHub Actions собирает конфигурации из открытых источников, удаляет дубликаты и повреждённые строки.",
+        "Несколько раз в день GitHub Actions собирает конфигурации из открытых источников, удаляет дубликаты и повреждённые строки.",
         "Для каждого сервера проверяется, принимает ли адрес host:port TCP-соединение. До 500 таких серверов попадают в список «Проверенные».",
         "TCP-проверка не доказывает, что работает сам VPN-протокол, и выполняется с серверов GitHub, а не из сети пользователя. Скорость, приватность и работа у конкретного оператора не гарантируются.",
         "Если источник вернул слишком мало данных, обновление не публикуется – на сайте остаётся последняя корректная версия.",
@@ -128,7 +95,7 @@ LANGS = {
     notfound_title="Страница не найдена", notfound_p="Такой страницы нет. Подписка и инструкции – на главной.", notfound_btn="На главную",
 ),
 "en": dict(
-    th=("Protocol", "Server", "Name"), facts=[("{pool} configurations in the pool", "Collected from 8 open sources"), ("Updated every 2 hours", "No manual edits or stale keys"), ("{stars} stars on GitHub", "Open source and a transparent check")],
+    th=("Protocol", "Server", "Name"), facts=[("{pool} configurations in the pool", "Collected from 8 open sources"), ("Updated several times a day", "No manual edits or stale keys"), ("{stars} stars on GitHub", "Open source and a transparent check")],
     name="English", dir="ltr", tz="UTC", tzname="UTC", readme="README.en.md",
     title="Free VPN configs – VLESS Reality, Hysteria2, Trojan subscriptions updated every 2 hours",
     description="Free public V2Ray / Xray subscriptions for censored networks: VLESS Reality, Hysteria2, Trojan, VMess, Shadowsocks. Works with v2rayNG, Hiddify, Karing and Streisand, no sign-up.",
@@ -144,7 +111,7 @@ LANGS = {
     steps=[("Copy the link", "Use “Copy link” above. Start with the main list."),
            ("Add the subscription to a client", "In the app, tap “+” and choose import from clipboard or add subscription."),
            ("Pick a server", "Update the subscription, run a real-delay test and connect to the server with the lowest delay.")],
-    devices=[("android", "Android"), ("ios", "iPhone and iPad"), ("windows", "Windows"), ("macos", "macOS")],
+    devices=[("android", "Android"), ("ios", "iPhone"), ("windows", "Windows"), ("macos", "macOS")],
     clients_note="All clients are free. Links go to official pages.",
     servers_h="Servers",
     servers_p="Single keys for manual import. For everyday use a subscription is easier – it updates itself.",
@@ -166,7 +133,7 @@ LANGS = {
     method_title="How VPN configurations are checked", method_desc="Sources, TCP check, sample limit and limitations of public VPN servers.",
     method_h="How configurations are checked",
     method_body=[
-        "Every 2 hours GitHub Actions collects configurations from open sources and removes duplicates and broken lines.",
+        "Several times a day GitHub Actions collects configurations from open sources and removes duplicates and broken lines.",
         "Each server is checked for whether its host:port accepts a TCP connection. Up to 500 such servers go to the TCP-checked list.",
         "A TCP check does not prove the VPN protocol works, and it runs from GitHub servers, not from the user's network. Speed, privacy and availability in a given network are not guaranteed.",
         "If a source returns too little data, the update is not published – the last valid version stays online.",
@@ -201,7 +168,7 @@ LANGS["zh"] = _short(
     "复制链接", "链接已复制", "复制", "已复制",
     "{date} {time}（{tz}）更新。{n} 个节点通过 TCP 检测。", "打开文件",
     "如何连接", [("复制链接", "点击上方“复制链接”，建议先用“主列表”。"), ("导入客户端", "在客户端中点击“+”，选择从剪贴板导入或添加订阅。"), ("选择节点", "更新订阅，进行真连接延迟测试，连接延迟最低的节点。")],
-    [("android", "Android"), ("ios", "iPhone / iPad"), ("windows", "Windows"), ("macos", "macOS")], "所有客户端均免费，链接指向官方页面。",
+    [("android", "Android"), ("ios", "iPhone"), ("windows", "Windows"), ("macos", "macOS")], "所有客户端均免费，链接指向官方页面。",
     "节点", "用于手动导入的单个节点。日常使用建议订阅，它会自动更新。", "显示节点", "按服务器、国家或协议搜索", "全部协议",
     "没有匹配的结果", "正在加载…", "加载失败，请刷新页面或在 GitHub 打开文件。", "第", "上一页", "下一页", "找到",
     "常见问题", [("真的免费吗？", "是的。订阅公开，无需注册或付费。"), ("raw.githubusercontent.com 打不开怎么办？", "使用 jsDelivr 镜像：https://cdn.jsdelivr.net/gh/aviamastersgh/vpn-free-russia@main/verified_configs.txt"), ("为什么节点会失效？", "公共节点容易拥堵或被封。更新订阅并换一个节点。")],
@@ -218,7 +185,7 @@ LANGS["fa"] = _short(
     "کپی لینک", "لینک کپی شد", "کپی", "کپی شد",
     "به‌روزرسانی {date} ساعت {time} {tz}. {n} سرور تست TCP را رد کردند.", "باز کردن فایل",
     "نحوه اتصال", [("لینک را کپی کنید", "از دکمه «کپی لینک» بالا استفاده کنید. با لیست «اصلی» شروع کنید."), ("سابسکریپشن را اضافه کنید", "در برنامه «+» را بزنید و وارد کردن از کلیپ‌بورد یا افزودن سابسکریپشن را انتخاب کنید."), ("سرور را انتخاب کنید", "سابسکریپشن را آپدیت کنید، تست Real delay بگیرید و به سرور با کمترین تأخیر وصل شوید.")],
-    [("android", "Android"), ("ios", "iPhone و iPad"), ("windows", "Windows"), ("macos", "macOS")], "همه کلاینت‌ها رایگان‌اند. لینک‌ها به صفحه‌های رسمی می‌روند.",
+    [("android", "Android"), ("ios", "iPhone"), ("windows", "Windows"), ("macos", "macOS")], "همه کلاینت‌ها رایگان‌اند. لینک‌ها به صفحه‌های رسمی می‌روند.",
     "سرورها", "کلیدهای تکی برای وارد کردن دستی. برای استفاده روزانه سابسکریپشن راحت‌تر است چون خودش به‌روز می‌شود.", "نمایش سرورها", "جستجو بر اساس سرور، کشور یا پروتکل", "همه پروتکل‌ها",
     "نتیجه‌ای پیدا نشد", "در حال بارگذاری…", "بارگذاری نشد. صفحه را تازه کنید یا فایل را در GitHub باز کنید.", "صفحه", "قبلی", "بعدی", "پیدا شد",
     "سوالات متداول", [("واقعاً رایگان است؟", "بله. سابسکریپشن‌ها عمومی‌اند و ثبت‌نام یا پرداخت لازم نیست."), ("لینک سابسکریپشن باز نمی‌شود؟", "از آینه jsDelivr استفاده کنید یا فایل .txt را دانلود کنید و دستی وارد کنید."), ("چرا سرور وصل نمی‌شود؟", "سرورهای عمومی شلوغ یا فیلتر می‌شوند. سابسکریپشن را آپدیت کنید و سرور دیگری انتخاب کنید.")],
@@ -235,7 +202,7 @@ LANGS["tr"] = _short(
     "Bağlantıyı kopyala", "Bağlantı kopyalandı", "Kopyala", "Kopyalandı",
     "{date} saat {time} {tz} güncellendi. {n} sunucu TCP kontrolünü geçti.", "Dosyayı aç",
     "Nasıl bağlanılır", [("Bağlantıyı kopyala", "Yukarıdaki “Bağlantıyı kopyala” düğmesini kullan. “Ana liste” ile başla."), ("Aboneliği istemciye ekle", "Uygulamada “+” düğmesine bas, panodan içe aktar veya abonelik ekle."), ("Sunucu seç", "Aboneliği güncelle, gerçek gecikme testi yap ve en düşük gecikmeli sunucuya bağlan.")],
-    [("android", "Android"), ("ios", "iPhone ve iPad"), ("windows", "Windows"), ("macos", "macOS")], "Tüm istemciler ücretsizdir. Bağlantılar resmi sayfalara gider.",
+    [("android", "Android"), ("ios", "iPhone"), ("windows", "Windows"), ("macos", "macOS")], "Tüm istemciler ücretsizdir. Bağlantılar resmi sayfalara gider.",
     "Sunucular", "Elle içe aktarmak için tek tek anahtarlar. Günlük kullanım için abonelik daha kolay – kendini günceller.", "Sunucuları göster", "Sunucu, ülke veya protokole göre ara", "Tüm protokoller",
     "Bu aramaya uygun sonuç yok", "Liste yükleniyor…", "Liste yüklenemedi. Sayfayı yenile veya dosyayı GitHub'da aç.", "Sayfa", "Geri", "İleri", "Bulundu",
     "SSS", [("Gerçekten ücretsiz mi?", "Evet. Abonelikler herkese açık, kayıt veya ödeme yok."), ("Sadece DNS değiştirmek yeterli mi?", "Çoğu zaman hayır. Erişim kısıtlamalarında VPN protokolü gerekir."), ("Sunucu neden bağlanmıyor?", "Herkese açık sunucular aşırı yüklenir veya engellenir. Aboneliği güncelle ve başka bir sunucu seç.")],
@@ -252,7 +219,7 @@ LANGS["ar"] = _short(
     "نسخ الرابط", "تم نسخ الرابط", "نسخ", "تم النسخ",
     "آخر تحديث {date} الساعة {time} {tz}. اجتاز {n} خادماً فحص TCP.", "فتح الملف",
     "طريقة الاتصال", [("انسخ الرابط", "استخدم زر «نسخ الرابط» أعلاه. ابدأ بالقائمة «الرئيسية»."), ("أضف الاشتراك إلى العميل", "اضغط «+» في التطبيق واختر الاستيراد من الحافظة أو إضافة اشتراك."), ("اختر خادماً", "حدّث الاشتراك، وأجرِ اختبار التأخير الحقيقي، واتصل بالخادم الأقل تأخيراً.")],
-    [("android", "Android"), ("ios", "iPhone و iPad"), ("windows", "Windows"), ("macos", "macOS")], "جميع العملاء مجانية. الروابط تؤدي إلى الصفحات الرسمية.",
+    [("android", "Android"), ("ios", "iPhone"), ("windows", "Windows"), ("macos", "macOS")], "جميع العملاء مجانية. الروابط تؤدي إلى الصفحات الرسمية.",
     "الخوادم", "مفاتيح فردية للاستيراد اليدوي. للاستخدام اليومي الاشتراك أسهل لأنه يتحدّث تلقائياً.", "عرض الخوادم", "ابحث حسب الخادم أو الدولة أو البروتوكول", "كل البروتوكولات",
     "لا توجد نتائج", "جارٍ التحميل…", "تعذّر تحميل القائمة. حدّث الصفحة أو افتح الملف على GitHub.", "صفحة", "السابق", "التالي", "تم العثور على",
     "الأسئلة الشائعة", [("هل هو مجاني فعلاً؟", "نعم. الاشتراكات عامة ولا تحتاج إلى تسجيل أو دفع."), ("لماذا لا يتصل الخادم؟", "الخوادم العامة تزدحم أو تُحجب. حدّث الاشتراك واختر خادماً آخر."), ("هل هو آمن؟", "الخادم العام يملكه مشغّل مجهول. لا ترسل عبره بيانات بنكية أو كلمات مرور مهمة.")],
@@ -261,10 +228,10 @@ LANGS["ar"] = _short(
 
 
 _EXTRA = {
-    "zh": (("协议", "服务器", "名称"), [("节点池共 {pool} 个配置", "来自 8 个公开来源"), ("每 2 小时更新", "无需手动维护"), ("GitHub 上 {stars} 颗星", "开源，检测方式公开")]),
-    "fa": (("پروتکل", "سرور", "نام"), [("{pool} کانفیگ در مجموعه", "از ۸ منبع عمومی"), ("به‌روزرسانی هر ۲ ساعت", "بدون ویرایش دستی"), ("{stars} ستاره در GitHub", "کد باز و روش تست شفاف")]),
-    "tr": (("Protokol", "Sunucu", "Ad"), [("Havuzda {pool} yapılandırma", "8 açık kaynaktan toplanır"), ("Her 2 saatte güncellenir", "Elle düzenleme yok"), ("GitHub'da {stars} yıldız", "Açık kaynak, şeffaf kontrol")]),
-    "ar": (("البروتوكول", "الخادم", "الاسم"), [("{pool} إعداد في المجموعة", "من 8 مصادر مفتوحة"), ("تحديث كل ساعتين", "بدون تعديل يدوي"), ("{stars} نجمة على GitHub", "مفتوح المصدر وطريقة فحص واضحة")]),
+    "zh": (("协议", "服务器", "名称"), [("节点池共 {pool} 个配置", "来自 8 个公开来源"), ("每天多次更新", "无需手动维护"), ("GitHub 上 {stars} 颗星", "开源，检测方式公开")]),
+    "fa": (("پروتکل", "سرور", "نام"), [("{pool} کانفیگ در مجموعه", "از ۸ منبع عمومی"), ("چند به‌روزرسانی در روز", "بدون ویرایش دستی"), ("{stars} ستاره در GitHub", "کد باز و روش تست شفاف")]),
+    "tr": (("Protokol", "Sunucu", "Ad"), [("Havuzda {pool} yapılandırma", "8 açık kaynaktan toplanır"), ("Günde birkaç kez güncellenir", "Elle düzenleme yok"), ("GitHub'da {stars} yıldız", "Açık kaynak, şeffaf kontrol")]),
+    "ar": (("البروتوكول", "الخادم", "الاسم"), [("{pool} إعداد في المجموعة", "من 8 مصادر مفتوحة"), ("عدة تحديثات يومياً", "بدون تعديل يدوي"), ("{stars} نجمة على GitHub", "مفتوح المصدر وطريقة فحص واضحة")]),
 }
 for _k, (_th, _facts) in _EXTRA.items():
     LANGS[_k]["th"] = _th
@@ -274,7 +241,14 @@ _IMPORT_BTN = {'ru': 'Добавить в приложение', 'en': 'Add to a
 for _k, _v in _IMPORT_BTN.items():
     LANGS[_k]['import_btn'] = _v
 
-_AUTO = {'ru': ('Ищем установленный клиент…', 'Установленный клиент не найден. Выберите приложение ниже или скачайте его.'), 'en': ('Looking for an installed client…', 'No installed client found. Pick an app below or download one.'), 'zh': ('正在查找已安装的客户端…', '未找到已安装的客户端。请在下方选择或下载。'), 'fa': ('در حال جستجوی کلاینت نصب\u200cشده…', 'کلاینت نصب\u200cشده\u200cای پیدا نشد. یکی را از پایین انتخاب یا دانلود کنید.'), 'tr': ('Yüklü istemci aranıyor…', 'Yüklü istemci bulunamadı. Aşağıdan bir uygulama seç veya indir.'), 'ar': ('جارٍ البحث عن عميل مثبّت…', 'لم يُعثر على عميل مثبّت. اختر تطبيقاً أدناه أو نزّله.')}
+_AUTO = {
+    "ru": ("Пробуем открыть приложение…", "Не удалось подтвердить, что приложение открылось. Откройте его вручную или выберите другое ниже."),
+    "en": ("Trying to open an app…", "Could not confirm that an app opened. Open it yourself or pick another one below."),
+    "zh": ("正在尝试打开应用…", "无法确认应用是否已打开。请手动打开，或在下方选择其他应用。"),
+    "fa": ("در حال تلاش برای باز کردن برنامه…", "باز شدن برنامه تأیید نشد. خودتان آن را باز کنید یا برنامه دیگری را از پایین انتخاب کنید."),
+    "tr": ("Uygulama açılmaya çalışılıyor…", "Uygulamanın açıldığı doğrulanamadı. Kendiniz açın veya aşağıdan başka birini seçin."),
+    "ar": ("نحاول فتح التطبيق…", "تعذّر التأكد من فتح التطبيق. افتحه بنفسك أو اختر تطبيقاً آخر أدناه."),
+}
 for _k, (_a, _b) in _AUTO.items():
     IMPORT_TEXT[_k]['trying'] = _a
     IMPORT_TEXT[_k]['notfound'] = _b

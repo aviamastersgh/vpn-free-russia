@@ -16,10 +16,15 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 import markdown
+from urllib.parse import quote
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
-from site_content import CLIENTS, DEEPLINKS, IMPORT_APPS, IMPORT_TEXT, LANGS, PARTNER, STAR_TEXT, STORE  # noqa: E402
+from site_content import DEEPLINKS, IMPORT_TEXT, LANGS, PARTNER, STAR_TEXT  # noqa: E402
+from site_ui import APPS, DEVICE_ICON, ICONS as ICON, SEO, UI, panel_for  # noqa: E402
+
+for _k, (_title, _desc) in SEO.items():
+    LANGS[_k].update(title=_title, description=_desc, lead=UI[_k]["lead"])
 
 SRC, OUT = ROOT / "site", ROOT / "_site"
 SITE = "https://aviamastersgh.github.io/vpn-free-russia/"
@@ -34,24 +39,7 @@ try:
 except (OSError, ValueError):
     CFG = {}
 
-ICON = {
-    "copy": '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>',
-    "copy-lg": '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>',
-    "file": '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg>',
-    "ext": '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>',
-    "check": '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg>',
-    "plus": '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>',
-    "download": '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14"/></svg>',
-    "chev": '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>',
-    "menu": '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>',
-    "search": '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>',
-    "star": '<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2.8 2.8 5.7 6.3.9-4.6 4.4 1.1 6.3L12 17.1l-5.6 3 1.1-6.3L2.9 9.4l6.3-.9z"/></svg>',
-    "star-lg": '<svg width="40" height="40" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2.8 2.8 5.7 6.3.9-4.6 4.4 1.1 6.3L12 17.1l-5.6 3 1.1-6.3L2.9 9.4l6.3-.9z"/></svg>',
-    "tg": '<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.4 4.3 2.9 11.4c-1.3.5-1.2 1.2-.2 1.5l4.7 1.5 1.8 5.6c.2.6.4.8.9.8.4 0 .6-.2.9-.5l2.3-2.2 4.8 3.5c.9.5 1.5.2 1.7-.8l3.1-14.6c.3-1.3-.5-1.9-1.5-1.4zM9.2 14.1l8.6-5.4c.4-.3.8-.1.5.2l-7.1 6.4-.3 3.1z"/></svg>',
-    "shield": '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6z"/><path d="m9 12 2 2 4-4" stroke-linecap="round"/></svg>',
-    "github": '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.3 1.1 2.9.8.1-.6.4-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.8 1a9.6 9.6 0 0 1 5 0c1.9-1.3 2.8-1 2.8-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.4 4.7-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/></svg>',
-}
-LOGO = '<svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="8" fill="#2862FF"/><path d="M8 9l6 11 6-11" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+LOGO = '<svg width="30" height="30" viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="8" fill="#2457F5"/><path d="M8 9l6 11 6-11" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>'
 
 MONTHS = {
     "ru": "января февраля марта апреля мая июня июля августа сентября октября ноября декабря".split(),
@@ -76,6 +64,13 @@ def read_configs(name):
 def fmt_num(n, lang):
     s = f"{n:,}".replace(",", "\u202f" if lang in ("ru", "fa", "tr") else ",")
     return s.translate(FA_DIGITS) if lang == "fa" else s
+
+
+def plural(n, forms):
+    f = forms.split('|')
+    if len(f) == 1:
+        return forms
+    return f[2] if n % 100 in range(11, 15) or n % 10 in (0, 5, 6, 7, 8, 9) else f[0] if n % 10 == 1 else f[1]
 
 
 def fmt_dt(iso, lang):
@@ -105,255 +100,229 @@ def verify_meta():
 
 
 def counter():
+    """Cookie-free counter, loaded after the page is ready. Sends event names, never links or keys."""
     code = CFG.get("goatcounter")
-    if not code:
-        return ""
-    # cookie-free counter; events: copy, trial, star (no URLs or keys are sent)
-    return (f'<script data-goatcounter="https://{E(code)}.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>')
+    return f"https://{code}.goatcounter.com/count" if code else ""
 
 
-def page(lang, path, title, desc, body, depth, *, alternates=None, jsonld=None, nav_home=True, data=None, noindex=False):
-    t = LANGS[lang]
+def minify(css):
+    css = re.sub(r"/\*.*?\*/", "", css, flags=re.S)
+    css = re.sub(r"\s+", " ", css)
+    return re.sub(r"\s*([{};,>])\s*", r"\1", css).replace(";}", "}").strip()
+
+
+def page(lang, path, title, desc, body, depth, *, alternates=None, jsonld=None, data=None, noindex=False, canonical=None, sticky=False):
+    t, u = LANGS[lang], UI[lang]
     up = "../" * depth
-    home = up + lang_prefix(lang)
-    canonical = SITE + path
-    alt = ""
-    for code, p in (alternates or {}).items():
-        alt += f'<link rel="alternate" hreflang="{code}" href="{SITE + p}">\n'
+    home = up + lang_prefix(lang) or "./"
+    canonical = SITE + (path if canonical is None else canonical)
+    alt = "".join(f'<link rel="alternate" hreflang="{code}" href="{SITE + p}">\n' for code, p in (alternates or {}).items())
     if alternates and "ru" in alternates:
         alt += f'<link rel="alternate" hreflang="x-default" href="{SITE + alternates["ru"]}">\n'
-    nav = "".join(f'<a href="{home}#{k}">{E(v)}</a>' for k, v in t["nav"])
+    # every language keeps the section names it really has on its landing page
+    nav = "".join(f'<a href="{home}#{k}">{E(v)}</a>' for k, v in u["nav"])
     langs = "".join(
-        f'<a href="{up + lang_prefix(c)}" lang="{c}"{" aria-current=\"true\"" if c == lang else ""}>{E(LANGS[c]["name"])}</a>' for c in LANGS)
-    if lang == "ru":
-        top_cta = f'<a class="btn btn-black btn-sm" href="{PARTNER}" rel="noopener" data-ev="trial-header">{ICON["tg"]}<span class="btn-label">{E(t["trial_btn"])}</span></a>'
-    else:
-        top_cta = f'<a class="btn btn-primary btn-sm" href="{home}#sub">{ICON["copy"]}<span class="btn-label">{E(t["copy"])}</span></a>'
+        f'<a href="{up + ((alternates or {}).get(c) or lang_prefix(c)) or "./"}" lang="{c}"{" aria-current=\"true\"" if c == lang else ""}>{E(LANGS[c]["name"])}</a>' for c in LANGS)
+    stars = STATUS.get("repo", {}).get("stars")
+    gh = f'<a class="gh-pill" href="{GH}" rel="noopener" data-ev="github_outbound-header" aria-label="GitHub{f", {fmt_num(stars, lang)}" if stars else ""}">{ICON["github"]}{f"<span>{fmt_num(stars, lang)}</span>" if stars else ""}</a>'
+    bot = f'<a class="btn btn-dark btn-sm" href="{PARTNER}" rel="noopener sponsored" data-ev="bot_outbound-header">{ICON["tg"]}{E(u["bot_top"])}</a>' if lang == "ru" else ""
     site_js = {
-        "copied": t["copied"], "copiedShort": t["copied_short"], "copiedKey": t["copied_short"], "copyShort": t["copy_short"],
-        "copyIcon": ICON["copy"], "found": t["found"], "prev": t["prev"], "next": t["next"], "protoAll": t["proto_all"],
-        "empty": t["empty"], "loading": t["loading"], "loadError": t["load_error"], "base": up, "version": DATA_VERSION,
-        "lists": {k: RAW + v for k, v in FILES.items()}, "files": FILES, **(data or {}),
+        "lang": lang, "copied": t["copied"], "copiedShort": t["copied_short"], "copyShort": t["copy_short"], "copyIcon": ICON["copy"], "checkIcon": ICON["check"], "found": t["found"], "prev": t["prev"], "next": t["next"], "protoAll": t["proto_all"],
+        "empty": t["empty"], "loading": t["loading"], "loadError": t["load_error"], "base": up, "version": DATA_VERSION, "counter": counter(),
+        "failed": u["failed"], "updated": u["updated"], "stale": u["stale"], "lists": {k: RAW + v for k, v in FILES.items()}, "files": FILES, **(data or {}),
     }
-    ld = f'<script type="application/ld+json">{json.dumps(jsonld, ensure_ascii=False)}</script>' if jsonld else ""
+    ld = f'<script type="application/ld+json">{json.dumps(jsonld, ensure_ascii=False)}</script>\n' if jsonld else ""
+    fonts = ("onest-cyrillic-400-normal", "onest-cyrillic-800-normal") if lang == "ru" else ("vazirmatn-arabic-400-normal",) if t["dir"] == "rtl" else ("onest-latin-400-normal", "onest-latin-800-normal")
+    preload = "".join(f'<link rel="preload" href="{up}assets/fonts/{f}.woff2" as="font" type="font/woff2" crossorigin>\n' for f in fonts)
+    css = CSS.replace("url(fonts/", f"url({up}assets/fonts/")
+    bar = f"""<div class="bar-cta" id="bar-cta" hidden><a class="btn btn-primary" href="#connect" data-connect data-ev="cta_scroll-bar">{ICON['link']}<span>{E(u['bar'])}</span></a>
+<button class="btn btn-ghost btn-square" type="button" data-copy-from="#sub-url" data-ev-copy="sticky" aria-label="{E(u['copy'])}">{ICON['copy']}</button></div>""" if sticky else ""
     return f"""<!doctype html>
-<html lang="{lang}" dir="{t['dir']}" data-theme="light">
+<html lang="{lang}" dir="{t['dir']}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{E(title)}</title>
 <meta name="description" content="{E(desc)}">
-{'<meta name="robots" content="noindex">' if noindex else ''}
+{'<meta name="robots" content="noindex,follow">' if noindex else '<meta name="robots" content="max-image-preview:large">'}
 <link rel="canonical" href="{canonical}">
 {alt}<meta property="og:type" content="website">
+<meta property="og:site_name" content="vpn-free-russia">
 <meta property="og:title" content="{E(title)}">
 <meta property="og:description" content="{E(desc)}">
 <meta property="og:url" content="{canonical}">
 <meta property="og:image" content="{SITE}assets/og.png">
 <meta property="og:locale" content="{lang}">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#F5F7FB">
+<meta name="theme-color" content="#2457F5">
 {verify_meta() if path == lang_prefix(lang) else ''}<link rel="icon" href="{up}assets/favicon.svg" type="image/svg+xml">
-<link rel="preload" href="{up}assets/fonts/onest-{'cyrillic' if lang == 'ru' else 'latin'}-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="{up}assets/site.css?v={VERSION}">
-<script>try{{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}}catch(e){{}}</script>
-{ld}
-</head>
-<body>
-<a class="sr" href="#main">{E(t['crumbs_home'])}</a>
+{preload}<style>{css}</style>
+<script>try{{var t=localStorage.getItem("theme");document.documentElement.dataset.theme=t||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light")}}catch(e){{}}</script>
+{ld}</head>
+<body{" class=\"has-bar\"" if sticky else ""}>
+<a class="skip" href="#main">{E(u['nav'][0][1])}</a>
 <header class="top"><div class="wrap">
 <a class="logo" href="{home}">{LOGO}<span>vpn-free-russia</span></a>
 <nav class="nav" aria-label="{E(t['crumbs_home'])}">{nav}</nav>
-<div class="top-actions">{top_cta}
+<div class="top-actions">{gh}{bot}
 <button class="menu-btn" id="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="sheet">{ICON['menu']}</button></div>
 </div></header>
 <div class="sheet" id="sheet"><div class="sheet-bg"></div>
-<div class="sheet-panel" role="dialog" aria-label="Menu">
-{''.join(f'<a href="{home}#{k}">{E(v)}</a>' for k, v in t['nav'])}
+<div class="sheet-panel" role="dialog" aria-modal="true" aria-label="Menu">
+<button class="menu-btn sheet-close" type="button" id="menu-close" aria-label="Close">{ICON['close']}</button>
+{nav}
 <hr>
-<div class="sheet-label">{E(t['menu_lang'])}</div>
+<div class="sheet-label">{ICON['globe']}{E(t['menu_lang'])}</div>
 <div class="langs">{langs}</div>
 <hr>
-<button class="row" id="theme-toggle" type="button" role="switch" aria-checked="false">{E(t['menu_theme'])}<span class="switch" aria-hidden="true"></span></button>
+<button class="row" id="theme-toggle" type="button" role="switch" aria-checked="false"><span>{ICON['moon']}{E(t['menu_theme'])}</span><span class="switch" aria-hidden="true"></span></button>
 <div class="sheet-bottom">
-<a href="{GH}" rel="noopener">{E(t['menu_github'])} {ICON['github']}</a>
-<a class="btn btn-ghost btn-block" href="{STAR_URL}" rel="noopener">{ICON['star']} {E(t['star_btn'])}</a>
+<a class="btn btn-ghost btn-block" href="{STAR_URL}" rel="noopener" data-ev="star_intent-menu">{ICON['star']}{E(t['star_btn'])}</a>
 </div></div></div>
 <main id="main">
 {body}
 </main>
 <footer><div class="wrap">
 <p>{E(t['footer'])}</p>
-<nav><a href="{up}{lang_prefix('ru' if lang == 'ru' else 'en')}statistics/">{E(t['stats_link'])}</a><a href="{up}{lang_prefix('ru' if lang == 'ru' else 'en')}methodology/">{E(t['method_link'])}</a><a href="{up}guides/">{E(t['guides_h'])}</a><a href="{GH}" rel="noopener">GitHub</a></nav>
+<nav><a href="{up}{lang_prefix('ru' if lang == 'ru' else 'en')}statistics/">{E(t['stats_link'])}</a><a href="{up}{lang_prefix('ru' if lang == 'ru' else 'en')}methodology/">{E(t['method_link'])}</a><a href="{up}guides/">{E(t['guides_h'])}</a><a href="{GH}" rel="noopener" data-ev="github_outbound-footer">GitHub</a></nav>
 </div></footer>
+{bar}
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script>window.SITE={json.dumps(site_js, ensure_ascii=False)};</script>
+<script>window.SITE={json.dumps(site_js, ensure_ascii=False).replace("</", "<" + chr(92) + "/")};</script>
 <script src="{up}assets/app.js?v={VERSION}" defer></script>
-{counter()}
 </body>
 </html>
 """
 
 
+# ---------------------------------------------------------------- connect panel
+
+def deep(app, key="ru"):
+    url = RAW + FILES[key]
+    return DEEPLINKS[app].replace("{u}", url).replace("{e}", quote(url, safe="")).replace("{n}", "vpn-free-russia") if app in DEEPLINKS else ""
+
+
+def tile(app, up=""):
+    """Official icon from site/assets/apps/ when the owner has put one there, otherwise a plain letter."""
+    logo = next((f for ext in ("svg", "webp", "png") if (f := SRC / "assets" / "apps" / f"{app.lower()}.{ext}").exists()), None)
+    if logo:
+        return f'<span class="tile logo-tile" aria-hidden="true"><img src="{up}assets/apps/{logo.name}" width="48" height="48" alt="" loading="lazy" decoding="async"></span>'
+    return f'<span class="tile" style="--c:{APPS[app]}" aria-hidden="true">{app[0].upper()}</span>'
+
+
+def panel(lang, place, up=""):
+    """Device, app, one button. Works without JavaScript too: every link is already in the page."""
+    t, u = LANGS[lang], UI[lang]
+    apps = panel_for(lang)
+    tabs = "".join(f'<button type="button" role="tab" data-key="{k}" aria-selected="{str(i == 0).lower()}">{ICON[DEVICE_ICON[k]]}<span>{E(n)}</span></button>' for i, (k, n) in enumerate(t["devices"]))
+    groups = ""
+    for i, (dev, _) in enumerate(t["devices"]):
+        app, get, note = apps[dev][0]
+        others = "".join(f'<a class="app" href="{E(deep(a) or g)}" data-pick="{a}" data-get="{E(g)}" data-note="{E(u["notes"][n])}">{tile(a, up)}<span>{a}</span></a>' for a, g, n in apps[dev])
+        groups += f"""<div class="dev" data-dev="{dev}"{'' if i == 0 else ' hidden'}>
+<div class="app-main">{tile(app, up)}<div><b data-name>{app}</b><small data-note>{E(u['notes'][note])}</small></div>
+<a class="btn btn-ghost btn-sm" data-get-link href="{E(get)}" rel="noopener" data-ev="download_click-{app.lower()}">{ICON['download']}{E(u['get'])}</a></div>
+<a class="btn btn-primary btn-xl" data-main href="{E(deep(app))}" data-app="{app}">{ICON['link']}<span>{E(u['connect'].format(app=app))}</span></a>
+<p class="hint" data-hint>{E(u['connect_p'].format(app=app))}</p>
+<div class="miss" data-miss hidden>{ICON['alert']}<div><b data-miss-h>{E(u['miss'].format(app=app))}</b><p>{E(u['miss_p'])}</p></div></div>
+<div class="others"><span>{E(u['other'])}</span><div class="apps">{others}</div></div></div>"""
+    lists = "".join(f'<button type="button" role="tab" data-key="{k}" data-hint="{E(h)}" aria-selected="{str(i == 0).lower()}">{E(n)}</button>' for i, (k, n, h) in enumerate(t["tabs"]))
+    first = FILES[t["tabs"][0][0]]
+    mirrors = "".join(f'<li data-mirror="{m}"><code>{E(m.format(file=first))}</code><button class="copy icon" type="button" data-copy="{E(m.format(file=first))}" data-ev-copy="mirror" aria-label="{E(t["copy_short"])}">{ICON["copy"]}</button></li>' for m in MIRRORS)
+    return f"""<div class="panel" id="connect" data-place="{place}">
+<div class="devs" id="dev-seg" role="tablist" aria-label="{E(u['device'])}">{tabs}</div>
+{groups}
+<button class="btn btn-ghost btn-block" type="button" data-copy-from="#sub-url" data-ev-copy="{place}">{ICON['copy']}<span class="label">{E(u['copy'])}</span></button>
+<details class="more" id="more"><summary>{ICON['sliders']}{E(u['lists'])}{ICON['chev']}</summary>
+<div class="seg" id="sub-seg" role="tablist" aria-label="{E(u['list_word'])}">{lists}</div>
+<p class="hint" id="sub-hint">{E(t['tabs'][0][2])}</p>
+<ul class="mirrors"><li><code id="sub-url">{RAW + first}</code><a class="copy icon" id="sub-open" href="{RAW + first}" rel="noopener" aria-label="{E(t['open_raw'])}">{ICON['ext']}</a></li>{mirrors}</ul></details>
+</div>"""
+
+
+def panel_data(lang):
+    u = UI[lang]
+    return {"deeplinks": DEEPLINKS, "subName": "vpn-free-russia", "ui": {k: u[k] for k in ("connect", "connect_p", "copy", "copy_p", "miss")}}
+
+
 # ---------------------------------------------------------------- landing
 
 def landing(lang, status, guides):
-    t = LANGS[lang]
+    t, u = LANGS[lang], UI[lang]
     c = status["counts"]
-    date, time = fmt_dt(status["last_successful_check_at"], lang)
-    fresh = t["fresh"].format(date=date, time=time, tz=t["tzname"], n=fmt_num(c["tcp_reachable"], lang))
-    tabs = "".join(
-        f'<button type="button" role="tab" data-key="{k}" data-hint="{E(h)}" aria-selected="{str(i == 0).lower()}">{E(n)}</button>'
-        for i, (k, n, h) in enumerate(t["tabs"]))
-    mirrors = "".join(
-        f'<li data-mirror="{m}"><code>{E(m.format(file=FILES[t["tabs"][0][0]]))}</code>'
-        f'<button class="copy" type="button" data-copy="{E(m.format(file=FILES[t["tabs"][0][0]]))}">{ICON["copy"]}<span class="label">{E(t["copy_short"])}</span></button></li>'
-        for m in MIRRORS)
-    trial = ""
-    if lang == "ru":
-        trial = f"""<div class="card trial">
-<div class="trial-icon">{ICON['shield']}</div>
-<div><h3>{E(t['trial_h'])}</h3><p>{E(t['trial_p'])}</p></div>
-<a class="btn btn-black" href="{PARTNER}" rel="noopener" data-ev="trial-hero">{ICON['tg']} {E(t['trial_btn'])}</a>
-</div>"""
-    steps = "".join(
-        f'<div class="card step"><div class="step-n">{i}</div><h3>{E(h)}</h3><p>{E(p)}</p></div>'
-        for i, (h, p) in enumerate(t["steps"], 1))
-    dev_tabs = "".join(
-        f'<button type="button" role="tab" data-key="{k}" aria-selected="{str(i == 0).lower()}">{E(n)}</button>'
-        for i, (k, n) in enumerate(t["devices"]))
-    dev_lists = "".join(
-        f'<div class="client-list" data-dev="{k}"{"" if i == 0 else " hidden"}>'
-        + "".join(f'<a class="client" href="{u}" rel="noopener">{E(n)}<span>{ICON["ext"]}</span></a>' for n, u in CLIENTS[k])
-        + "</div>" for i, (k, _) in enumerate(t["devices"]))
-    list_tabs = "".join(
-        f'<button type="button" role="tab" data-key="{k}" aria-selected="{str(i == 0).lower()}">{E(n)}</button>'
-        for i, (k, n, _) in enumerate(t["tabs"]))
-    guide_block = ""
-    g = [x for x in guides if x["lang"] == ("ru" if lang == "ru" else "en")][:9]
-    if g:
-        items = "".join(f'<a class="card guide" href="guides/{x["slug"]}/">{E(x["title"])}{ICON["chev"]}</a>' for x in g)
-        if lang != "ru":
-            items = items.replace('href="guides/', 'href="../guides/')
-        guide_block = f"""<section id="guides"><div class="wrap">
-<div class="sec-head"><h2>{E(t['guides_h'])}</h2><a class="btn btn-ghost btn-sm" href="{'' if lang == 'ru' else '../'}guides/">{E(t['guides_more'])}</a></div>
-<div class="guide-list">{items}</div></div></section>"""
+    iso = status["last_successful_check_at"]
+    date, time = fmt_dt(iso, lang)
     stars = status.get("repo", {}).get("stars")
-    fx = []
-    for i, (h, sub) in enumerate(t["facts"]):
-        if "{stars}" in h and stars is None:
-            continue
-        h = h.format(pool=fmt_num(c["all"], lang), stars=fmt_num(stars, lang) if stars is not None else "")
-        fx.append(f'<li>{ICON["check"]}<span>{E(h)}<small>{E(sub)}</small></span></li>')
-    facts = "".join(fx)
-    faq = "".join(f"<details><summary>{E(q)}</summary><p>{linkify(a, t['copy_short'])}</p></details>" for q, a in t["faq"])
-    body = f"""<div class="hero" id="sub"><div class="wrap">
+    up = "" if lang == "ru" else "../"
+    protos = {"vless": "VLESS", "ss": "Shadowsocks", "vmess": "VMess", "trojan": "Trojan", "hysteria2": "Hysteria2", "tuic": "TUIC", "wireguard": "WireGuard", "socks": "SOCKS"}
+    pool = [(protos.get(k, k), n) for k, n in status["protocols"]["all"].items() if n]
+    total = sum(n for _, n in pool) or 1
+    strip = "".join(f'<i style="flex:{max(n / total, .02):.3f}"></i>' for _, n in pool)
+    legend = "".join(f"<li><b>{E(k)}</b> {fmt_num(n, lang)}</li>" for k, n in pool)
+    steps = "".join(f'<li><span class="ico">{ICON[i]}</span><h3>{E(h)}</h3><p>{E(p)}</p></li>' for i, h, p in u["steps"])
+    fixes = "".join(f'<li><span class="ico">{ICON[i]}</span><div><h3>{E(h)}</h3><p>{E(p)}</p></div></li>' for i, h, p in u["fix"])
+    more = up + ("guides/ru/ne-rabotaet/" if lang == "ru" else "guides/troubleshooting/")
+    offer = lambda place: f"""<div class="offer"><span class="ico">{ICON['tg']}</span><div><p class="h3">{E(u['bot_h'])}</p><p>{E(u['bot_p'])}</p></div>
+<a class="btn btn-dark" href="{PARTNER}" rel="noopener sponsored" data-ev="bot_outbound-{place}">{E(t['trial_btn'])}</a><small>{E(u['bot_ad'])}</small></div>""" if lang == "ru" else ""
+    glang = "ru" if lang == "ru" else "en"
+    cards = "".join(f'<a class="guide" href="{up}{x["path"]}"><span class="ico">{ICON[x["icon"]]}</span><span>{E(x["short"])}</span></a>' for x in guides if x["lang"] == glang and x["top"])
+    guide_block = f"""<section id="guides"><div class="wrap"><div class="sec-head"><h2>{E(u['guides_h'])}</h2><a class="more-link" href="{up}guides/">{E(t['guides_more'])}{ICON['chev']}</a></div>
+<div class="guide-list">{cards}</div></div></section>""" if cards else ""
+    list_tabs = "".join(f'<button type="button" role="tab" data-key="{k}" aria-selected="{str(i == 0).lower()}">{E(n)}</button>' for i, (k, n, _) in enumerate(t["tabs"]))
+    faq = "".join(f"<details><summary>{E(q)}{ICON['chev']}</summary><p>{linkify(a, t['copy_short'])}</p></details>" for q, a in t["faq"])
+    body = f"""<div class="hero"><div class="wrap">
 <div class="hero-text">
 <h1>{E(t['h1'])}</h1>
 <p class="lead">{E(t['lead'])}</p>
-<ul class="facts">{facts}</ul>
+<p class="live" id="live" data-iso="{iso}"><span class="dot"></span><time datetime="{iso}">{E(u['updated'])} {date}, {time}</time></p>
+<div class="pool"><p><b>{fmt_num(c['all'], lang)}</b> {E(plural(c['all'], u['pool']))}</p><div class="strip" aria-hidden="true">{strip}</div><ul>{legend}</ul><p class="probe">{E(u['probe'])}</p></div>
 </div>
-<div>
-<div class="card sub">
-<div class="seg" id="sub-seg" role="tablist">{tabs}</div>
-<p class="seg-hint" id="sub-hint">{E(t['tabs'][0][2])}</p>
-<div class="url" id="sub-url">{RAW + FILES[t['tabs'][0][0]]}</div>
-<div class="sub-row">
-<button class="btn btn-primary btn-lg" type="button" data-copy-from="#sub-url" data-toast="{E(t['copied'])}" data-done="{E(t['copied'])}" data-ev="copy-subscription">{ICON['copy-lg']}<span class="label">{E(t['copy'])}</span></button>
-<a class="btn btn-ghost btn-lg" href="import/?auto=1&list=ru" data-ev="open-import">{ICON['plus']} {E(IMPORT_TEXT[lang]['h'].split(' ')[0] if False else t['import_btn'])}</a>
-</div>
-<details class="mirrors"><summary>{E(t['open_raw'])} · jsDelivr · githack</summary><ul><li data-file><a id="sub-open" href="{RAW + FILES[t['tabs'][0][0]]}" rel="noopener">{E(t['open_raw'])}</a></li>{mirrors}</ul></details>
-<p class="fresh"><span class="dot"></span><span>{E(fresh)}</span></p>
-</div>
-{trial}
-</div>
+{panel(lang, 'hero', up)}
 </div></div>
+{f'<div class="wrap offer-top">{offer("hero")}</div>' if lang == "ru" else ''}
+<section id="how"><div class="wrap"><h2>{E(u['steps_h'])}</h2><ol class="steps">{steps}</ol></div></section>
 
-<section id="connect"><div class="wrap">
-<div class="sec-head"><h2>{E(t['steps_h'])}</h2></div>
-<div class="grid-3">{steps}</div>
-<div class="card clients">
-<div class="seg seg-4" id="dev-seg" role="tablist">{dev_tabs}</div>
-{dev_lists}
-<p class="note">{E(t['clients_note'])}</p>
-</div>
-</div></section>
-
-<section id="servers"><div class="wrap">
-<div class="sec-head"><div><h2>{E(t['servers_h'])}</h2><p>{E(t['servers_p'])}</p></div></div>
-<div class="card servers" id="servers-box">
-<div class="servers-start"><button class="btn btn-primary" id="servers-load" type="button">{E(t['servers_btn'])}</button></div>
-<div class="servers-body" hidden>
-<div class="servers-tools">
-<div class="seg" id="servers-seg" role="tablist" style="min-width:min(100%,360px)">{list_tabs}</div>
-<label class="search"><span class="sr">{E(t['search'])}</span>{ICON['search']}<input type="search" placeholder="{E(t['search'])}" autocomplete="off"></label>
-</div>
-<div class="servers-tools" style="padding-top:0;border-bottom:1px solid var(--line)"><div class="chips"></div></div>
-<div class="table-wrap" hidden><table><thead><tr><th>{E(t['th'][0])}</th><th>{E(t['th'][1])}</th><th>{E(t['th'][2])}</th><th></th></tr></thead><tbody></tbody></table></div>
-<div class="servers-empty">{E(t['loading'])}</div>
-<div class="servers-foot"><span class="count"></span><div class="pager"></div></div>
-</div>
-</div>
-</div></section>
+<section id="fix" class="tint"><div class="wrap"><div class="sec-head"><h2>{E(u['fix_h'])}</h2><a class="more-link" href="{more}">{E(u['fix_more'])}{ICON['chev']}</a></div>
+<ul class="fixes">{fixes}</ul>{offer("fix")}</div></section>
 
 {guide_block}
 
-<section id="faq"><div class="wrap">
-<div class="sec-head"><h2>{E(t['faq_h'])}</h2></div>
-<div class="faq">{faq}</div>
-</div></section>
+<section id="servers"><div class="wrap">
+<div class="sec-head"><div><h2>{E(u['servers_h'])}</h2><p>{E(u['servers_p'])}</p></div></div>
+<div class="servers" id="servers-box">
+<div class="servers-start"><button class="btn btn-ghost" id="servers-load" type="button" data-ev="servers_open">{ICON['server']}{E(t['servers_btn'])}</button></div>
+<div class="servers-body" hidden>
+<div class="servers-tools"><div class="seg" id="servers-seg" role="tablist">{list_tabs}</div>
+<label class="search"><span class="sr">{E(t['search'])}</span>{ICON['search']}<input type="search" placeholder="{E(t['search'])}" autocomplete="off"></label></div>
+<div class="chips"></div>
+<div class="table-wrap" hidden><table><thead><tr><th>{E(t['th'][0])}</th><th>{E(t['th'][1])}</th><th>{E(t['th'][2])}</th><th></th></tr></thead><tbody></tbody></table></div>
+<div class="servers-empty">{E(t['loading'])}</div>
+<div class="servers-foot"><span class="count"></span><div class="pager"></div></div>
+</div></div></div></section>
 
-<section><div class="wrap">
-<div class="card star">
-<div class="star-l">{ICON['star-lg']}<div><h3>{E(t['star_h'])}</h3><p>{E(t['star_p'])}</p></div></div>
-<a class="btn btn-ghost" href="{STAR_URL}" rel="noopener" data-ev="star">{ICON['star']} {E(t['star_btn'])}</a>
-</div>
-</div></section>
+<section id="faq"><div class="wrap narrow"><h2>{E(t['faq_h'])}</h2><div class="faq">{faq}</div></div></section>
+
+<section class="last"><div class="wrap"><div class="star">{ICON['star']}<div><h2>{E(t['star_h'])}</h2><p>{E(t['star_p'])}</p></div>
+<a class="btn btn-ghost" href="{STAR_URL}" rel="noopener" data-ev="star_intent-landing">{ICON['github']}{E(t['star_btn'])}</a></div></div></section>
 """
-    jsonld = {"@context": "https://schema.org", "@type": "WebSite", "name": "vpn-free-russia", "url": SITE + lang_prefix(lang),
-              "inLanguage": lang, "description": t["description"]}
+    jsonld = {"@context": "https://schema.org", "@type": "WebSite", "name": "vpn-free-russia", "url": SITE + lang_prefix(lang), "inLanguage": lang, "description": t["description"]}
     return body, jsonld
 
 
 # ---------------------------------------------------------------- one-tap import
 
 def import_page(lang):
+    """Target of the README buttons (?auto=1&list=ru): tries installed apps, then shows the same panel."""
     t, it = LANGS[lang], IMPORT_TEXT[lang]
     path = f"{lang_prefix(lang)}import/"
-    depth = path.count("/")
-    tabs = "".join(
-        f'<button type="button" role="tab" data-key="{k}" data-hint="{E(h)}" aria-selected="{str(i == 0).lower()}">{E(n)}</button>'
-        for i, (k, n, h) in enumerate(t["tabs"]))
-    dev_tabs = "".join(f'<button type="button" role="tab" data-key="{k}" aria-selected="{str(i == 0).lower()}">{E(n)}</button>'
-                       for i, (k, n) in enumerate(t["devices"]))
-    lists = ""
-    for i, (dev, _) in enumerate(t["devices"]):
-        rows = "".join(
-            f'<div class="imp-row"><a class="btn btn-primary imp-btn" data-app="{app}" data-ev="import-{app.lower()}" href="#">{ICON["copy-lg"].replace("copy", "add") if False else ICON["plus"]} {E(it["add"].format(app=app))}</a>'
-            f'<a class="btn btn-ghost imp-get" href="{STORE[(app, dev)]}" rel="noopener" aria-label="{E(it["get"])} {app}" title="{E(it["get"])} {app}">{ICON["download"]}</a></div>'
-            for app in IMPORT_APPS[dev])
-        lists += f'<div class="imp-list" data-dev="{dev}"{"" if i == 0 else " hidden"}>{rows}</div>'
-    body = f"""<div class="wrap" style="padding:32px 0 64px;max-width:720px">
-<h1 style="font-size:clamp(28px,4vw,40px)">{E(it['h'])}</h1>
-<p class="lead" style="margin:12px 0 24px">{E(it['p'])}</p>
-<p class="auto-status" id="auto-status" hidden data-trying="{E(it['trying'])}" data-notfound="{E(it['notfound'])}"></p>
-<div class="card sub">
-<div class="seg" id="sub-seg" role="tablist">{tabs}</div>
-<p class="seg-hint" id="sub-hint">{E(t['tabs'][0][2])}</p>
-<div class="seg seg-4" id="dev-seg" role="tablist">{dev_tabs}</div>
-{lists}
-<p class="note">{E(it['miss'])}</p>
-</div>
-<div class="card sub" style="margin-top:16px">
-<p>{E(it['other'])}</p>
-<div class="url" id="sub-url">{RAW + FILES[t['tabs'][0][0]]}</div>
-<div class="sub-row"><button class="btn btn-ghost" type="button" data-copy-from="#sub-url" data-toast="{E(t['copied'])}" data-ev="copy-import-page">{ICON['copy']}<span class="label">{E(t['copy'])}</span></button>
-<a class="btn btn-ghost" id="sub-open" href="{RAW + FILES[t['tabs'][0][0]]}" rel="noopener">{ICON['file']} {E(t['open_raw'])}</a></div>
-</div>
-</div>"""
-    return path, page(lang, path, f"{it['title']} – vpn-free-russia", it["desc"], body, depth,
-                      alternates={c: f"{lang_prefix(c)}import/" for c in LANGS}, data={"deeplinks": DEEPLINKS, "subName": "vpn-free-russia",
-                            "autoChain": {"android": ["Happ", "INCY", "Hiddify", "v2rayNG"], "ios": ["Happ"]}})
+    body = f"""<div class="hero hero-slim"><div class="wrap">
+<div class="hero-text"><h1>{E(it['h'])}</h1><p class="lead">{E(it['p'])}</p>
+<p class="auto-status" id="auto-status" role="status" hidden data-trying="{E(it['trying'])}" data-notfound="{E(it['notfound'])}"></p></div>
+{panel(lang, 'import', '../' * path.count('/'))}
+</div></div>"""
+    # a tool page, not an answer to a search query: the landing page has the same panel
+    return path, page(lang, path, f"{it['title']} – vpn-free-russia", it["desc"], body, path.count("/"), noindex=True, alternates={c: f"{lang_prefix(c)}import/" for c in LANGS},
+                      data={**panel_data(lang), "autoChain": {"android": ["Happ", "INCY", "Hiddify", "v2rayNG"], "ios": ["Happ"]}})
 
 
 # ---------------------------------------------------------------- star
@@ -364,41 +333,52 @@ STAR_URL = "https://github.com/login?return_to=%2Faviamastersgh%2Fvpn-free-russi
 def star_page(lang):
     st = STAR_TEXT[lang]
     path = f"{lang_prefix(lang)}star/"
-    steps = "".join(f'<div class="card step"><div class="step-n">{i}</div><h3>{E(h)}</h3><p>{E(p)}</p></div>'
-                    for i, (h, p) in enumerate(st["steps"], 1))
+    steps = "".join(f'<li><span class="ico">{ICON[i]}</span><h3>{E(h)}</h3><p>{E(p)}</p></li>'
+                    for i, (h, p) in zip(("github", "lock", "star"), st["steps"]))
     stars = STATUS.get("repo", {}).get("stars")
     count = f'<span class="gh-count">{fmt_num(stars, lang)}</span>' if stars is not None else ""
-    body = f"""<div class="wrap" style="padding:32px 0 64px;max-width:880px">
-<h1 style="font-size:clamp(28px,4vw,40px)">{E(st['h'])}</h1>
-<p class="lead" style="margin:12px 0 24px">{E(st['p'])}</p>
+    body = f"""<div class="wrap narrow plain">
+<h1>{E(st['h'])}</h1>
+<p class="lead">{E(st['p'])}</p>
 <div class="card gh-demo" aria-hidden="true"><span class="gh-repo">aviamastersgh / <b>vpn-free-russia</b></span>
 <span class="gh-btns"><span class="gh-btn">Fork</span><span class="gh-btn gh-star">{ICON['star']} Star{count}</span></span></div>
-<div class="grid-3" style="margin:16px 0">{steps}</div>
-<a class="btn btn-primary btn-lg" href="{STAR_URL}" rel="noopener" data-ev="star-open">{ICON['github']} {E(st['btn'])}</a>
+<ol class="steps">{steps}</ol>
+<a class="btn btn-primary btn-lg" href="{STAR_URL}" rel="noopener" data-ev="star_intent-guide">{ICON['github']}{E(st['btn'])}</a>
 <p class="note" style="margin-top:16px">{E(st['why'])}</p>
 </div>"""
-    return path, page(lang, path, f"{st['title']} – vpn-free-russia", st["desc"], body, path.count("/"),
+    return path, page(lang, path, f"{st['title']} – vpn-free-russia", st["desc"], body, path.count("/"), noindex=True,
                       alternates={c: f"{lang_prefix(c)}star/" for c in LANGS})
 
 
 # ---------------------------------------------------------------- guides
 
+ALIAS = {"seo": "", "free-vpn-russia": "", "working-vpn-configs": "guides/vless-configs/"}   # same intent as another page: links keep working, search engines get one address
+TOP_EN = ["quick-start", "android", "iphone", "windows", "macos", "v2rayng", "happ", "v2rayn", "hiddify", "karing", "troubleshooting", "faq"]
+GUIDE_ICON = {"android": "phone", "iphone": "tablet", "windows": "monitor", "macos": "laptop", "troubleshooting": "alert", "faq": "book", "quick-start": "power", "stable-vpn": "lock", "sources": "code", "how-to-choose-config": "gauge",
+              "mtproto-proxy": "send", "telegram-proxy": "send", "vless-configs": "code", "vpn-subscription": "link"}
+
+
 def load_guides():
+    """docs/*.md (English and older Russian pages) and docs/ru/*.md. A first-line comment
+    <!-- page: title=... | desc=... | short=... | icon=... | pair=slug | date=YYYY-MM-DD --> sets what search engines and cards show."""
     out = []
-    for f in sorted([*ROOT.glob("docs/*.md"), *ROOT.glob("docs/seo/*.md")]):
+    for f in [*sorted(ROOT.glob("docs/ru/*.md")), *sorted(ROOT.glob("docs/*.md")), *sorted(ROOT.glob("docs/seo/*.md"))]:
         if f.name == "README.md":
             continue
         text = f.read_text(encoding="utf-8")
-        text = re.sub(r"<!-- NAV:START -->.*?<!-- NAV:END -->", "", text, flags=re.S)
-        text = re.sub(r"<!-- CTA:START -->.*?<!-- CTA:END -->", "", text, flags=re.S)
+        m = re.search(r"<!-- page: (.+?) -->", text, re.S)
+        meta = dict(x.strip().split("=", 1) for x in m.group(1).split(" | ")) if m else {}
+        text = re.sub(r"<!-- (NAV|CTA):START -->.*?<!-- \1:END -->|<!-- page: .+? -->", "", text, flags=re.S)
         text = re.sub(r"\n---\s*\n*$", "\n", text.strip()) + "\n"
         m = re.search(r"^# (.+)$", text, re.M)
-        title = m.group(1).strip() if m else f.stem
+        h1 = m.group(1).strip() if m else f.stem
         lang = "ru" if len(re.findall("[а-яА-Я]", text)) > 5 else "en"
-        slug = f.stem if f.parent.name == "docs" else f"{f.stem}"
-        first_p = next((p.strip() for p in text.split("\n\n") if p.strip() and not p.lstrip().startswith(("#", "<", "|", "-", "`", ">"))), title)
-        desc = re.sub(r"[*_`\[\]]|\(http[^)]*\)", "", first_p)[:155]
-        out.append(dict(src=f, slug=slug, title=title, lang=lang, md=text, desc=desc))
+        first_p = next((p.strip() for p in text.split("\n\n") if p.strip() and not p.lstrip().startswith(("#", "<", "|", "-", "`", ">"))), h1)
+        desc = meta.get("desc") or re.sub(r"[*_`\[\]]|\(http[^)]*\)", "", first_p)[:155]
+        slug = f.stem
+        out.append(dict(src=f, slug=slug, path=f"guides/ru/{slug}/" if f.parent.name == "ru" else f"guides/{slug}/", h1=h1, title=meta.get("title") or f"{h1} – vpn-free-russia", short=meta.get("short") or h1, lang=lang, md=text, desc=desc,
+                        icon=meta.get("icon") or GUIDE_ICON.get(slug, "book"), pair=meta.get("pair"), date=meta.get("date"), top=int(meta.get("top", 0)) or (TOP_EN.index(slug) + 1 if slug in TOP_EN and lang == "en" else 0)))
+    out.sort(key=lambda g: g["top"] or 99)
     return out
 
 
@@ -412,13 +392,16 @@ def linkify(text, label):
     return re.sub(r"(https?://[^\s<]+[^\s<.,;:)])", lambda m: f"<code>{m.group(1)}</code>{icon_copy(m.group(1), label)}", out)
 
 
-def md_to_html(md_text, slugs, copy_label="Copy"):
+def md_to_html(g, by_src, copy_label="Copy"):
+    md_text, up = g["md"], "../" * g["path"].count("/")
+
     def link(m):
         target = m.group(2)
         stem = Path(target.split("#")[0]).stem
         if target.endswith(".md") or ".md#" in target:
-            if stem in slugs:
-                return f"[{m.group(1)}](../{stem}/)"
+            hit = by_src.get((g["src"].parent / target.split("#")[0]).resolve())
+            if hit:
+                return f"[{m.group(1)}]({up}{hit['path']})"
             if stem.startswith("README"):
                 return f"[{m.group(1)}]({GH}#readme)"
             return f"[{m.group(1)}]({GH}/blob/main/docs/{target})"
@@ -436,47 +419,44 @@ def md_to_html(md_text, slugs, copy_label="Copy"):
     return re.sub(r"(?<!<div class=\"url\">)<code>(https?://[^<\s]+)</code>", lambda m: m.group(0) + icon_copy(m.group(1), copy_label), out)
 
 
-def guide_page(g, slugs):
-    t = LANGS[g["lang"]]
-    content = md_to_html(g["md"], slugs, LANGS[g["lang"]]["copy_short"])
-    home = "../../" + lang_prefix(g["lang"])
-    aside = f"""<aside class="aside">
-<div class="card"><h3>{E(t['h1'])}</h3><p>{E(t['tabs'][0][2])}</p>
-<div class="url" id="sub-url">{RAW + FILES[t['tabs'][0][0]]}</div>
-<button class="btn btn-primary btn-block" type="button" data-copy-from="#sub-url" data-toast="{E(t['copied'])}">{ICON['copy']}<span class="label">{E(t['copy'])}</span></button>
-</div>
-{f'<div class="card"><h3>{E(t["trial_h"])}</h3><p>{E(t["trial_p"])}</p><a class="btn btn-black btn-block" href="{PARTNER}" rel="noopener" data-ev="trial-guide">{ICON["tg"]} {E(t["trial_btn"])}</a></div>' if g['lang'] == 'ru' else ''}
-<div class="card"><a class="btn btn-ghost btn-block" href="{STAR_URL}" rel="noopener">{ICON['star']} {E(t['star_btn'])}</a></div>
-</aside>"""
+def guide_page(g, guides):
+    t, u = LANGS[g["lang"]], UI[g["lang"]]
+    by_src = {x["src"].resolve(): x for x in guides}
+    content = md_to_html(g, by_src, t["copy_short"])
+    path = g["path"]
+    up = "../" * path.count("/")
+    home = up + lang_prefix(g["lang"])
+    same = [x for x in guides if x["lang"] == g["lang"] and x is not g and x["top"]][:6]
+    related = "".join(f'<a class="guide" href="{up}{x["path"]}"><span class="ico">{ICON[x["icon"]]}</span><span>{E(x["short"])}</span></a>' for x in same)
+    bot = f"""<div class="side"><h3>{E(u["bot_h"])}</h3><p>{E(u["bot_p"])}</p><a class="btn btn-dark btn-block" href="{PARTNER}" rel="noopener sponsored" data-ev="bot_outbound-guide">{ICON["tg"]}{E(t["trial_btn"])}</a><small>{E(u["bot_ad"])}</small></div>""" if g["lang"] == "ru" else ""
+    app = next((a for a in APPS if a.lower() == g["slug"]), "")
     body = f"""<div class="wrap">
-<nav class="crumbs" aria-label="breadcrumbs"><a href="{home}">{E(t['crumbs_home'])}</a><span>/</span><a href="../">{E(t['guides_h'])}</a><span>/</span><span>{E(g['title'])}</span></nav>
-<div class="article"><article class="prose">{content}</article>{aside}</div>
-</div>"""
-    path = f"guides/{g['slug']}/"
-    jsonld = {"@context": "https://schema.org", "@graph": [
-        {"@type": "TechArticle", "headline": g["title"], "inLanguage": g["lang"], "url": SITE + path,
-         "isPartOf": {"@type": "WebSite", "name": "vpn-free-russia", "url": SITE}},
+<nav class="crumbs" aria-label="breadcrumbs"><a href="{home or './'}">{E(t['crumbs_home'])}</a><span>/</span><a href="{up}guides/">{E(t['guides_h'])}</a><span>/</span><span>{E(g['short'])}</span></nav>
+<div class="article"><article class="prose">{content}</article><aside class="aside" data-app-hint="{app}">{panel(g['lang'], 'guide', up)}{bot}</aside></div>
+<h2 class="rel-h">{E(u['guides_h'])}</h2><div class="guide-list rel">{related}</div></div>"""
+    art = {"@type": "TechArticle", "headline": g["h1"], "description": g["desc"], "inLanguage": g["lang"], "url": SITE + path, "isPartOf": {"@type": "WebSite", "name": "vpn-free-russia", "url": SITE}}
+    if g["date"]:
+        art["dateModified"] = g["date"]
+    jsonld = {"@context": "https://schema.org", "@graph": [art,
         {"@type": "BreadcrumbList", "itemListElement": [
             {"@type": "ListItem", "position": 1, "name": t["crumbs_home"], "item": SITE + lang_prefix(g["lang"])},
             {"@type": "ListItem", "position": 2, "name": t["guides_h"], "item": SITE + "guides/"},
-            {"@type": "ListItem", "position": 3, "name": g["title"], "item": SITE + path}]}]}
-    title = f"{g['title']} – vpn-free-russia"
-    return path, page(g["lang"], path, title, g["desc"], body, 2, jsonld=jsonld)
+            {"@type": "ListItem", "position": 3, "name": g["h1"], "item": SITE + path}]}]}
+    twin = next((x for x in guides if x is not g and x["lang"] != g["lang"] and (x["slug"] == g["pair"] or x["pair"] == g["slug"])), None)
+    alt = {g["lang"]: path, twin["lang"]: twin["path"]} if twin else None
+    return path, page(g["lang"], path, g["title"], g["desc"], body, path.count("/"), jsonld=jsonld, alternates=alt, canonical=ALIAS.get(g["slug"]), data=panel_data(g["lang"]), sticky=True)
 
 
 def guides_index(guides):
     t = LANGS["ru"]
     blocks = ""
     for lang in ("ru", "en"):
-        items = "".join(f'<a class="card guide" href="{x["slug"]}/">{E(x["title"])}{ICON["chev"]}</a>' for x in guides if x["lang"] == lang)
+        items = "".join(f'<a class="guide" href="../{x["path"]}"><span class="ico">{ICON[x["icon"]]}</span><span>{E(x["short"])}</span></a>' for x in guides if x["lang"] == lang and x["slug"] not in ALIAS)
         if items:
-            blocks += f'<h2 style="margin:32px 0 16px">{"Инструкции на русском" if lang == "ru" else "Guides in English"}</h2><div class="guide-list">{items}</div>'
-    body = f"""<div class="wrap" style="padding:32px 0 64px">
-<nav class="crumbs" aria-label="breadcrumbs" style="padding-top:0"><a href="../">{E(t['crumbs_home'])}</a><span>/</span><span>{E(t['guides_h'])}</span></nav>
-<h1 style="margin-top:16px">{E(t['guides_h'])}</h1>{blocks}</div>"""
-    return page("ru", "guides/", "Инструкции по подключению VPN – v2rayNG, Hiddify, Karing, iPhone, Windows",
-                "Пошаговые инструкции: как добавить VPN-подписку в v2rayNG, Hiddify, Karing, NekoBox, Streisand и v2rayN на Android, iPhone, Windows и macOS.",
-                body, 1)
+            blocks += f'<h2{"" if lang == "ru" else " lang=en"}>{"На русском" if lang == "ru" else "In English"}</h2><div class="guide-list">{items}</div>'
+    body = f"""<div class="wrap plain"><h1>Инструкции по подключению VPN</h1><p class="lead">Как добавить бесплатную подписку на телефоне и компьютере и что делать, если VPN не подключается.</p>{blocks}</div>"""
+    return page("ru", "guides/", "Инструкции: как подключить VPN на Android, iPhone, Windows",
+                "Пошаговые инструкции для Happ, v2rayNG, Karing, Hiddify и v2rayN: как добавить VLESS-подписку на Android, iPhone, Windows и macOS и что делать, если VPN не работает.", body, 1)
 
 
 # ---------------------------------------------------------------- stats & methodology
@@ -511,10 +491,10 @@ def stats_page(lang, status):
     cols = "".join(f"<th>{E(names[k])}</th>" for k in ("verified", "ru", "all"))
     history = f"""<h2>{E(hh)}</h2><div class="table-wrap"><table class="stat-table"><thead><tr><th></th>{cols}</tr></thead><tbody>{hrows}</tbody></table></div>
 <h2>{E(hd)}</h2><div class="table-wrap"><table class="stat-table"><thead><tr><th></th>{cols}</tr></thead><tbody>{hrows_days}</tbody></table></div><p class="note">{E(hnote)}</p>"""
-    body = f"""<div class="wrap"><div class="article" style="grid-template-columns:1fr">
+    body = f"""<div class="wrap plain"><div>
 <article class="prose">
 <h1>{E(t['stats_h'])}</h1>
-<p class="fresh"><span class="dot"></span><span>{E(t['fresh'].format(date=date, time=time, tz=t['tzname'], n=fmt_num(c['tcp_reachable'], lang)))}</span></p>
+<p class="live"><span class="dot"></span><span>{E(t['fresh'].format(date=date, time=time, tz=t['tzname'], n=fmt_num(c['tcp_reachable'], lang)))}</span></p>
 <div class="table-wrap"><table class="stat-table"><thead><tr><th>{E(t['stats_cols'][0])}</th><th>{E(t['stats_cols'][1])}</th></tr></thead><tbody>{rows}</tbody></table></div>
 <h2>{E(t['proto_h'])}</h2>
 <div class="table-wrap"><table class="stat-table"><tbody>{prow}</tbody></table></div>
@@ -532,7 +512,7 @@ def method_page(lang):
     sources = ["barry-far/V2ray-Configs", "mahdibland/V2RayAggregator", "igareck/vpn-configs-for-russia", "Pawdroid/Free-servers",
                "peasoft/NoMoreWalls", "freefq/free", "ermaozi/get_subscribe", "aiboboxx/v2rayfree"]
     src = "".join(f'<li><a href="https://github.com/{s}" rel="noopener">{s}</a></li>' for s in sources)
-    body = f"""<div class="wrap"><div class="article" style="grid-template-columns:1fr">
+    body = f"""<div class="wrap plain"><div>
 <article class="prose"><h1>{E(t['method_h'])}</h1>{paras}<h2>{E(t['sources_h'])}</h2><ul>{src}</ul></article></div></div>"""
     path = f"{lang_prefix(lang)}methodology/"
     return path, page(lang, path, f"{t['method_title']} – vpn-free-russia", t["method_desc"], body, path.count("/"),
@@ -548,8 +528,10 @@ def write(path, content):
 
 
 def main():
-    global VERSION
+    global VERSION, CSS
     status = json.loads((ROOT / "status.json").read_text(encoding="utf-8"))
+    STATUS.update(status)
+    CSS = minify((SRC / "assets" / "site.css").read_text(encoding="utf-8"))
     import hashlib
     h = hashlib.sha1()
     for f in sorted((SRC / "assets").glob("*.*")):
@@ -561,7 +543,7 @@ def main():
     if OUT.exists():
         shutil.rmtree(OUT)
     OUT.mkdir()
-    shutil.copytree(SRC / "assets", OUT / "assets")
+    shutil.copytree(SRC / "assets", OUT / "assets", ignore=shutil.ignore_patterns("README.md"))
     shutil.copy(ROOT / "status.json", OUT / "status.json")
     if (ROOT / "assets").exists():
         shutil.copytree(ROOT / "assets", OUT / "assets", dirs_exist_ok=True)
@@ -586,28 +568,26 @@ def main():
                                                   "all": lists["all"]}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 
     guides = load_guides()
-    slugs = {g["slug"] for g in guides}
     pages = []
     alternates = {c: lang_prefix(c) for c in LANGS}
     for lang in LANGS:
         body, ld = landing(lang, status, guides)
         p = lang_prefix(lang)
-        write(p, page(lang, p, LANGS[lang]["title"], LANGS[lang]["description"], body, p.count("/"), alternates=alternates, jsonld=ld))
+        write(p, page(lang, p, LANGS[lang]["title"], LANGS[lang]["description"], body, p.count("/"), alternates=alternates, jsonld=ld, data=panel_data(lang), sticky=True))
         pages.append((p, status["generated_at"]))
     for g in guides:
-        p, h = guide_page(g, slugs)
+        p, h = guide_page(g, guides)
         write(p, h)
-        pages.append((p, None))
+        if g["slug"] not in ALIAS:
+            pages.append((p, g["date"]))
     write("guides/", guides_index(guides))
     pages.append(("guides/", None))
     for lang in LANGS:
         p, h = star_page(lang)
         write(p, h)
-        pages.append((p, None))
     for lang in LANGS:
         p, h = import_page(lang)
         write(p, h)
-        pages.append((p, None))
     for lang in ("ru", "en"):
         p, h = stats_page(lang, status)
         write(p, h)
@@ -616,11 +596,11 @@ def main():
         write(p, h)
         pages.append((p, None))
     t = LANGS["ru"]
-    nf = f"""<div class="wrap" style="padding:80px 0;display:grid;gap:16px;justify-items:start">
+    nf = f"""<div class="wrap plain">
 <h1>{E(t['notfound_title'])}</h1><p>{E(t['notfound_p'])}</p><p lang="en">{E(LANGS['en']['notfound_p'])}</p>
 <a class="btn btn-primary" href="/vpn-free-russia/">{E(t['notfound_btn'])}</a></div>"""
     (OUT / "404.html").write_text(page("ru", "404.html", t["notfound_title"], t["notfound_p"], nf, 0, noindex=True)
-                                  .replace('href="assets/', 'href="/vpn-free-russia/assets/').replace('src="assets/', 'src="/vpn-free-russia/assets/'),
+                                  .replace('href="assets/', 'href="/vpn-free-russia/assets/').replace('src="assets/', 'src="/vpn-free-russia/assets/').replace("url(assets/", "url(/vpn-free-russia/assets/").replace('href="./', 'href="/vpn-free-russia/').replace('href="guides/', 'href="/vpn-free-russia/guides/').replace('href="statistics/', 'href="/vpn-free-russia/statistics/').replace('href="methodology/', 'href="/vpn-free-russia/methodology/'),
                                   encoding="utf-8")
 
     urls = []
@@ -634,6 +614,7 @@ def main():
 
 
 VERSION = "local"
+CSS = ""
 STATUS = {}
 DATA_VERSION = "local"
 if __name__ == "__main__":

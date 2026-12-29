@@ -1,3 +1,4 @@
+<!-- page: title=Free VPN for macOS: subscription and setup | desc=Free VLESS subscription for Mac: clients, import by link and picking a working server. | short=macOS | date=2026-12-29 -->
 <!-- NAV:START -->
 <p align="center">
   <a href="../README.en.md"><img src="../assets/buttons/back-en.svg" alt="← Back to main page" height="44"></a>

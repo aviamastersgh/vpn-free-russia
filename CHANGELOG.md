@@ -9,6 +9,25 @@
 
 All notable changes to this project are documented here.
 
+## 2026-12-29 – site v2.1
+
+- The main button says what it does: “Add to Happ” instead of “Connect VPN”. The bottom bar only leads to the panel and says so.
+- The site no longer claims that an app is not installed: a page cannot know that. The hint suggests opening it by hand or installing it.
+- Outcomes of README buttons are counted apart from the main button.
+- Event names, schema 2: scrolling, copying, opening an app and a missing confirmation are separate events. One attempt gives at most one outcome.
+- A future or broken date of the list is never shown as fresh. The page says what the server check proves and what it does not.
+- README buttons keep `utm_*` and `ref` marks. Automatic opening works only on the import page.
+- Stricter build check, its own tests and browser tests in a separate workflow.
+
+## 2026-12-29 – site v2
+
+- Fixed: the main “Copy link” button did nothing, and presses were counted as copies.
+- Fixed: dead download links. Happ left Google Play, most iPhone clients left the Russian App Store. The site now offers what can really be installed.
+- New first screen: the device is detected, one button opens the app and adds the subscription.
+- Russian guides for Happ, v2rayNG, Karing, Hiddify, v2rayN, Android, iPhone, Windows, macOS and “VPN not working”.
+- The list age is shown as it is instead of “every 2 hours”.
+- `scripts/check_site.py` stops a broken build before deploy.
+
 ## 2026-12-21 – growth v1
 
 - Single updater in GitHub Actions every 2 hours with direct Pages deploy; the site no longer freezes after bot commits.
