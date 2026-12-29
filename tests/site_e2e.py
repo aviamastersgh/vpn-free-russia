@@ -124,6 +124,8 @@ def main(shots=None):
         ok("README, Android: first app, next step, source kept", t.startswith("intent://add/https://raw") and "step%3D1" in t and "utm_source%3Dthreads" in t and "evil" not in t and "utm_medium" not in t, t)
         t = imp("?auto=1&step=3&list=all", "android").evaluate('window.__autoTarget||""')
         ok("README, Android: the last step ends the chain", "v2rayng" in t and "auto%3Ddone" in t and "all_configs" in t, t)
+        g = imp("?auto=1&list=ru", "ios", init="window.__stay=1;"); g.wait_for_timeout(2600)
+        ok("README, iPhone: outcomes are marked as automatic", [x for x in ev(g) if "deep_link" in x or "switch" in x] in (["ev2-deep_link_timeout-happ.auto"], ["ev2-possible_app_switch-happ.auto"]) and "ev2-auto_import_attempt-happ" in ev(g), ev(g))
         for q in ("?auto=1&step=99", "?auto=1&step=-1", "?auto=1&step=abc", "?auto=done&ref=x", "?auto=1&step=1e3"):
             g = imp(q, "android")
             ok(f"bad step {q}: manual mode", not g.evaluate('window.__autoTarget||""') and g.is_visible("#auto-status") and not g.errors and "auto" not in g.evaluate("location.search"), g.errors)

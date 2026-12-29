@@ -183,7 +183,7 @@
         location.replace(window.__autoTarget);
       } else if (isIos) {
         const app = T.autoChain.ios[0];
-        st.hidden = false; st.textContent = st.dataset.trying; track("auto_import_attempt", app); watchOpen(app, () => done(app));
+        st.hidden = false; st.textContent = st.dataset.trying; track("auto_import_attempt", app); watchOpen(`${app}.auto`, () => done(`${app}.auto`)); /* outcomes of the README button are kept apart from the main button */
         window.__autoTarget = deep(app, url); location.href = window.__autoTarget;
       }
     }
