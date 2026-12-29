@@ -124,8 +124,8 @@ def page(lang, path, title, desc, body, depth, *, alternates=None, jsonld=None, 
     langs = "".join(
         f'<a href="{up + ((alternates or {}).get(c) or lang_prefix(c)) or "./"}" lang="{c}"{" aria-current=\"true\"" if c == lang else ""}>{E(LANGS[c]["name"])}</a>' for c in LANGS)
     stars = STATUS.get("repo", {}).get("stars")
-    gh = f'<a class="gh-pill" href="{GH}" rel="noopener" data-ev="github-header" aria-label="GitHub{f", {fmt_num(stars, lang)}" if stars else ""}">{ICON["github"]}{f"<span>{fmt_num(stars, lang)}</span>" if stars else ""}</a>'
-    bot = f'<a class="btn btn-dark btn-sm" href="{PARTNER}" rel="noopener sponsored" data-ev="trial-header">{ICON["tg"]}{E(u["bot_top"])}</a>' if lang == "ru" else ""
+    gh = f'<a class="gh-pill" href="{GH}" rel="noopener" data-ev="github_outbound-header" aria-label="GitHub{f", {fmt_num(stars, lang)}" if stars else ""}">{ICON["github"]}{f"<span>{fmt_num(stars, lang)}</span>" if stars else ""}</a>'
+    bot = f'<a class="btn btn-dark btn-sm" href="{PARTNER}" rel="noopener sponsored" data-ev="bot_outbound-header">{ICON["tg"]}{E(u["bot_top"])}</a>' if lang == "ru" else ""
     site_js = {
         "lang": lang, "copied": t["copied"], "copiedShort": t["copied_short"], "copyShort": t["copy_short"], "copyIcon": ICON["copy"], "checkIcon": ICON["check"], "found": t["found"], "prev": t["prev"], "next": t["next"], "protoAll": t["proto_all"],
         "empty": t["empty"], "loading": t["loading"], "loadError": t["load_error"], "base": up, "version": DATA_VERSION, "counter": counter(),
@@ -135,7 +135,7 @@ def page(lang, path, title, desc, body, depth, *, alternates=None, jsonld=None, 
     fonts = ("onest-cyrillic-400-normal", "onest-cyrillic-800-normal") if lang == "ru" else ("vazirmatn-arabic-400-normal",) if t["dir"] == "rtl" else ("onest-latin-400-normal", "onest-latin-800-normal")
     preload = "".join(f'<link rel="preload" href="{up}assets/fonts/{f}.woff2" as="font" type="font/woff2" crossorigin>\n' for f in fonts)
     css = CSS.replace("url(fonts/", f"url({up}assets/fonts/")
-    bar = f"""<div class="bar-cta" id="bar-cta" hidden><a class="btn btn-primary" href="#connect" data-connect data-ev="connect-sticky">{ICON['power']}<span>{E(u['connect'])}</span></a>
+    bar = f"""<div class="bar-cta" id="bar-cta" hidden><a class="btn btn-primary" href="#connect" data-connect data-ev="cta_scroll-bar">{ICON['link']}<span>{E(u['bar'])}</span></a>
 <button class="btn btn-ghost btn-square" type="button" data-copy-from="#sub-url" data-ev-copy="sticky" aria-label="{E(u['copy'])}">{ICON['copy']}</button></div>""" if sticky else ""
     return f"""<!doctype html>
 <html lang="{lang}" dir="{t['dir']}">
@@ -177,14 +177,14 @@ def page(lang, path, title, desc, body, depth, *, alternates=None, jsonld=None, 
 <hr>
 <button class="row" id="theme-toggle" type="button" role="switch" aria-checked="false"><span>{ICON['moon']}{E(t['menu_theme'])}</span><span class="switch" aria-hidden="true"></span></button>
 <div class="sheet-bottom">
-<a class="btn btn-ghost btn-block" href="{STAR_URL}" rel="noopener" data-ev="star-menu">{ICON['star']}{E(t['star_btn'])}</a>
+<a class="btn btn-ghost btn-block" href="{STAR_URL}" rel="noopener" data-ev="star_intent-menu">{ICON['star']}{E(t['star_btn'])}</a>
 </div></div></div>
 <main id="main">
 {body}
 </main>
 <footer><div class="wrap">
 <p>{E(t['footer'])}</p>
-<nav><a href="{up}{lang_prefix('ru' if lang == 'ru' else 'en')}statistics/">{E(t['stats_link'])}</a><a href="{up}{lang_prefix('ru' if lang == 'ru' else 'en')}methodology/">{E(t['method_link'])}</a><a href="{up}guides/">{E(t['guides_h'])}</a><a href="{GH}" rel="noopener" data-ev="github-footer">GitHub</a></nav>
+<nav><a href="{up}{lang_prefix('ru' if lang == 'ru' else 'en')}statistics/">{E(t['stats_link'])}</a><a href="{up}{lang_prefix('ru' if lang == 'ru' else 'en')}methodology/">{E(t['method_link'])}</a><a href="{up}guides/">{E(t['guides_h'])}</a><a href="{GH}" rel="noopener" data-ev="github_outbound-footer">GitHub</a></nav>
 </div></footer>
 {bar}
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -221,8 +221,8 @@ def panel(lang, place, up=""):
         others = "".join(f'<a class="app" href="{E(deep(a) or g)}" data-pick="{a}" data-get="{E(g)}" data-note="{E(u["notes"][n])}">{tile(a, up)}<span>{a}</span></a>' for a, g, n in apps[dev])
         groups += f"""<div class="dev" data-dev="{dev}"{'' if i == 0 else ' hidden'}>
 <div class="app-main">{tile(app, up)}<div><b data-name>{app}</b><small data-note>{E(u['notes'][note])}</small></div>
-<a class="btn btn-ghost btn-sm" data-get-link href="{E(get)}" rel="noopener" data-ev="get-{app.lower()}">{ICON['download']}{E(u['get'])}</a></div>
-<a class="btn btn-primary btn-xl" data-main href="{E(deep(app))}" data-app="{app}" data-ev="connect-{app.lower()}">{ICON['power']}<span>{E(u['connect'])}</span></a>
+<a class="btn btn-ghost btn-sm" data-get-link href="{E(get)}" rel="noopener" data-ev="download_click-{app.lower()}">{ICON['download']}{E(u['get'])}</a></div>
+<a class="btn btn-primary btn-xl" data-main href="{E(deep(app))}" data-app="{app}">{ICON['link']}<span>{E(u['connect'].format(app=app))}</span></a>
 <p class="hint" data-hint>{E(u['connect_p'].format(app=app))}</p>
 <div class="miss" data-miss hidden>{ICON['alert']}<div><b data-miss-h>{E(u['miss'].format(app=app))}</b><p>{E(u['miss_p'])}</p></div></div>
 <div class="others"><span>{E(u['other'])}</span><div class="apps">{others}</div></div></div>"""
@@ -254,7 +254,7 @@ def landing(lang, status, guides):
     date, time = fmt_dt(iso, lang)
     stars = status.get("repo", {}).get("stars")
     up = "" if lang == "ru" else "../"
-    protos = {"vless": "VLESS", "ss": "Shadowsocks", "vmess": "VMess", "trojan": "Trojan", "hysteria2": "Hysteria2"}
+    protos = {"vless": "VLESS", "ss": "Shadowsocks", "vmess": "VMess", "trojan": "Trojan", "hysteria2": "Hysteria2", "tuic": "TUIC", "wireguard": "WireGuard", "socks": "SOCKS"}
     pool = [(protos.get(k, k), n) for k, n in status["protocols"]["all"].items() if n]
     total = sum(n for _, n in pool) or 1
     strip = "".join(f'<i style="flex:{max(n / total, .02):.3f}"></i>' for _, n in pool)
@@ -263,7 +263,7 @@ def landing(lang, status, guides):
     fixes = "".join(f'<li><span class="ico">{ICON[i]}</span><div><h3>{E(h)}</h3><p>{E(p)}</p></div></li>' for i, h, p in u["fix"])
     more = up + ("guides/ru/ne-rabotaet/" if lang == "ru" else "guides/troubleshooting/")
     offer = lambda place: f"""<div class="offer"><span class="ico">{ICON['tg']}</span><div><p class="h3">{E(u['bot_h'])}</p><p>{E(u['bot_p'])}</p></div>
-<a class="btn btn-dark" href="{PARTNER}" rel="noopener sponsored" data-ev="trial-{place}">{E(t['trial_btn'])}</a><small>{E(u['bot_ad'])}</small></div>""" if lang == "ru" else ""
+<a class="btn btn-dark" href="{PARTNER}" rel="noopener sponsored" data-ev="bot_outbound-{place}">{E(t['trial_btn'])}</a><small>{E(u['bot_ad'])}</small></div>""" if lang == "ru" else ""
     glang = "ru" if lang == "ru" else "en"
     cards = "".join(f'<a class="guide" href="{up}{x["path"]}"><span class="ico">{ICON[x["icon"]]}</span><span>{E(x["short"])}</span></a>' for x in guides if x["lang"] == glang and x["top"])
     guide_block = f"""<section id="guides"><div class="wrap"><div class="sec-head"><h2>{E(u['guides_h'])}</h2><a class="more-link" href="{up}guides/">{E(t['guides_more'])}{ICON['chev']}</a></div>
@@ -275,7 +275,7 @@ def landing(lang, status, guides):
 <h1>{E(t['h1'])}</h1>
 <p class="lead">{E(t['lead'])}</p>
 <p class="live" id="live" data-iso="{iso}"><span class="dot"></span><time datetime="{iso}">{E(u['updated'])} {date}, {time}</time></p>
-<div class="pool"><p><b>{fmt_num(c['all'], lang)}</b> {E(plural(c['all'], u['pool']))}</p><div class="strip" aria-hidden="true">{strip}</div><ul>{legend}</ul></div>
+<div class="pool"><p><b>{fmt_num(c['all'], lang)}</b> {E(plural(c['all'], u['pool']))}</p><div class="strip" aria-hidden="true">{strip}</div><ul>{legend}</ul><p class="probe">{E(u['probe'])}</p></div>
 </div>
 {panel(lang, 'hero', up)}
 </div></div>
@@ -290,7 +290,7 @@ def landing(lang, status, guides):
 <section id="servers"><div class="wrap">
 <div class="sec-head"><div><h2>{E(u['servers_h'])}</h2><p>{E(u['servers_p'])}</p></div></div>
 <div class="servers" id="servers-box">
-<div class="servers-start"><button class="btn btn-ghost" id="servers-load" type="button" data-ev="servers-open">{ICON['server']}{E(t['servers_btn'])}</button></div>
+<div class="servers-start"><button class="btn btn-ghost" id="servers-load" type="button" data-ev="servers_open">{ICON['server']}{E(t['servers_btn'])}</button></div>
 <div class="servers-body" hidden>
 <div class="servers-tools"><div class="seg" id="servers-seg" role="tablist">{list_tabs}</div>
 <label class="search"><span class="sr">{E(t['search'])}</span>{ICON['search']}<input type="search" placeholder="{E(t['search'])}" autocomplete="off"></label></div>
@@ -303,7 +303,7 @@ def landing(lang, status, guides):
 <section id="faq"><div class="wrap narrow"><h2>{E(t['faq_h'])}</h2><div class="faq">{faq}</div></div></section>
 
 <section class="last"><div class="wrap"><div class="star">{ICON['star']}<div><h2>{E(t['star_h'])}</h2><p>{E(t['star_p'])}</p></div>
-<a class="btn btn-ghost" href="{STAR_URL}" rel="noopener" data-ev="star">{ICON['github']}{E(t['star_btn'])}</a></div></div></section>
+<a class="btn btn-ghost" href="{STAR_URL}" rel="noopener" data-ev="star_intent-landing">{ICON['github']}{E(t['star_btn'])}</a></div></div></section>
 """
     jsonld = {"@context": "https://schema.org", "@type": "WebSite", "name": "vpn-free-russia", "url": SITE + lang_prefix(lang), "inLanguage": lang, "description": t["description"]}
     return body, jsonld
@@ -343,7 +343,7 @@ def star_page(lang):
 <div class="card gh-demo" aria-hidden="true"><span class="gh-repo">aviamastersgh / <b>vpn-free-russia</b></span>
 <span class="gh-btns"><span class="gh-btn">Fork</span><span class="gh-btn gh-star">{ICON['star']} Star{count}</span></span></div>
 <ol class="steps">{steps}</ol>
-<a class="btn btn-primary btn-lg" href="{STAR_URL}" rel="noopener" data-ev="star-open">{ICON['github']}{E(st['btn'])}</a>
+<a class="btn btn-primary btn-lg" href="{STAR_URL}" rel="noopener" data-ev="star_intent-guide">{ICON['github']}{E(st['btn'])}</a>
 <p class="note" style="margin-top:16px">{E(st['why'])}</p>
 </div>"""
     return path, page(lang, path, f"{st['title']} – vpn-free-russia", st["desc"], body, path.count("/"), noindex=True,
@@ -428,7 +428,7 @@ def guide_page(g, guides):
     home = up + lang_prefix(g["lang"])
     same = [x for x in guides if x["lang"] == g["lang"] and x is not g and x["top"]][:6]
     related = "".join(f'<a class="guide" href="{up}{x["path"]}"><span class="ico">{ICON[x["icon"]]}</span><span>{E(x["short"])}</span></a>' for x in same)
-    bot = f"""<div class="side"><h3>{E(u["bot_h"])}</h3><p>{E(u["bot_p"])}</p><a class="btn btn-dark btn-block" href="{PARTNER}" rel="noopener sponsored" data-ev="trial-guide">{ICON["tg"]}{E(t["trial_btn"])}</a><small>{E(u["bot_ad"])}</small></div>""" if g["lang"] == "ru" else ""
+    bot = f"""<div class="side"><h3>{E(u["bot_h"])}</h3><p>{E(u["bot_p"])}</p><a class="btn btn-dark btn-block" href="{PARTNER}" rel="noopener sponsored" data-ev="bot_outbound-guide">{ICON["tg"]}{E(t["trial_btn"])}</a><small>{E(u["bot_ad"])}</small></div>""" if g["lang"] == "ru" else ""
     app = next((a for a in APPS if a.lower() == g["slug"]), "")
     body = f"""<div class="wrap">
 <nav class="crumbs" aria-label="breadcrumbs"><a href="{home or './'}">{E(t['crumbs_home'])}</a><span>/</span><a href="{up}guides/">{E(t['guides_h'])}</a><span>/</span><span>{E(g['short'])}</span></nav>

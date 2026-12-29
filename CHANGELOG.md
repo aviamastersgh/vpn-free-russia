@@ -9,6 +9,15 @@
 
 All notable changes to this project are documented here.
 
+## 2026-12-29 – site v2.1
+
+- The main button says what it does: “Add to Happ” instead of “Connect VPN”. The bottom bar only leads to the panel and says so.
+- The site no longer claims that an app is not installed: a page cannot know that. The hint suggests opening it by hand or installing it.
+- Event names, schema 2: scrolling, copying, opening an app and a missing confirmation are separate events. One attempt gives at most one outcome.
+- A future or broken date of the list is never shown as fresh. The page says what the server check proves and what it does not.
+- README buttons keep `utm_*` and `ref` marks. Automatic opening works only on the import page.
+- Stricter build check, its own tests and browser tests in a separate workflow.
+
 ## 2026-12-29 – site v2
 
 - Fixed: the main “Copy link” button did nothing, and presses were counted as copies.

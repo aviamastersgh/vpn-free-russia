@@ -241,7 +241,14 @@ _IMPORT_BTN = {'ru': 'Добавить в приложение', 'en': 'Add to a
 for _k, _v in _IMPORT_BTN.items():
     LANGS[_k]['import_btn'] = _v
 
-_AUTO = {'ru': ('Ищем установленный клиент…', 'Установленный клиент не найден. Выберите приложение ниже или скачайте его.'), 'en': ('Looking for an installed client…', 'No installed client found. Pick an app below or download one.'), 'zh': ('正在查找已安装的客户端…', '未找到已安装的客户端。请在下方选择或下载。'), 'fa': ('در حال جستجوی کلاینت نصب\u200cشده…', 'کلاینت نصب\u200cشده\u200cای پیدا نشد. یکی را از پایین انتخاب یا دانلود کنید.'), 'tr': ('Yüklü istemci aranıyor…', 'Yüklü istemci bulunamadı. Aşağıdan bir uygulama seç veya indir.'), 'ar': ('جارٍ البحث عن عميل مثبّت…', 'لم يُعثر على عميل مثبّت. اختر تطبيقاً أدناه أو نزّله.')}
+_AUTO = {
+    "ru": ("Пробуем открыть приложение…", "Не удалось подтвердить, что приложение открылось. Откройте его вручную или выберите другое ниже."),
+    "en": ("Trying to open an app…", "Could not confirm that an app opened. Open it yourself or pick another one below."),
+    "zh": ("正在尝试打开应用…", "无法确认应用是否已打开。请手动打开，或在下方选择其他应用。"),
+    "fa": ("در حال تلاش برای باز کردن برنامه…", "باز شدن برنامه تأیید نشد. خودتان آن را باز کنید یا برنامه دیگری را از پایین انتخاب کنید."),
+    "tr": ("Uygulama açılmaya çalışılıyor…", "Uygulamanın açıldığı doğrulanamadı. Kendiniz açın veya aşağıdan başka birini seçin."),
+    "ar": ("نحاول فتح التطبيق…", "تعذّر التأكد من فتح التطبيق. افتحه بنفسك أو اختر تطبيقاً آخر أدناه."),
+}
 for _k, (_a, _b) in _AUTO.items():
     IMPORT_TEXT[_k]['trying'] = _a
     IMPORT_TEXT[_k]['notfound'] = _b

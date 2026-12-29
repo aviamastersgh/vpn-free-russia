@@ -14,18 +14,37 @@ Verification files (for example `google1234abcd.html`) can be put into `site/ver
 
 Weekly: fill `weekly-report.csv` from GitHub Insights → Traffic (keeps only 14 days) and the counter, and `ai-mentions.md`.
 
-## Events
+## Events, schema 2
 
-GoatCounter receives event names only: no links, keys or clipboard contents. Every name starts with `ev-`.
+GoatCounter receives event names only: no links, keys, clipboard contents or visitor IDs. A name is `ev2-<action>-<detail>`; the detail is a button, an app, a device or a list. `scripts/check_site.py` rejects unknown names.
 
-| Event | Meaning | What it does not mean |
+| Action | Meaning | What it does not mean |
 |---|---|---|
-| `copy-try-*`, `copy-ok-*`, `copy-fail-*` | copy button pressed; the link really reached the clipboard; the browser refused | that the VPN works |
-| `connect-<app>` | visitor pressed the main button for this app | that the app opened or connected |
-| `app-missing` | nothing opened within about two seconds, the hint was shown | proof that the app is absent |
-| `get-<app>` | went to the download page | an installation |
-| `trial-*` | went to the partner bot | a bot start or a payment |
-| `star*`, `github-*` | went to GitHub | a real star |
-| `servers-open`, `connect-sticky`, `connect-manual` | opened the catalogue; pressed the bottom bar; copies for an app without one-tap import | |
+| `cta_scroll` | the bottom bar brought the visitor back to the panel | an attempt to connect |
+| `device_select`, `client_select`, `list_select` | the visitor changed the choice (choices made by the page are not counted) | |
+| `copy_attempt`, `copy_success`, `copy_failure` | copy button pressed; the link reached the clipboard; the browser refused | that the VPN works |
+| `manual_copy_instruction` | the link was shown and selected for copying by hand | that it was copied |
+| `deep_link_attempt` | the main button was pressed for this app | that the app opened |
+| `auto_import_attempt` | a README button (`?auto=1`) tried this app | that the app opened |
+| `possible_app_switch` | the browser went to the background within about two seconds | proof that the app opened |
+| `deep_link_timeout` | nothing of the kind happened | proof that the app is absent |
+| `fallback_shown` | the hint to open or install the app was shown | |
+| `download_click` | went to the download page | an installation |
+| `bot_outbound` | went to the partner bot | a bot start or a payment |
+| `github_outbound`, `star_intent` | went to GitHub; went there to star | a real star |
+| `servers_open` | opened the catalogue | |
 
-Until 29 December 2026 the main copy button did not work and `copy-subscription` counted presses, not copies. Do not compare it with `copy-ok-hero`.
+One attempt gives at most one outcome. One person can press several times, so counts per 100 views are not shares of people and may exceed 100. Blocked or slow counters lose events; nothing on the page waits for them.
+
+Schema 1 (`ev-…`, until this release) mixed things: `connect-*` covered scrolling, copying and opening, `app-missing` was a guess, and before 29 December 2026 `copy-subscription` counted presses of a broken button. Do not add these to schema 2.
+
+## Tests
+
+```
+python3 scripts/build_site.py && python3 scripts/check_site.py
+python3 -m unittest tests/test_check_site.py
+python3 tests/site_e2e.py
+python3 scripts/check_site.py --external
+```
+
+The last one opens every download link and is not part of the deploy. Real phones are checked by hand: press the main button with and without the app installed on Android and iPhone, in the usual browser and inside Telegram.
