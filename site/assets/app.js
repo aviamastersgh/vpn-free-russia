@@ -158,7 +158,24 @@
       const d = m.closest(".dev"), app = m.dataset.app;
       track("deep_link_attempt", app); watchOpen(app, () => offerInstall(d, app));
     });
-    const offerInstall = (d, app) => { $("[data-miss]", d).hidden = false; $("[data-get-link]", d).classList.add("attention"); track("fallback_shown", app); };
+    /* No answer from the app: a window with its download page. It opens by itself but never downloads by itself, because silence is not proof that the app is absent */
+    const win = $("#install");
+    const showInstall = (d) => {
+      const app = $("[data-main]", d).dataset.app, get = $("[data-install-get]", win), pickEl = $(`[data-pick="${app}"]`, d);
+      if (!win.showModal || win.open) return;
+      $(".tile", win).replaceWith($(".tile", pickEl).cloneNode(true));
+      $("h2", win).textContent = U.inst.replace("{app}", app); $("span", get).textContent = U.inst_get.replace("{app}", app); $("[data-install-note]", win).textContent = pickEl.dataset.note;
+      get.href = pickEl.dataset.get; get.dataset.ev = `download_click-${app.toLowerCase()}`;
+      $("[data-install-retry]", win).hidden = !deep(app, subUrl.textContent.trim());
+      win.showModal();
+    };
+    win.addEventListener("click", (e) => {
+      if (e.target === win || e.target.closest("[data-close]")) win.close();
+      else if (e.target.closest("[data-install-retry]")) { win.close(); $("[data-main]", current()).click(); }
+    });
+    /* the visitor agreed to open the app a little later than we waited */
+    document.addEventListener("visibilitychange", () => { if (document.hidden && win.open) win.close(); });
+    const offerInstall = (d, app) => { $("[data-miss]", d).hidden = false; $("[data-get-link]", d).classList.add("attention"); track("fallback_shown", app); showInstall(d); };
     /* the bar at the bottom only brings the visitor back to the panel */
     const bar = $("#bar-cta");
     $("[data-connect]", bar || document)?.addEventListener("click", (e) => { e.preventDefault(); panel.scrollIntoView({ block: "start", behavior: "instant" }); const m = $("[data-main]", current()); m.focus({ preventScroll: true }); });
@@ -172,7 +189,7 @@
     const source = new URLSearchParams([...q].filter(([k, v]) => /^(utm_(source|medium|campaign|content|term)|ref)$/.test(k) && /^[\w.~-]{1,60}$/.test(v)));
     if (st && T.autoChain && ["1", "done"].includes(q.get("auto"))) {
       const url = T.lists[listQ], from = source.toString(), tail = from && `&${from}`;
-      const done = (app) => { st.hidden = false; st.textContent = st.dataset.notfound; history.replaceState(null, "", location.pathname + (from && `?${from}`)); $("[data-get-link]", current()).classList.add("attention"); track("fallback_shown", app || "auto"); };
+      const done = (app) => { st.hidden = false; st.textContent = st.dataset.notfound; history.replaceState(null, "", location.pathname + (from && `?${from}`)); $("[data-get-link]", current()).classList.add("attention"); track("fallback_shown", app || "auto"); showInstall(current()); };
       const step = /^\d{1,2}$/.test(q.get("step") || "0") ? Number(q.get("step") || 0) : 99, chain = T.autoChain.android;
       if (q.get("auto") === "done" || (isAndroid && step >= chain.length)) done();
       else if (isAndroid) {
