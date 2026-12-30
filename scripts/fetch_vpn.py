@@ -174,9 +174,19 @@ def check_config(config):
         return False
 
 
-RU_CIDR_SOURCE = (
+IGARECK = (
     "https://raw.githubusercontent.com/"
-    "igareck/vpn-configs-for-russia/main/WHITE-CIDR-RU-all.txt"
+    "igareck/vpn-configs-for-russia/main/"
+)
+
+# Серверы под белые списки операторов: всегда в начале списка.
+RU_WHITE_SOURCE = IGARECK + "WHITE-CIDR-RU-all.txt"
+
+# Обычные серверы, собранные под сети РФ: домашний интернет и
+# мобильный без белых списков. Идут следом.
+RU_PLAIN_SOURCES = (
+    IGARECK + "BLACK_VLESS_RUS_mobile.txt",
+    IGARECK + "BLACK_VLESS_RUS.txt",
 )
 
 
@@ -218,25 +228,57 @@ def clean_config_file(path):
     p.write_text(text, encoding="utf-8", newline="\n")
 
 
+def merge_ru(white, plain):
+    """Сначала белые списки, потом обычные. Один и тот же конфиг с другим именем – дубль."""
+    seen, result = set(), []
+
+    for config in [*white, *plain]:
+        key = config.split("#", 1)[0]
+
+        if key not in seen:
+            seen.add(key)
+            result.append(config)
+
+    return result
+
+
+def only_reachable(configs):
+    """Убирает серверы, до которых не дошло TCP-соединение. Если не ответил никто, виновата сеть – оставляем всё."""
+    with ThreadPoolExecutor(max_workers=MAX_WORKERS) as pool:
+        alive = [c for c, ok in zip(configs, pool.map(check_config, configs)) if ok]
+
+    return alive or configs
+
+
+def previous_ru(path="ru_configs.txt"):
+    try:
+        return extract_configs(Path(path).read_text(encoding="utf-8", errors="replace"))
+    except OSError:
+        return []
+
+
 def save_ru_configs():
-    print(f"\n[FETCH] {RU_CIDR_SOURCE}")
+    white = extract_configs(fetch_url(RU_WHITE_SOURCE))
 
-    text = fetch_url(RU_CIDR_SOURCE)
+    plain = []
+    for url in RU_PLAIN_SOURCES:
+        plain += extract_configs(fetch_url(url))
 
-    lines = [
-        line.strip()
-        for line in text.splitlines()
-        if line.strip() and not line.strip().startswith("#")
-    ]
+    lines = merge_ru(white, only_reachable(plain) if plain else [])
+
+    if not lines:
+        # Источник не ответил: прошлый список лучше пустого.
+        lines = previous_ru()
+        print("[WARN] Источники RU не ответили, оставляем прошлый список")
 
     ts = datetime.now(timezone.utc).strftime(
         "%Y-%m-%d %H:%M UTC"
     )
 
     header = (
-        "# RU CIDR Configs | NosokVPNBot\n"
+        "# RU Configs | NosokVPNBot\n"
         f"# Обновлено: {ts}\n"
-        f"# Строк: {len(lines)}\n"
+        f"# Строк: {len(lines)}, из них под белые списки (в начале): {len(white)}\n"
         "# Telegram: https://t.me/"
         "NosokVPNBot?start=partner_p1_UAkMu8Tkt2ADfJufdfA\n"
         "#\n"
@@ -252,7 +294,7 @@ def save_ru_configs():
         file.write("\n")
 
     print(
-        f"[SAVE] ru_configs.txt — {len(lines)} строк"
+        f"[SAVE] ru_configs.txt — {len(lines)}, белые списки: {len(white)}"
     )
 
     return len(lines)
@@ -292,7 +334,7 @@ def update_readme(
             "</picture></a></p>\n"
             "<p><picture>"
             f'<source media="(prefers-color-scheme: dark)" srcset="{b}/stats-ru-dark.svg?v={v}">'
-            f'<img src="{b}/stats-ru-light.svg?v={v}" alt="Конфигов: {all_count} · TCP-проверку прошли: {ver_count} · для белых списков РФ: {ru_count} · обновляется автоматически" height="62">'
+            f'<img src="{b}/stats-ru-light.svg?v={v}" alt="Конфигов: {all_count} · TCP-проверку прошли: {ver_count} · основной список (RU): {ru_count} · обновляется автоматически" height="62">'
             "</picture></p>\n"
             "<!-- STATS_END -->"
         )
