@@ -1,26 +1,26 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-30T09:02:19Z",
-  "last_successful_check_at": "2026-12-30T09:02:19Z",
-  "dataset_version": "852c7c3b8e1e",
+  "generated_at": "2026-12-30T12:02:19Z",
+  "last_successful_check_at": "2026-12-30T12:02:19Z",
+  "dataset_version": "1c3bd85b460e",
   "counts": {
-    "all": 9454,
+    "all": 9306,
     "tcp_reachable": 500,
-    "ru": 57
+    "ru": 15
   },
   "protocols": {
     "all": {
-      "vless": 5440,
-      "ss": 2586,
-      "vmess": 1076,
-      "trojan": 236,
+      "vless": 5305,
+      "ss": 2584,
+      "vmess": 1073,
+      "trojan": 228,
       "hysteria2": 116
     },
     "tcp_reachable": {
-      "vless": 275,
-      "ss": 144,
-      "vmess": 67,
-      "trojan": 14
+      "vless": 290,
+      "ss": 139,
+      "vmess": 64,
+      "trojan": 7
     }
   },
   "method": {
@@ -34,7 +34,7 @@
     "ru": "ru_configs.txt"
   },
   "repo": {
-    "stars": 120,
+    "stars": 121,
     "forks": 38
   }
 }
