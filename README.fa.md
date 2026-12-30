@@ -14,6 +14,8 @@
 
 <div align="center">
 
+<p><picture><source media="(prefers-color-scheme: dark)" srcset="assets/logo/logo-dark.svg"><img src="assets/logo/logo.svg" alt="vpn-free-russia" height="56"></picture></p>
+
 # 🇮🇷 کانفیگ رایگان V2Ray برای ایران — فیلترشکن VLESS Reality، Hysteria2، Trojan
 
 **سابسکریپشن رایگان و عمومی V2Ray / Xray: VLESS Reality، Hysteria2، Trojan، VMess، Shadowsocks و TUIC — از منابع عمومی جمع‌آوری، حذف تکراری و تقریباً هر ۲ ساعت با TCP بررسی می‌شود.**
@@ -59,6 +61,26 @@ https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/all_configs
 | `ru_configs.txt` | لیست اصلی. سرورهای روی رنج IP روسیه، انتخاب‌شده برای شبکه‌های دارای لیست سفید | [raw](https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/ru_configs.txt) |
 | `all_configs.txt` | قدم دوم: کل مجموعه بدون تکرار (حدود ۱۱٬۰۰۰)، سرورهای روسیه در ابتدا | [raw](https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/all_configs.txt) |
 | `verified_configs.txt` | فقط سرورهایی که تست TCP را رد کرده‌اند (حداکثر ۵۰۰) | [raw](https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/verified_configs.txt) |
+
+داخل برنامه VPN اسکن کنید («+» و سپس اسکن QR). دوربین معمولی فقط متن نشان می‌دهد.
+
+<details>
+<summary>کد QR – <code>ru_configs.txt</code></summary>
+<br>
+<img src="site/assets/qr/ru.svg" width="200" alt="کد QR – ru_configs.txt">
+</details>
+
+<details>
+<summary>کد QR – <code>all_configs.txt</code></summary>
+<br>
+<img src="site/assets/qr/all.svg" width="200" alt="کد QR – all_configs.txt">
+</details>
+
+<details>
+<summary>کد QR – <code>verified_configs.txt</code></summary>
+<br>
+<img src="site/assets/qr/verified.svg" width="200" alt="کد QR – verified_configs.txt">
+</details>
 
 ## 🪞 لینک‌های جایگزین (اگر raw.githubusercontent.com فیلتر است)
 

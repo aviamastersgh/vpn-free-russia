@@ -14,6 +14,8 @@
 
 <div align="center">
 
+<p><picture><source media="(prefers-color-scheme: dark)" srcset="assets/logo/logo-dark.svg"><img src="assets/logo/logo.svg" alt="vpn-free-russia" height="56"></picture></p>
+
 # 🇨🇳 免费 VPN 节点订阅 — VLESS Reality / Hysteria2 / Trojan · 翻墙机场替代
 
 **免费公共 V2Ray / Xray 订阅：VLESS Reality、Hysteria2、Trojan、VMess、Shadowsocks、TUIC。从公开来源收集、去重，约每 2 小时进行一次 TCP 检测。**
@@ -57,6 +59,26 @@ https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/all_configs
 | `ru_configs.txt` | 主列表。为白名单受限网络挑选的俄罗斯 IP 段节点 | [raw](https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/ru_configs.txt) |
 | `all_configs.txt` | 第二步：完整去重节点池（约 11000 个），俄罗斯节点在前 | [raw](https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/all_configs.txt) |
 | `verified_configs.txt` | 仅通过 TCP 检测的节点（最多 500 个） | [raw](https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/verified_configs.txt) |
+
+请在 VPN 应用内扫描（点击“+”，再选择扫描二维码）。普通相机只会显示文本。
+
+<details>
+<summary>二维码 – <code>ru_configs.txt</code></summary>
+<br>
+<img src="site/assets/qr/ru.svg" width="200" alt="二维码 – ru_configs.txt">
+</details>
+
+<details>
+<summary>二维码 – <code>all_configs.txt</code></summary>
+<br>
+<img src="site/assets/qr/all.svg" width="200" alt="二维码 – all_configs.txt">
+</details>
+
+<details>
+<summary>二维码 – <code>verified_configs.txt</code></summary>
+<br>
+<img src="site/assets/qr/verified.svg" width="200" alt="二维码 – verified_configs.txt">
+</details>
 
 ## 🪞 镜像（raw.githubusercontent.com 被墙时使用）
 

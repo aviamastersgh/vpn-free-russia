@@ -40,7 +40,7 @@ try:
 except (OSError, ValueError):
     CFG = {}
 
-LOGO = '<svg width="30" height="30" viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="8" fill="#2457F5"/><path d="M8 9l6 11 6-11" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+LOGO = (SRC / "assets" / "favicon.svg").read_text(encoding="utf-8").strip().replace("<svg ", '<svg width="32" height="32" aria-hidden="true" ', 1)
 
 MONTHS = {
     "ru": "января февраля марта апреля мая июня июля августа сентября октября ноября декабря".split(),
@@ -156,7 +156,7 @@ def page(lang, path, title, desc, body, depth, *, alternates=None, jsonld=None, 
 <meta property="og:locale" content="{lang}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#2457F5">
-{verify_meta() if path == lang_prefix(lang) else ''}<link rel="icon" href="{up}assets/favicon.svg" type="image/svg+xml">
+{verify_meta() if path == lang_prefix(lang) else ''}<link rel="icon" href="{up}assets/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="{up}assets/apple-touch-icon.png">
 {preload}<style>{css}</style>
 <script>try{{var t=localStorage.getItem("theme");document.documentElement.dataset.theme=t||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light")}}catch(e){{}}</script>
 {ld}</head>

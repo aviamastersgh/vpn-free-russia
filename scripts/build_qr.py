@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""QR codes of the subscription links and of the family page. The addresses never change, so the pictures are kept in the repository and the site build needs no extra package.
+"""QR codes of the subscription links, their mirrors and the family page. The addresses never change, so the pictures are kept in the repository and the site build needs no extra package.
 
     pip install segno && python3 scripts/build_qr.py
 """
@@ -10,6 +10,12 @@ import segno
 RAW = "https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/"
 SITE = "https://aviamastersgh.github.io/vpn-free-russia/"
 CODES = {"ru": RAW + "ru_configs.txt", "verified": RAW + "verified_configs.txt", "all": RAW + "all_configs.txt", "family": SITE + "roditelyam/"}
+# the README shows a code next to every mirror as well
+CDN = "https://cdn.jsdelivr.net/gh/aviamastersgh/vpn-free-russia@main/"
+HACK = "https://raw.githack.com/aviamastersgh/vpn-free-russia/main/"
+for _k in ("ru", "all", "verified"):
+    CODES[f"{_k}-jsdelivr"] = f"{CDN}{_k}_configs.txt"
+    CODES[f"{_k}-githack"] = f"{HACK}{_k}_configs.txt"
 OUT = Path(__file__).resolve().parents[1] / "site" / "assets" / "qr"
 
 if __name__ == "__main__":
