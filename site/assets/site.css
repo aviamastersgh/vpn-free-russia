@@ -333,3 +333,34 @@ footer nav a{color:var(--text);padding:6px 0}
 @media (max-width:350px){.logo{font-size:15px;gap:7px}.gh-pill{padding:0 9px}.app-main{gap:9px}.devs button span{font-size:11.5px}.btn-xl{font-size:18px}.app-main .btn{padding:6px 10px}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 .pool .probe{font-size:14px;margin-top:12px;max-width:46ch}
+
+/* QR codes: always dark on white, also in the dark theme */
+.qr-pic,.qr-in img{display:block;background:#fff;border-radius:14px;height:auto;max-width:100%}
+.prose .qr-pic{border:1px solid var(--line)}
+.qr-in{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center}
+.qr-in img{border:1px solid var(--line)}
+.qr-in .hint{margin:0}
+
+/* the page for parents */
+.fam{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:64px;padding-block:36px 64px;align-items:start}
+.fam h1{font-size:clamp(32px,5vw,50px);line-height:1.08}
+.fam .lead{font-size:20px;margin:12px 0 22px;max-width:36ch}
+.fam-seg button{min-height:52px;font-size:19px}
+.fam-seg{margin-bottom:22px;max-width:560px}
+.fam-js .fam-name{display:none}
+.fam-steps{list-style:none;counter-reset:s;display:grid;gap:24px;margin:0 0 28px;padding:0;max-width:560px}
+.fam-steps li{counter-increment:s;display:grid;grid-template-columns:48px minmax(0,1fr);column-gap:14px}
+.fam-steps li::before{content:counter(s);grid-row:span 3;font-size:40px;line-height:64px;font-weight:800;color:var(--blue-ink)}
+.fam-steps li>*{grid-column:2}
+.fam-steps b{color:var(--ink);font-size:24px;line-height:64px}
+.fam-steps p,.fam-help{font-size:19px;line-height:1.5;margin-top:8px}
+.fam-steps b+p{margin-top:0}
+.fam-steps .fam-miss{background:#FFF5E0;color:#5C3B00;border-radius:14px;padding:12px 14px}
+[data-theme=dark] .fam-miss{background:#33280F;color:#FFE1A6}
+.fam-help{max-width:560px;margin:0;padding-top:20px;border-top:1px solid var(--line)}
+.fam-send{display:grid;gap:14px;border-inline-start:1px solid var(--line);padding-inline-start:32px}
+.fam-send h2{font-size:22px}
+.fam-bot{display:grid;gap:8px;border-top:1px solid var(--line);padding-top:16px;margin-top:4px}
+.fam-bot small{color:var(--muted);font-size:13px}
+@media (max-width:900px){.fam{grid-template-columns:1fr;gap:36px;padding-block:22px 48px}.fam-send{border:0;border-top:1px solid var(--line);padding:28px 0 0;max-width:560px}}
+@media (max-width:480px){.fam h1{font-size:30px}.fam .lead{font-size:18px;margin:8px 0 16px}.fam-steps{gap:16px}.fam-seg{margin-bottom:16px}.fam-steps li{grid-template-columns:32px minmax(0,1fr);column-gap:8px}.fam-steps p,.fam-help{font-size:17px}.qr-in{gap:12px}.qr-in img{width:140px}}

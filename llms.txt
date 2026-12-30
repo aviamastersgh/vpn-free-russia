@@ -13,6 +13,9 @@
 
 - [Home (Russian)](https://aviamastersgh.github.io/vpn-free-russia/) · [English](https://aviamastersgh.github.io/vpn-free-russia/en/) · [中文](https://aviamastersgh.github.io/vpn-free-russia/zh/) · [فارسی](https://aviamastersgh.github.io/vpn-free-russia/fa/) · [Türkçe](https://aviamastersgh.github.io/vpn-free-russia/tr/) · [العربية](https://aviamastersgh.github.io/vpn-free-russia/ar/)
 - [Setup guides](https://aviamastersgh.github.io/vpn-free-russia/guides/): v2rayNG, Hiddify, Karing, NekoBox, Streisand, v2rayN, Android, iPhone, Windows, macOS
+- [Android TV](https://aviamastersgh.github.io/vpn-free-russia/guides/ru/android-tv/), [Apple TV](https://aviamastersgh.github.io/vpn-free-russia/guides/ru/apple-tv/), [Steam Deck](https://aviamastersgh.github.io/vpn-free-russia/guides/ru/steam-deck/), [Keenetic router](https://aviamastersgh.github.io/vpn-free-russia/guides/ru/keenetic/), [OpenWrt router](https://aviamastersgh.github.io/vpn-free-russia/guides/ru/openwrt/), [Linux](https://aviamastersgh.github.io/vpn-free-russia/guides/ru/linux/) (Russian)
+- [QR codes of the subscription](https://aviamastersgh.github.io/vpn-free-russia/guides/ru/vless-qr/), [sharing a VPN over Wi-Fi](https://aviamastersgh.github.io/vpn-free-russia/guides/ru/razdat-vpn/), [banking apps and VPN](https://aviamastersgh.github.io/vpn-free-russia/guides/ru/bank-i-prilozheniya/) (Russian)
+- [One-screen setup page for parents](https://aviamastersgh.github.io/vpn-free-russia/roditelyam/) (Russian)
 - [How configurations are checked](https://aviamastersgh.github.io/vpn-free-russia/en/methodology/)
 - [Statistics](https://aviamastersgh.github.io/vpn-free-russia/en/statistics/)
 

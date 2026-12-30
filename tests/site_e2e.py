@@ -89,6 +89,34 @@ def main(shots=None):
         g.click(".panel > [data-copy-from]"); g.wait_for_timeout(200)
         ok("clipboard refused: failure and manual help, no false success", ev(g) == ["ev2-copy_attempt-hero", "ev2-copy_failure-hero", "ev2-manual_copy_instruction-hero"], ev(g))
         ok("clipboard refused: the link is visible and selected", g.is_visible("#sub-url") and "ru_configs" in g.evaluate("getSelection().toString()"))
+        # QR code: a file of ours, follows the chosen list
+        g = tab(); g.goto(B); ok("QR: hidden until asked", not g.is_visible("#qr-img"))
+        g.click("#qr summary"); g.wait_for_timeout(200)
+        ok("QR: opens with the main list and is counted once", g.get_attribute("#qr-img", "src").endswith("qr/ru.svg") and g.evaluate("document.querySelector('#qr-img').naturalWidth") > 0 and ev(g) == ["ev2-qr_open-hero"], ev(g))
+        g.click("#more summary"); g.click("#sub-seg [data-key=verified]"); g.wait_for_timeout(200)
+        ok("QR: follows the chosen list", g.get_attribute("#qr-img", "src").endswith("qr/verified.svg") and not g.missing, g.missing)
+
+        # the page for parents
+        FAM = "[data-fam]:not([hidden])"
+        g = tab("android", 390, 844); g.goto(B + "roditelyam/")
+        ok("parents: Android gets Hiddify, one phone is shown", g.locator(FAM).count() == 1 and "Hiddify" in g.inner_text(FAM) and ev(g) == [], ev(g))
+        ok("parents: both big buttons fit the first screen", g.locator(f"{FAM} [data-fam-open]").bounding_box()["y"] + 64 <= 844, g.locator(f"{FAM} [data-fam-open]").bounding_box())
+        g.evaluate("document.querySelectorAll('[data-fam-open]').forEach(a=>a.addEventListener('click',e=>e.preventDefault()))")
+        g.click(f"{FAM} [data-fam-open]"); g.wait_for_timeout(2600)
+        ok("parents: no app – plain advice, one outcome", g.is_visible(f"{FAM} .fam-miss") and ev(g) == ["ev2-deep_link_attempt-hiddify.family", "ev2-deep_link_timeout-hiddify.family", "ev2-fallback_shown-hiddify.family"], ev(g))
+        g.click("#fam-seg [data-key=ios]"); ok("parents: switching to iPhone gives Karing", "Karing" in g.inner_text(FAM) and g.locator(FAM).count() == 1)
+        g = tab("ios", 390, 844, init="navigator.share=d=>{window.__shared=d.url;return Promise.resolve()};"); g.goto(B + "roditelyam/"); g.click("#fam-share")
+        ok("parents: iPhone gets Karing; the system share window gets this address", "Karing" in g.inner_text(FAM) and g.evaluate("window.__shared").endswith("/roditelyam/") and ev(g) == ["ev2-share-family"], ev(g))
+        g = tab(init="navigator.share=undefined;"); g.goto(B + "roditelyam/"); g.click("#fam-share"); g.wait_for_timeout(200)
+        ok("parents: without a share window the link is copied", clip(g).endswith("/roditelyam/") and "ev2-copy_success-family" in ev(g), ev(g))
+        g = tab(js=False); g.goto(B + "roditelyam/"); ok("parents: works without JavaScript", g.locator("[data-fam]:visible").count() == 2 and g.locator("[data-fam-open]:visible").count() == 2)
+        for w in (320, 390, 768, 1280):
+            for path in ("roditelyam/", "guides/ru/openwrt/", "guides/ru/vless-qr/", "guides/ru/linux/", "guides/"):
+                g = tab(w=w, h=844); g.goto(B + path)
+                ok(f"no sideways scrolling: {path} at {w}", g.evaluate("document.documentElement.scrollWidth") <= w, g.evaluate("document.documentElement.scrollWidth"))
+        g = tab(); g.goto(B + "guides/ru/openwrt/"); g.click(".prose .copy >> nth=1"); g.wait_for_timeout(150)
+        ok("commands are copied as written, with line breaks and quotes", clip(g).startswith("uci set netshift.free=section\nuci set") and clip(g).endswith("uci commit netshift") and "='proxy'" in clip(g), clip(g))
+
         heavy = []
         g = tab(); g.on("request", lambda r: heavy.append(r.url) if "/data/" in r.url else None); g.goto(B); g.wait_for_timeout(500)
         ok("the server list is not loaded until asked", not heavy, heavy)
