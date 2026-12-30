@@ -24,6 +24,6 @@ jobs:
       - run: pip install --quiet markdown==3.7 playwright==1.63.0
       - run: python3 scripts/build_site.py
       - run: python3 scripts/check_site.py
-      - run: python3 -m unittest tests/test_check_site.py tests/test_ru_list.py tests/test_articles.py
+      - run: python3 -m unittest tests/test_check_site.py tests/test_ru_list.py tests/test_articles.py tests/test_indexnow.py
       - run: python3 -m playwright install --with-deps chromium
       - run: python3 tests/site_e2e.py

@@ -8,7 +8,7 @@ All switches live in `site/config.json`. Empty value = off.
 | `bing_msvalidate` | meta tag for Bing Webmaster Tools | Bing Webmaster → Add site → HTML meta tag (or import from Search Console) |
 | `yandex_verification` | meta tag for Yandex Webmaster | Yandex Webmaster → Add site → Meta tag |
 | `goatcounter` | cookie-free visit counter and click events (copy, trial, star) | goatcounter.com → sign up → site code (e.g. `vpnfree`) |
-| `indexnow_key` | IndexNow submission after each deploy (once a day on schedule) | any 32-char hex string, e.g. `openssl rand -hex 16` |
+| `indexnow_key` | Sends new and changed pages of the site and the articles to Yandex and Bing after each deploy (at night on schedule) | any 32-char hex string, e.g. `openssl rand -hex 16` |
 
 Verification files (for example `google1234abcd.html`) can be put into `site/verify/` – they are published at the site root.
 
