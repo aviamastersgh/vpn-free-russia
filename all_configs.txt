@@ -1,5 +1,5 @@
 # Free VPN Configs | NosokVPNBot
-# Обновлено: 2026-12-30 20:01 UTC
+# Обновлено: 2026-12-30 20:45 UTC
 # Всего: 9468
 # https://t.me/NosokVPNBot?start=partner_p1_UAkMu8Tkt2ADfJufdfA
 #
@@ -8862,14 +8862,14 @@ ss://YWVzLTI1Ni1nY206WlJwZ2FCZUd4dEVOSVhndmhwa1pCS3o5R25XUlMyZFljeDlPK2EyaXdOND0
 ss://YWVzLTI1Ni1nY206WlJwZ2FCZUd4dEVOSVhndmhwa1pCS3o5R25XUlMyZFljeDlPK2EyaXdOND0=@217.217.212.36:19999#%F0%9F%87%B3%F0%9F%87%B1NL-217.217.212.36-0353
 ss://YWVzLTI1Ni1nY206WlJwZ2FCZUd4dEVOSVhndmhwa1pCS3o5R25XUlMyZFljeDlPK2EyaXdOND0=@95.177.109.35:19999#%F0%9F%87%A9%F0%9F%87%AADE-95.177.109.35-0533
 ss://YWVzLTI1Ni1nY206WlJwZ2FCZUd4dEVOSVhndmhwa1pCS3o5R25XUlMyZFljeDlPK2EyaXdOND0=@178.93.212.171:19999#%F0%9F%87%A8%F0%9F%87%A6CA-178.93.212.171-0230
-vmess://eyJhZGQiOiAiMjAyLjUwLjI1My44NyIsICJhaWQiOiAwLCAiYWxwbiI6ICIiLCAiZnAiOiAiIiwgImhvc3QiOiAiIiwgImlkIjogIjVjMDQwZjFkLTQ1ZGItNDNiZC04ZDQ2LWU0OTUwZTQzMzczNSIsICJuZXQiOiAidGNwIiwgInBhdGgiOiAiIiwgInBvcnQiOiAxMTM3MSwgInBzIjogIlx1NjViMFx1ODk3Zlx1NTE3MCBWMkNST1NTLkNPTSIsICJzY3kiOiAiYXV0byIsICJzZWN1cml0eSI6ICJhdXRvIiwgInNraXAtY2VydC12ZXJpZnkiOiB0cnVlLCAic25pIjogInhtZmhscHkuY29tIiwgInRscyI6ICJ0bHMiLCAidHlwZSI6ICJub25lIiwgInYiOiAiMiJ9
-vless://4e291c34-0645-4d87-bcd5-65e87a3c9e66@48.102.40.143:13496?encryption=none&security=reality&sni=www.cloudflare.com&fp=chrome&pbk=x1HbToy2KZgDNNJVgQZcPue_pOMYbDAwsbzzugHisyU&sid=6649ac88&spx=%2Fe563913b952292d&type=tcp&headerType=none#%E7%BE%8E%E5%9B%BD+%E7%BA%BD%E7%BA%A6%28Prudential%29
-vless://4e291c34-0645-4d87-bcd5-65e87a3c9e66@48.102.40.143:35947?encryption=none&security=reality&sni=www.cloudflare.com&fp=chrome&pbk=l4cAcRonDBsZYKfKpJ4Th5ixqtzfWoO-P7zqg05HaQ0&sid=d480ba37937d80e2&spx=%2F9547e5515580742&type=tcp&headerType=none#%E7%BE%8E%E5%9B%BD+%E7%BA%BD%E7%BA%A6%28Prudential%29
-vless://cda0862a-0f87-4be9-8ed8-1d0c9e382839@79.182.39.16:443?security=reality&type=grpc&mode=gun&serviceName=5b79e8a94241&packetEncoding=xudp&sni=15b171g.nl7.h1clayd.click&fp=firefox&sid=50a749f0eccb628c&pbk=zbz--PMjcIC4Ggr3j-ibDf0fzXRTj0lM_HzjPJyMkVE#%E4%BB%A5%E8%89%B2%E5%88%97+V2CROSS.COM
 hysteria2://capadm0121188a%3A7GwCxrA3X6hhmf5ivbcHqNUl@66.70.179.198:8444?insecure=1&obfs=salamander&obfs-password=KCxd7iT2uwrrWvLM&security=tls&sni=vpn.local#%E5%8A%A0%E6%8B%BF%E5%A4%A7+%E9%AD%81%E5%8C%97%E5%85%8B%E7%9C%81%E5%8D%9A%E9%98%BF%E5%8A%AA%E7%93%A6OVH
-vless://991a2857-4944-42d7-b5da-cd62e102efee@176.12.79.55:443?encryption=none&flow=xtls-rprx-vision&security=reality&sni=kz2.s812331.shop&fp=firefox&pbk=cCE65Z0VkOJlarZKjp-CnBB7p9G0KOGxV9u6dFex8As&sid=a42edba9fd083572&type=tcp&headerType=none#%E4%BC%8A%E6%9C%97+V2CROSS.COM
-ss://YWVzLTI1Ni1nY206WlJwZ2FCZUd4dEVOSVhndmhwa1pCS3o5R25XUlMyZFljeDlPK2EyaXdOND0=@172.99.190.111:19999#%E7%BE%8E%E5%9B%BD+V2CROSS.COM
 vless://a5073f2f-980e-4692-9228-2a9b9612641a@45.194.66.124:9443?encryption=none&flow=xtls-rprx-vision&security=reality&sni=sirnichki.online&fp=firefox&pbk=WQhZMnljsxHuDLtQARxRT3PfjeUWeyGagb3iNpaEF0g&sid=5df35bd583ca9bb0&type=tcp&headerType=none#%E5%8D%97%E9%9D%9E+V2CROSS.COM
+vmess://eyJhZGQiOiAiMjAyLjUwLjI1My42MCIsICJhaWQiOiAwLCAiYWxwbiI6ICIiLCAiZnAiOiAiIiwgImhvc3QiOiAiIiwgImlkIjogIjVjMDQwZjFkLTQ1ZGItNDNiZC04ZDQ2LWU0OTUwZTQzMzczNSIsICJuZXQiOiAidGNwIiwgInBhdGgiOiAiIiwgInBvcnQiOiAxMTM3MSwgInBzIjogIlx1NjViMFx1ODk3Zlx1NTE3MCBWMkNST1NTLkNPTSIsICJzY3kiOiAiYXV0byIsICJzZWN1cml0eSI6ICJhdXRvIiwgInNraXAtY2VydC12ZXJpZnkiOiB0cnVlLCAic25pIjogInhtZmhscHkuY29tIiwgInRscyI6ICJ0bHMiLCAidHlwZSI6ICJub25lIiwgInYiOiAiMiJ9
+vless://cda0862a-0f87-4be9-8ed8-1d0c9e382839@79.182.39.16:443?security=reality&type=grpc&mode=gun&serviceName=5b79e8a94241&packetEncoding=xudp&sni=15b171g.nl7.h1clayd.click&fp=firefox&sid=50a749f0eccb628c&pbk=zbz--PMjcIC4Ggr3j-ibDf0fzXRTj0lM_HzjPJyMkVE#%E4%BB%A5%E8%89%B2%E5%88%97+V2CROSS.COM
+ss://MjAyMi1ibGFrZTMtY2hhY2hhMjAtcG9seTEzMDU6cXdJa3k1VmpDVDlOMEtnMFhDMlNWL29FNExMbW9qMkpnQTY3OXhTYWh4ST0@47.87.184.48:443#%E9%A6%99%E6%B8%AF+%E9%98%BF%E9%87%8C%E4%BA%91
+vless://267ace9f-1195-4d04-b8b1-3e6912d273ad@196.240.4.36:443?&security=tls&fp=firefox&sni=267ace9f.ferrin.uk&type=xhttp#%E5%A1%9E%E8%88%8C%E5%B0%94+V2CROSS.COM
+vless://640943ce-18c9-4136-bc26-edd525292e1a@relieved-alexia-voice-google-7eb68f94.koyeb.app:443?encryption=none&security=tls&sni=relieved-alexia-voice-google-7eb68f94.koyeb.app&type=ws&path=%2Fvless#%E7%BE%8E%E5%9B%BD+CloudFlare%E8%8A%82%E7%82%B9
+vless://652c1a22-1b2a-42f0-8b01-16de5ca99da3@172.99.190.111:52014?security=reality&type=tcp&packetEncoding=xudp&sni=cloudflare.com&fp=random&flow=xtls-rprx-vision&sid=d4b7e8c1a9f2b3e5&pbk=JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s#%E7%BE%8E%E5%9B%BD+V2CROSS.COM
 vmess://eyJ2IjogIjIiLCAicHMiOiAi6Ziy6IyD5aKD5aSW5Yq/5Yqb5riX6YCPIiwgImFkZCI6ICIxMjcuMC4wLjUzIiwgInBvcnQiOiA4MCwgImFpZCI6IDAsICJzY3kiOiAiYXV0byIsICJuZXQiOiAidGNwIiwgInR5cGUiOiAibm9uZSIsICJ0bHMiOiAiIiwgImlkIjogIjg4ODg4ODg4LTg4ODgtODg4OC04ODg4LTg4ODg4ODg4ODg4OCJ9
 vmess://eyJ2IjogIjIiLCAicHMiOiAi6Ziy6IyD5aKD5aSW5Yq/5Yqb5riX6YCPICMxIiwgImFkZCI6ICIxMjcuMC4wLjUzIiwgInBvcnQiOiA4MSwgImFpZCI6IDAsICJzY3kiOiAiYXV0byIsICJuZXQiOiAidGNwIiwgInR5cGUiOiAibm9uZSIsICJ0bHMiOiAiIiwgImlkIjogIjg4ODg4ODg4LTg4ODgtODg4OC04ODg4LTg4ODg4ODg4ODg4OCJ9
 vmess://eyJ2IjogIjIiLCAicHMiOiAi6Ziy6IyD5aKD5aSW5Yq/5Yqb5riX6YCPICMyIiwgImFkZCI6ICIxMjcuMC4wLjUzIiwgInBvcnQiOiA4MiwgImFpZCI6IDAsICJzY3kiOiAiYXV0byIsICJuZXQiOiAidGNwIiwgInR5cGUiOiAibm9uZSIsICJ0bHMiOiAiIiwgImlkIjogIjg4ODg4ODg4LTg4ODgtODg4OC04ODg4LTg4ODg4ODg4ODg4OCJ9

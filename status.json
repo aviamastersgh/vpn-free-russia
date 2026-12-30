@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-30T20:02:22Z",
-  "last_successful_check_at": "2026-12-30T20:02:21Z",
-  "dataset_version": "86f1455cc1e0",
+  "generated_at": "2026-12-30T20:46:47Z",
+  "last_successful_check_at": "2026-12-30T20:46:47Z",
+  "dataset_version": "3efe65af30a7",
   "counts": {
     "all": 9468,
     "tcp_reachable": 500,
@@ -17,10 +17,10 @@
       "hysteria2": 117
     },
     "tcp_reachable": {
-      "vless": 266,
-      "ss": 156,
-      "vmess": 63,
-      "trojan": 15
+      "vless": 279,
+      "ss": 155,
+      "vmess": 52,
+      "trojan": 14
     }
   },
   "method": {
