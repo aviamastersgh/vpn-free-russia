@@ -18,6 +18,9 @@
 - [Windows](ru/windows.md)
 - [macOS](ru/macos.md)
 - [VPN не работает](ru/ne-rabotaet.md)
+- [Android TV](ru/android-tv.md), [Apple TV](ru/apple-tv.md), [Steam Deck](ru/steam-deck.md)
+- [Роутер Keenetic](ru/keenetic.md), [роутер OpenWrt](ru/openwrt.md), [Linux](ru/linux.md)
+- [QR-код подписки](ru/vless-qr.md), [раздать VPN по Wi-Fi](ru/razdat-vpn.md), [банк не работает с VPN](ru/bank-i-prilozheniya.md)
 
 ## Клиенты
 

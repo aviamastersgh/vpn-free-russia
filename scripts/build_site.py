@@ -240,6 +240,8 @@ def panel(lang, place, up=""):
 <div class="devs" id="dev-seg" role="tablist" aria-label="{E(u['device'])}">{tabs}</div>
 {groups}
 <button class="btn btn-ghost btn-block" type="button" data-copy-from="#sub-url" data-ev-copy="{place}">{ICON['copy']}<span class="label">{E(u['copy'])}</span></button>
+<details class="more qr" id="qr"><summary>{ICON['qr']}{E(u['qr'])}{ICON['chev']}</summary>
+<div class="qr-in"><img id="qr-img" src="{up}assets/qr/{t['tabs'][0][0]}.svg" width="168" height="168" loading="lazy" alt="{E(u['qr_alt'])}"><p class="hint">{E(u['qr_p'])}</p></div></details>
 <details class="more" id="more"><summary>{ICON['sliders']}{E(u['lists'])}{ICON['chev']}</summary>
 <div class="seg" id="sub-seg" role="tablist" aria-label="{E(u['list_word'])}">{lists}</div>
 <p class="hint" id="sub-hint">{E(t['tabs'][0][2])}</p>
@@ -276,7 +278,7 @@ def landing(lang, status, guides):
     offer = lambda place: f"""<div class="offer"><span class="ico">{ICON['tg']}</span><div><p class="h3">{E(u['bot_h'])}</p><p>{E(u['bot_p'])}</p></div>
 <a class="btn btn-dark" href="{PARTNER}" rel="noopener sponsored" data-ev="bot_outbound-{place}">{E(t['trial_btn'])}</a><small>{E(u['bot_ad'])}</small></div>""" if lang == "ru" else ""
     glang = "ru" if lang == "ru" else "en"
-    cards = "".join(f'<a class="guide" href="{up}{x["path"]}">{guide_ico(x, up)}<span>{E(x["short"])}</span></a>' for x in guides if x["lang"] == glang and x["top"])
+    cards = "".join(f'<a class="guide" href="{up}{x["path"]}">{guide_ico(x, up)}<span>{E(x["short"])}</span></a>' for x in guides if x["lang"] == glang and x["top"]) + (family_card(up) if lang == "ru" else "")
     guide_block = f"""<section id="guides"><div class="wrap"><div class="sec-head"><h2>{E(u['guides_h'])}</h2><a class="more-link" href="{up}guides/">{E(t['guides_more'])}{ICON['chev']}</a></div>
 <div class="guide-list">{cards}</div></div></section>""" if cards else ""
     list_tabs = "".join(f'<button type="button" role="tab" data-key="{k}" aria-selected="{str(i == 0).lower()}">{E(n)}</button>' for i, (k, n, _) in enumerate(t["tabs"]))
@@ -371,7 +373,7 @@ GUIDE_ICON = {"android": "phone", "iphone": "tablet", "windows": "monitor", "mac
 
 def load_guides():
     """docs/*.md (English and older Russian pages) and docs/ru/*.md. A first-line comment
-    <!-- page: title=... | desc=... | short=... | icon=... | pair=slug | date=YYYY-MM-DD --> sets what search engines and cards show."""
+    <!-- page: title=... | desc=... | short=... | icon=... | pair=slug | see=slug,slug | date=YYYY-MM-DD --> sets what search engines and cards show."""
     out = []
     for f in [*sorted(ROOT.glob("docs/ru/*.md")), *sorted(ROOT.glob("docs/*.md")), *sorted(ROOT.glob("docs/seo/*.md"))]:
         if f.name == "README.md":
@@ -388,7 +390,7 @@ def load_guides():
         desc = meta.get("desc") or re.sub(r"[*_`\[\]]|\(http[^)]*\)", "", first_p)[:155]
         slug = f.stem
         out.append(dict(src=f, slug=slug, path=f"guides/ru/{slug}/" if f.parent.name == "ru" else f"guides/{slug}/", h1=h1, title=meta.get("title") or f"{h1} – vpn-free-russia", short=meta.get("short") or h1, lang=lang, md=text, desc=desc,
-                        icon=meta.get("icon") or GUIDE_ICON.get(slug, "book"), pair=meta.get("pair"), date=meta.get("date"), top=int(meta.get("top", 0)) or (TOP_EN.index(slug) + 1 if slug in TOP_EN and lang == "en" else 0)))
+                        icon=meta.get("icon") or GUIDE_ICON.get(slug, "book"), pair=meta.get("pair"), see=[x for x in meta.get("see", "").split(",") if x], date=meta.get("date"), top=int(meta.get("top", 0)) or (TOP_EN.index(slug) + 1 if slug in TOP_EN and lang == "en" else 0)))
     out.sort(key=lambda g: g["top"] or 99)
     return out
 
@@ -419,15 +421,27 @@ def md_to_html(g, by_src, copy_label="Copy"):
         return m.group(0)
     md_text = re.sub(r"\[([^\]]+)\]\(([^)]+)\)", link, md_text)
     md_text = re.sub(r"<img[^>]*>", "", md_text)
+    md_text = md_text.replace("](../../site/assets/", f"]({up}assets/")
     out = markdown.markdown(md_text, extensions=["tables", "fenced_code", "sane_lists"])
     def urlblock(m):
         u = m.group(1)
         return (f'<div class="url">{u}</div><p><button class="copy" type="button" data-copy="{u}">{ICON["copy"]}'
                 f'<span class="label">{copy_label}</span></button></p>')
     out = re.sub(r"<p><code>(https?://[^<\s]+)</code></p>", urlblock, out)
+    out = re.sub(r'<p><img alt="([^"]*)" src="([^"]*/qr/[^"]*)" ?/?></p>', r'<p><img class="qr-pic" src="\2" width="220" height="220" alt="\1"></p>', out)
+    # commands get a copy button too: one block is always one thing to run
+    out = re.sub(r"<pre><code class=\"language-bash\">(.*?)\s*</code></pre>", lambda m: f'<pre><code>{m.group(1)}</code></pre><p><button class="copy" type="button" data-copy="{m.group(1)}" data-ev-copy="command">{ICON["copy"]}<span class="label">{copy_label}</span></button></p>', out, flags=re.S)
     # every other URL in code (inline or in a block) gets an icon copy button
     out = re.sub(r"<pre><code(?: class=\"[^\"]*\")?>(https?://[^<\s]+)\s*</code></pre>", urlblock, out)
     return re.sub(r"(?<!<div class=\"url\">)<code>(https?://[^<\s]+)</code>", lambda m: m.group(0) + icon_copy(m.group(1), copy_label), out)
+
+
+def faq_ld(md_text, url):
+    """«**Question?** Answer» paragraphs under «Вопросы и ответы» as structured data. The same words are visible on the page."""
+    part = re.search(r"^## Вопросы и ответы\n(.+?)(?=^## |\Z)", md_text, re.S | re.M)
+    pairs = re.findall(r"^\*\*(.+?\?)\*\* (.+)$", part.group(1), re.M) if part else []
+    plain = lambda s: re.sub(r"[`*]", "", re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", s)).strip()
+    return [{"@type": "FAQPage", "url": url, "inLanguage": "ru", "mainEntity": [{"@type": "Question", "name": plain(q), "acceptedAnswer": {"@type": "Answer", "text": plain(a)}} for q, a in pairs]}] if pairs else []
 
 
 def guide_page(g, guides):
@@ -437,7 +451,8 @@ def guide_page(g, guides):
     path = g["path"]
     up = "../" * path.count("/")
     home = up + lang_prefix(g["lang"])
-    same = [x for x in guides if x["lang"] == g["lang"] and x is not g and x["top"]][:6]
+    near = {x["slug"]: x for x in guides if x["lang"] == g["lang"] and x is not g}
+    same = ([near[s] for s in g["see"]] + [x for x in near.values() if x["top"] and x["slug"] not in g["see"]])[:6]
     related = "".join(f'<a class="guide" href="{up}{x["path"]}">{guide_ico(x, up)}<span>{E(x["short"])}</span></a>' for x in same)
     bot = f"""<div class="side"><h3>{E(u["bot_h"])}</h3><p>{E(u["bot_p"])}</p><a class="btn btn-dark btn-block" href="{PARTNER}" rel="noopener sponsored" data-ev="bot_outbound-guide">{ICON["tg"]}{E(t["trial_btn"])}</a><small>{E(u["bot_ad"])}</small></div>""" if g["lang"] == "ru" else ""
     app = next((a for a in APPS if a.lower() == g["slug"]), "")
@@ -452,22 +467,73 @@ def guide_page(g, guides):
         {"@type": "BreadcrumbList", "itemListElement": [
             {"@type": "ListItem", "position": 1, "name": t["crumbs_home"], "item": SITE + lang_prefix(g["lang"])},
             {"@type": "ListItem", "position": 2, "name": t["guides_h"], "item": SITE + "guides/"},
-            {"@type": "ListItem", "position": 3, "name": g["h1"], "item": SITE + path}]}]}
-    twin = next((x for x in guides if x is not g and x["lang"] != g["lang"] and (x["slug"] == g["pair"] or x["pair"] == g["slug"])), None)
+            {"@type": "ListItem", "position": 3, "name": g["h1"], "item": SITE + path}]}, *faq_ld(g["md"], SITE + path)]}
+    twin = next((x for x in guides if x is not g and x["lang"] != g["lang"] and (x["slug"] == g["pair"] or x["pair"] == g["slug"])), None) if g["pair"] or g["lang"] == "en" else None
     alt = {g["lang"]: path, twin["lang"]: twin["path"]} if twin else None
     return path, page(g["lang"], path, g["title"], g["desc"], body, path.count("/"), jsonld=jsonld, alternates=alt, canonical=ALIAS.get(g["slug"]), data=panel_data(g["lang"]), sticky=True)
+
+
+GROUPS = {"Телевизор, приставка, роутер": {"android-tv", "apple-tv", "steam-deck", "keenetic", "openwrt", "razdat-vpn"}, "Помощь": {"ne-rabotaet", "bank-i-prilozheniya", "vless-qr"}}
+
+
+def family_card(up):
+    return f'<a class="guide" href="{up}{FAMILY}"><span class="ico">{ICON["heart"]}</span><span>Настроить родителям</span></a>'
 
 
 def guides_index(guides):
     t = LANGS["ru"]
     blocks = ""
     for lang in ("ru", "en"):
-        items = "".join(f'<a class="guide" href="../{x["path"]}">{guide_ico(x, "../")}<span>{E(x["short"])}</span></a>' for x in guides if x["lang"] == lang and x["slug"] not in ALIAS)
-        if items:
-            blocks += f'<h2{"" if lang == "ru" else " lang=en"}>{"На русском" if lang == "ru" else "In English"}</h2><div class="guide-list">{items}</div>'
-    body = f"""<div class="wrap plain"><h1>Инструкции по подключению VPN</h1><p class="lead">Как добавить бесплатную подписку на телефоне и компьютере и что делать, если VPN не подключается.</p>{blocks}</div>"""
-    return page("ru", "guides/", "Инструкции: как подключить VPN на Android, iPhone, Windows",
-                "Пошаговые инструкции для Happ, v2rayNG, Karing, Hiddify и v2rayN: как добавить VLESS-подписку на Android, iPhone, Windows и macOS и что делать, если VPN не работает.", body, 1)
+        rows = {}
+        for x in guides:
+            if x["lang"] == lang and x["slug"] not in ALIAS:
+                head = next((h for h, slugs in GROUPS.items() if x["slug"] in slugs), "Телефон и компьютер") if lang == "ru" else "In English"
+                rows.setdefault(head, []).append(f'<a class="guide" href="../{x["path"]}">{guide_ico(x, "../")}<span>{E(x["short"])}</span></a>')
+        if lang == "ru":
+            rows.setdefault("Помощь", []).append(family_card("../"))
+        order = ["Телефон и компьютер", *GROUPS]
+        for head, items in sorted(rows.items(), key=lambda x: order.index(x[0]) if x[0] in order else 9):
+            blocks += f'<h2{"" if lang == "ru" else " lang=en"}>{head}</h2><div class="guide-list">{"".join(items)}</div>'
+    body = f"""<div class="wrap plain"><h1>Инструкции по подключению VPN</h1><p class="lead">Как добавить бесплатную подписку на телефоне, компьютере, телевизоре и роутере и что делать, если VPN не подключается.</p>{blocks}</div>"""
+    return page("ru", "guides/", "Инструкции: VPN на телефоне, компьютере, телевизоре, роутере",
+                "Пошаговые инструкции для Happ, v2rayNG, Karing, Hiddify и v2rayN: VLESS-подписка на Android, iPhone, Windows, macOS, Linux, Android TV, Apple TV, Steam Deck и роутере. Что делать, если VPN не работает.", body, 1)
+
+
+# ---------------------------------------------------------------- a page to send to parents
+
+FAMILY = "roditelyam/"
+
+
+def family_page():
+    """One screen, big buttons, nothing to choose except the phone. Works without JavaScript: both phones are shown then."""
+    u, up = UI["ru"], "../"
+    phones = {"android": ("Android", "Hiddify", "Скачать Hiddify", "Нажмите «Установить» в Google Play, потом вернитесь на эту страницу.", "Откройте Hiddify и нажмите большую круглую кнопку. Сервер он выберет сам."),
+              "ios": ("iPhone", "Karing", "Скачать Karing", "Нажмите «Загрузить» в App Store, потом вернитесь на эту страницу.", "Откройте Karing и включите VPN. Телефон спросит разрешение – согласитесь и введите код от телефона.")}
+    seg = "".join(f'<button type="button" role="tab" data-key="{k}" aria-selected="{str(k == "android").lower()}">{E(v[0])}</button>' for k, v in phones.items())
+    blocks = ""
+    for k, (name, app, get, get_p, on_p) in phones.items():
+        store = next(g for a, g, _ in panel_for("ru")[k] if a == app)
+        blocks += f"""<div class="fam-phone" data-fam="{k}"><h2 class="fam-name">{name}</h2><ol class="fam-steps">
+<li><a class="btn btn-primary btn-xl" href="{E(store)}" rel="noopener" data-get-link data-ev="download_click-{app.lower()}.family">{ICON['download']}<span>{get}</span></a><p>{get_p}</p></li>
+<li><a class="btn btn-primary btn-xl" href="{E(deep(app))}" data-fam-open="{app}">{ICON['link']}<span>Добавить серверы</span></a><p>Нажмите, когда приложение уже установлено. Оно откроется и предложит добавить список – согласитесь.</p>
+<p class="fam-miss" role="status" hidden>{app} не открылся? Сначала установите его кнопкой выше, потом нажмите ещё раз.</p></li>
+<li><b>Включите VPN</b><p>{on_p}</p></li></ol></div>"""
+    title, desc = "Как настроить VPN родителям: три шага и QR-код", "Страница, которую можно переслать маме, папе или бабушке: две большие кнопки, три шага и QR-код. Бесплатный VPN на Android и iPhone без регистрации."
+    body = f"""<div class="wrap fam">
+<div class="fam-main"><h1>Включить VPN за три шага</h1>
+<p class="lead">Бесплатно и без регистрации. Нажимайте кнопки по порядку, сверху вниз.</p>
+<div class="seg fam-seg" id="fam-seg" role="tablist" aria-label="Ваш телефон" hidden>{seg}</div>
+{blocks}
+<p class="fam-help"><b>Перестало работать?</b> Обновите список серверов в приложении и включите VPN снова. Не помогло – напишите тому, кто прислал вам эту страницу.</p></div>
+<aside class="fam-send"><h2>Отправить близким</h2>
+<img class="qr-pic" src="{up}assets/qr/family.svg" width="220" height="220" alt="QR-код этой страницы: наведите обычную камеру телефона">
+<p>Наведите обычную камеру телефона: откроется эта страница с большими кнопками.</p>
+<button class="btn btn-ghost btn-block" type="button" id="fam-share" data-copy="{SITE + FAMILY}" data-ev-copy="family">{ICON['send']}<span class="label">Переслать ссылку</span></button>
+<p class="hint">После настройки попросите один раз открыть нужный сайт. Бесплатные серверы общие и иногда отключаются, поэтому связь может пропадать.</p>
+<div class="fam-bot"><b>Не хотите чинить каждый раз?</b><p class="hint">{E(u['bot_p'])}</p><a class="btn btn-dark btn-block" href="{PARTNER}" rel="noopener sponsored" data-ev="bot_outbound-family">{ICON['tg']}{E(LANGS['ru']['trial_btn'])}</a><small>{E(u['bot_ad'])}</small></div></aside></div>"""
+    ld = {"@context": "https://schema.org", "@type": "HowTo", "name": "Как настроить VPN родителям", "description": desc, "inLanguage": "ru", "url": SITE + FAMILY,
+          "step": [{"@type": "HowToStep", "name": n, "text": x} for n, x in (("Скачайте приложение", "На Android – Hiddify из Google Play, на iPhone – Karing из App Store."), ("Добавьте серверы", "Кнопка на странице откроет приложение и предложит добавить бесплатный список."), ("Включите VPN", "Нажмите кнопку подключения в приложении и разрешите VPN-подключение."))]}
+    return FAMILY, page("ru", FAMILY, title, desc, body, 1, jsonld=ld)
 
 
 # ---------------------------------------------------------------- stats & methodology
@@ -611,6 +677,8 @@ def main():
             pages.append((p, g["date"]))
     write("guides/", guides_index(guides))
     pages.append(("guides/", None))
+    write(*family_page())
+    pages.append((FAMILY, "2026-12-30"))
     for lang in LANGS:
         p, h = star_page(lang)
         write(p, h)
