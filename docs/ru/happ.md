@@ -45,3 +45,5 @@ https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/ru_configs.
 3. Добавьте второй список – [все найденные серверы](https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/all_configs.txt). Он больше, но и нерабочих адресов в нём больше.
 
 Подробный разбор – на странице [«VPN не работает»](ne-rabotaet.md).
+
+Нужен VPN на телевизоре? Перенесите подписку из Happ по QR-коду: [Android TV](android-tv.md), [Apple TV](apple-tv.md). А так можно [раздать VPN по Wi-Fi](razdat-vpn.md) на ноутбук или приставку.

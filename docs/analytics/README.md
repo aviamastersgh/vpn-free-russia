@@ -33,8 +33,10 @@ GoatCounter receives event names only: no links, keys, clipboard contents or vis
 | `bot_outbound` | went to the partner bot | a bot start or a payment |
 | `github_outbound`, `star_intent` | went to GitHub; went there to star | a real star |
 | `servers_open` | opened the catalogue | |
+| `qr_open` | opened the QR code in the connect panel | that it was scanned |
+| `share` | opened the system “share” window on the page for parents | that the link was sent |
 
-Outcomes of a README button end with `.auto` (`deep_link_timeout-karing.auto`): compare them with `auto_import_attempt`, not with `deep_link_attempt`. One attempt gives at most one outcome. One person can press several times, so counts per 100 views are not shares of people and may exceed 100. Blocked or slow counters lose events; nothing on the page waits for them.
+Events of the page for parents (`/roditelyam/`) end with `.family` (`deep_link_attempt-hiddify.family`). Outcomes of a README button end with `.auto` (`deep_link_timeout-karing.auto`): compare them with `auto_import_attempt`, not with `deep_link_attempt`. One attempt gives at most one outcome. One person can press several times, so counts per 100 views are not shares of people and may exceed 100. Blocked or slow counters lose events; nothing on the page waits for them.
 
 Schema 1 (`ev-…`, until this release) mixed things: `connect-*` covered scrolling, copying and opening, `app-missing` was a guess, and before 29 December 2026 `copy-subscription` counted presses of a broken button. Do not add these to schema 2.
 

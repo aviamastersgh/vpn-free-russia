@@ -140,7 +140,7 @@
     const setList = bindSeg($("#sub-seg"), (key, b) => {
       if (!Object.hasOwn(T.lists, key)) return;
       cancelAttempt(); if (byHand) track("list_select", key);
-      subUrl.textContent = T.lists[key]; $("#sub-hint").textContent = b.dataset.hint; $("#sub-open").href = T.lists[key];
+      subUrl.textContent = T.lists[key]; $("#qr-img").src = `${T.base}assets/qr/${key}.svg`; $("#sub-hint").textContent = b.dataset.hint; $("#sub-open").href = T.lists[key];
       $$("[data-mirror]", panel).forEach((el) => { const m = el.dataset.mirror.replace("{file}", T.files[key]); $("code", el).textContent = m; $(".copy", el).dataset.copy = m; });
       repaint();
     });
@@ -206,6 +206,23 @@
     }
     byHand = true;
   }
+
+  /* the page for parents: one phone at a time, and the system "share" window where there is one */
+  const famSeg = $("#fam-seg");
+  if (famSeg) {
+    const show = (key) => { cancelAttempt(); $$("[data-fam]").forEach((d) => { d.hidden = d.dataset.fam !== key; }); };
+    let touched = false;
+    famSeg.hidden = false; root.classList.add("fam-js");
+    bindSeg(famSeg, (key) => { show(key); if (touched) track("device_select", `${key}.family`); })(isIos ? "ios" : "android");
+    touched = true;
+    $$("[data-fam-open]").forEach((a) => a.addEventListener("click", () => {
+      const app = `${a.dataset.famOpen}.family`, miss = $(".fam-miss", a.parentElement);
+      miss.hidden = true; track("deep_link_attempt", app); watchOpen(app, () => { miss.hidden = false; track("fallback_shown", app); });
+    }));
+    const share = $("#fam-share");
+    if (navigator.share) { const url = share.dataset.copy; delete share.dataset.copy; share.addEventListener("click", () => { track("share", "family"); navigator.share({ title: document.title, url }).catch(() => {}); }); }
+  }
+  $("#qr")?.addEventListener("toggle", (e) => { if (e.target.open) track("qr_open", panel?.dataset.place); });
 
   /* servers catalog – loaded only on request */
   const box = $("#servers-box");

@@ -21,7 +21,7 @@ SITE = "https://aviamastersgh.github.io/vpn-free-russia/"
 LANGS = {"ru", "en", "zh", "fa", "tr", "ar"}
 # the vocabulary shared with the statistics service, see docs/analytics/README.md
 EVENTS = {"cta_scroll", "device_select", "client_select", "list_select", "copy_attempt", "copy_success", "copy_failure", "manual_copy_instruction", "deep_link_attempt", "auto_import_attempt",
-          "possible_app_switch", "deep_link_timeout", "fallback_shown", "download_click", "github_outbound", "star_intent", "bot_outbound", "servers_open"}
+          "possible_app_switch", "deep_link_timeout", "fallback_shown", "download_click", "github_outbound", "star_intent", "bot_outbound", "servers_open", "qr_open", "share"}
 # an app is offered only from its developer or an official store
 DOWNLOADS = ("https://github.com/Happ-proxy/", "https://github.com/2dust/", "https://github.com/KaringX/", "https://github.com/hiddify/", "https://github.com/INCY-DEV/", "https://play.google.com/store/apps/details?id=", "https://apps.apple.com/", "https://incy.cc/")
 

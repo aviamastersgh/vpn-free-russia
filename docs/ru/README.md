@@ -4,3 +4,7 @@
 
 - Устройства: [Android](android.md), [iPhone](iphone.md), [Windows](windows.md), [macOS](macos.md)
 - Приложения: [Happ](happ.md), [v2rayNG](v2rayng.md), [Hiddify](hiddify.md), [Karing](karing.md), [v2rayN](v2rayn.md)
+- Телевизор и приставка: [Android TV](android-tv.md), [Apple TV](apple-tv.md), [Steam Deck](steam-deck.md)
+- Роутер и компьютер: [Keenetic](keenetic.md), [OpenWrt](openwrt.md), [Linux](linux.md)
+- Полезное: [QR-код подписки](vless-qr.md), [раздать VPN по Wi-Fi](razdat-vpn.md), [банк не работает с VPN](bank-i-prilozheniya.md)
+- [Страница для родителей](https://aviamastersgh.github.io/vpn-free-russia/roditelyam/): три шага и QR-код, чтобы переслать близким
