@@ -8,9 +8,12 @@ so README, badges and site always describe one dataset.
 """
 import html
 import json
+import os
 import re
 import shutil
 import sys
+import urllib.request
+import xml.etree.ElementTree as ET
 from datetime import datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
@@ -260,7 +263,7 @@ def panel_data(lang):
 
 # ---------------------------------------------------------------- landing
 
-def landing(lang, status, guides):
+def landing(lang, status, guides, articles=()):
     t, u = LANGS[lang], UI[lang]
     c = status["counts"]
     iso = status["last_successful_check_at"]
@@ -281,6 +284,10 @@ def landing(lang, status, guides):
     cards = "".join(f'<a class="guide" href="{up}{x["path"]}">{guide_ico(x, up)}<span>{E(x["short"])}</span></a>' for x in guides if x["lang"] == glang and x["top"]) + (family_card(up) if lang == "ru" else "")
     guide_block = f"""<section id="guides"><div class="wrap"><div class="sec-head"><h2>{E(u['guides_h'])}</h2><a class="more-link" href="{up}guides/">{E(t['guides_more'])}{ICON['chev']}</a></div>
 <div class="guide-list">{cards}</div></div></section>""" if cards else ""
+    if lang == "ru":
+        guide_block += f"""
+<section id="articles"><div class="wrap"><div class="sec-head"><h2>Статьи</h2><a class="more-link" href="{ARTICLES}">Все статьи{ICON['chev']}</a></div>
+<div class="guide-list">{article_links(articles)}</div></div></section>"""
     list_tabs = "".join(f'<button type="button" role="tab" data-key="{k}" aria-selected="{str(i == 0).lower()}">{E(n)}</button>' for i, (k, n, _) in enumerate(t["tabs"]))
     faq = "".join(f"<details><summary>{E(q)}{ICON['chev']}</summary><p>{linkify(a, t['copy_short'])}</p></details>" for q, a in t["faq"])
     body = f"""<div class="hero"><div class="wrap">
@@ -476,11 +483,36 @@ def guide_page(g, guides):
 GROUPS = {"Телевизор, приставка, роутер": {"android-tv", "apple-tv", "steam-deck", "keenetic", "openwrt", "razdat-vpn"}, "Помощь": {"ne-rabotaet", "bank-i-prilozheniya", "vless-qr"}}
 
 
+ARTICLES = "https://aviamastersgh.github.io/vpn-articles/"
+
+
+def load_articles(limit=6):
+    """Newest articles from the blog feed. The site still builds, just without titles, when the feed is unavailable."""
+    src = os.environ.get("ARTICLES_FEED", ARTICLES + "feed.xml")
+    try:
+        with urllib.request.urlopen(src, timeout=10) as r:
+            root = ET.fromstring(r.read(2_000_000))
+    except Exception as exc:  # network, HTTP or XML: never a reason to fail the deploy
+        print(f"[articles] feed unavailable: {exc}")
+        return []
+    ns, out = {"a": "http://www.w3.org/2005/Atom"}, []
+    for x in root.findall("a:entry", ns):
+        title = " ".join((x.findtext("a:title", "", ns) or "").split())
+        url = next((l.get("href", "") for l in x.findall("a:link", ns) if l.get("rel", "alternate") == "alternate"), "")
+        if title and url.startswith(ARTICLES):
+            out.append((title, url))
+    return out[:limit]
+
+
+def article_links(articles):
+    return "".join(f'<a class="guide" href="{E(url)}"><span class="ico">{ICON["book"]}</span><span>{E(title)}</span></a>' for title, url in articles)
+
+
 def family_card(up):
     return f'<a class="guide" href="{up}{FAMILY}"><span class="ico">{ICON["heart"]}</span><span>Настроить родителям</span></a>'
 
 
-def guides_index(guides):
+def guides_index(guides, articles=()):
     t = LANGS["ru"]
     blocks = ""
     for lang in ("ru", "en"):
@@ -494,6 +526,7 @@ def guides_index(guides):
         order = ["Телефон и компьютер", *GROUPS]
         for head, items in sorted(rows.items(), key=lambda x: order.index(x[0]) if x[0] in order else 9):
             blocks += f'<h2{"" if lang == "ru" else " lang=en"}>{head}</h2><div class="guide-list">{"".join(items)}</div>'
+    blocks += f'<h2>Статьи</h2><div class="guide-list">{article_links(articles)}<a class="guide" href="{ARTICLES}"><span class="ico">{ICON["book"]}</span><span>Все статьи</span></a></div>'
     body = f"""<div class="wrap plain"><h1>Инструкции по подключению VPN</h1><p class="lead">Как добавить бесплатную подписку на телефоне, компьютере, телевизоре и роутере и что делать, если VPN не подключается.</p>{blocks}</div>"""
     return page("ru", "guides/", "Инструкции: VPN на телефоне, компьютере, телевизоре, роутере",
                 "Пошаговые инструкции для Happ, v2rayNG, Karing, Hiddify и v2rayN: VLESS-подписка на Android, iPhone, Windows, macOS, Linux, Android TV, Apple TV, Steam Deck и роутере. Что делать, если VPN не работает.", body, 1)
@@ -665,8 +698,9 @@ def main():
     guides = load_guides()
     pages = []
     alternates = {c: lang_prefix(c) for c in LANGS}
+    articles = load_articles()
     for lang in LANGS:
-        body, ld = landing(lang, status, guides)
+        body, ld = landing(lang, status, guides, articles)
         p = lang_prefix(lang)
         write(p, page(lang, p, LANGS[lang]["title"], LANGS[lang]["description"], body, p.count("/"), alternates=alternates, jsonld=ld, data=panel_data(lang), sticky=True))
         pages.append((p, status["generated_at"]))
@@ -675,7 +709,7 @@ def main():
         write(p, h)
         if g["slug"] not in ALIAS:
             pages.append((p, g["date"]))
-    write("guides/", guides_index(guides))
+    write("guides/", guides_index(guides, articles))
     pages.append(("guides/", None))
     write(*family_page())
     pages.append((FAMILY, "2026-12-30"))
