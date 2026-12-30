@@ -14,6 +14,8 @@
 
 <div align="center">
 
+<p><picture><source media="(prefers-color-scheme: dark)" srcset="assets/logo/logo-dark.svg"><img src="assets/logo/logo.svg" alt="vpn-free-russia" height="56"></picture></p>
+
 # 🌍 إعدادات VPN مجانية — VLESS Reality و Hysteria2 و Trojan للشبكات المقيّدة
 
 **اشتراكات V2Ray / Xray عامة ومجانية: VLESS Reality و Hysteria2 و Trojan و VMess و Shadowsocks و TUIC — تُجمع من مصادر مفتوحة، وتُزال المكررات، وتُفحص عبر TCP كل ساعتين تقريباً.**
@@ -59,6 +61,26 @@ https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/all_configs
 | `ru_configs.txt` | القائمة الرئيسية. خوادم على نطاقات IP روسية مختارة للشبكات المقيّدة بالقوائم البيضاء | [raw](https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/ru_configs.txt) |
 | `all_configs.txt` | الخطوة الثانية: المجموعة الكاملة بدون تكرار (~11,000)، الخوادم الروسية أولاً | [raw](https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/all_configs.txt) |
 | `verified_configs.txt` | خوادم اجتازت فحص TCP فقط (حتى 500) | [raw](https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/verified_configs.txt) |
+
+امسحه من داخل تطبيق VPN («+» ثم ماسح QR). الكاميرا العادية ستعرض نصاً فقط.
+
+<details>
+<summary>رمز QR – <code>ru_configs.txt</code></summary>
+<br>
+<img src="site/assets/qr/ru.svg" width="200" alt="رمز QR – ru_configs.txt">
+</details>
+
+<details>
+<summary>رمز QR – <code>all_configs.txt</code></summary>
+<br>
+<img src="site/assets/qr/all.svg" width="200" alt="رمز QR – all_configs.txt">
+</details>
+
+<details>
+<summary>رمز QR – <code>verified_configs.txt</code></summary>
+<br>
+<img src="site/assets/qr/verified.svg" width="200" alt="رمز QR – verified_configs.txt">
+</details>
 
 ## 🪞 روابط بديلة (إذا كان raw.githubusercontent.com محجوباً)
 

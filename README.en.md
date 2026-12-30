@@ -14,6 +14,8 @@
 
 <div align="center">
 
+<p><picture><source media="(prefers-color-scheme: dark)" srcset="assets/logo/logo-dark.svg"><img src="assets/logo/logo.svg" alt="vpn-free-russia" height="56"></picture></p>
+
 # 🌍 Free VPN Configs — VLESS Reality, Hysteria2, Trojan for censored networks
 
 **Free public V2Ray / Xray subscriptions: VLESS Reality, Hysteria2, Trojan, VMess, Shadowsocks and TUIC — collected from open sources, deduplicated and TCP-checked every ~2 hours.**
@@ -57,6 +59,26 @@ https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/all_configs
 | `ru_configs.txt` | Main list. Servers on Russian IP ranges picked for allowlist-restricted networks | [raw](https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/ru_configs.txt) |
 | `all_configs.txt` | Second step: full deduplicated pool (~11,000), Russian servers first | [raw](https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/all_configs.txt) |
 | `verified_configs.txt` | TCP-checked servers only (up to 500) | [raw](https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/verified_configs.txt) |
+
+Scan inside the VPN app (“+”, then the QR scanner). A regular camera only shows text.
+
+<details>
+<summary>QR code – <code>ru_configs.txt</code></summary>
+<br>
+<img src="site/assets/qr/ru.svg" width="200" alt="QR code – ru_configs.txt">
+</details>
+
+<details>
+<summary>QR code – <code>all_configs.txt</code></summary>
+<br>
+<img src="site/assets/qr/all.svg" width="200" alt="QR code – all_configs.txt">
+</details>
+
+<details>
+<summary>QR code – <code>verified_configs.txt</code></summary>
+<br>
+<img src="site/assets/qr/verified.svg" width="200" alt="QR code – verified_configs.txt">
+</details>
 
 ## 🪞 Mirrors (if raw.githubusercontent.com is blocked)
 

@@ -24,6 +24,11 @@ class NewPages(unittest.TestCase):
             segno.make(url, error="m", micro=False).save(buf, kind="svg", scale=8, border=4, dark="#0F1B33", light="#fff", xmldecl=False, omitsize=True, nl=False)
             self.assertEqual(buf.getvalue(), (OUT / f"{name}.svg").read_bytes(), name)
 
+    def test_readme_pictures_exist(self):
+        for f in ROOT.glob("README*.md"):
+            for src in re.findall(r'(?:src|srcset)="([^":?]+)', f.read_text(encoding="utf-8")):
+                self.assertTrue((ROOT / src).is_file(), f"{f.name}: {src}")
+
     def test_answers_in_data_are_visible_on_the_page(self):
         found = 0
         for f in SITE.glob("guides/ru/*/index.html"):

@@ -14,6 +14,8 @@
 
 <div align="center">
 
+<p><picture><source media="(prefers-color-scheme: dark)" srcset="assets/logo/logo-dark.svg"><img src="assets/logo/logo.svg" alt="vpn-free-russia" height="56"></picture></p>
+
 # 🇷🇺 Бесплатный VPN для России – рабочие VPN-конфиги VLESS, Reality
 
 <sub>Бесплатные рабочие VPN-конфиги и VPN-подписки для России: VLESS Reality, Hysteria2, Trojan, VMess, Shadowsocks и TUIC.</sub>
@@ -80,6 +82,10 @@
 https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/ru_configs.txt
 ```
 
+Или отсканируйте QR-код **внутри VPN-приложения**: «+», затем сканер QR. Обычная камера покажет только текст.
+
+<img src="site/assets/qr/ru.svg" width="200" alt="QR-код основной подписки ru_configs.txt">
+
 Подходит для домашнего и мобильного интернета, в том числе при белых списках у операторов.
 
 **Второй шаг – если серверов мало или они не подключаются, добавьте полный список:**
@@ -87,6 +93,12 @@ https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/ru_configs.
 ```text
 https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/all_configs.txt
 ```
+
+<details>
+<summary>QR-код полного списка</summary>
+<br>
+<img src="site/assets/qr/all.svg" width="200" alt="QR-код подписки all_configs.txt">
+</details>
 
 ### Шаг 2. Добавьте URL в VPN-клиент
 
@@ -184,6 +196,12 @@ https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/ru_configs.
 https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/ru_configs.txt
 ```
 
+<details>
+<summary>QR-код <code>ru_configs.txt</code></summary>
+<br>
+<img src="site/assets/qr/ru.svg" width="200" alt="QR-код подписки ru_configs.txt">
+</details>
+
 Этот вариант предназначен прежде всего для ситуаций, когда мобильный интернет работает в сильно ограниченном режиме. Если обычный VPN не подключается в России или VPN не работает на ограниченном мобильном интернете, попробуйте этот отдельный пул конфигураций и доступны только отдельные российские ресурсы или разрешённые направления.
 
 Пробуйте `ru_configs.txt`, когда:
@@ -200,6 +218,18 @@ https://raw.githack.com/aviamastersgh/vpn-free-russia/main/ru_configs.txt
 https://cdn.jsdelivr.net/gh/aviamastersgh/vpn-free-russia@main/ru_configs.txt
 ```
 
+<details>
+<summary>QR-код зеркала jsDelivr</summary>
+<br>
+<img src="site/assets/qr/ru-jsdelivr.svg" width="200" alt="QR-код зеркала jsDelivr для ru_configs.txt">
+</details>
+
+<details>
+<summary>QR-код зеркала GitHack</summary>
+<br>
+<img src="site/assets/qr/ru-githack.svg" width="200" alt="QR-код зеркала GitHack для ru_configs.txt">
+</details>
+
 > [!NOTE]
 > Не существует файла, который гарантированно будет работать у всех операторов и во всех регионах. Всегда проверяйте несколько конфигураций.
 
@@ -212,6 +242,12 @@ https://cdn.jsdelivr.net/gh/aviamastersgh/vpn-free-russia@main/ru_configs.txt
 ```text
 https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/all_configs.txt
 ```
+
+<details>
+<summary>QR-код <code>all_configs.txt</code></summary>
+<br>
+<img src="site/assets/qr/all.svg" width="200" alt="QR-код подписки all_configs.txt">
+</details>
 
 В файл попадает весь собранный пул после удаления дубликатов.
 
@@ -229,6 +265,18 @@ https://raw.githack.com/aviamastersgh/vpn-free-russia/main/all_configs.txt
 https://cdn.jsdelivr.net/gh/aviamastersgh/vpn-free-russia@main/all_configs.txt
 ```
 
+<details>
+<summary>QR-код зеркала jsDelivr</summary>
+<br>
+<img src="site/assets/qr/all-jsdelivr.svg" width="200" alt="QR-код зеркала jsDelivr для all_configs.txt">
+</details>
+
+<details>
+<summary>QR-код зеркала GitHack</summary>
+<br>
+<img src="site/assets/qr/all-githack.svg" width="200" alt="QR-код зеркала GitHack для all_configs.txt">
+</details>
+
 ---
 
 ### `verified_configs.txt` – проверенные VPN-конфиги
@@ -241,6 +289,12 @@ https://cdn.jsdelivr.net/gh/aviamastersgh/vpn-free-russia@main/all_configs.txt
 https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/verified_configs.txt
 ```
 
+<details>
+<summary>QR-код <code>verified_configs.txt</code></summary>
+<br>
+<img src="site/assets/qr/verified.svg" width="200" alt="QR-код подписки verified_configs.txt">
+</details>
+
 #### Зеркала
 
 **GitHack**
@@ -252,6 +306,18 @@ https://raw.githack.com/aviamastersgh/vpn-free-russia/main/verified_configs.txt
 ```text
 https://cdn.jsdelivr.net/gh/aviamastersgh/vpn-free-russia@main/verified_configs.txt
 ```
+
+<details>
+<summary>QR-код зеркала jsDelivr</summary>
+<br>
+<img src="site/assets/qr/verified-jsdelivr.svg" width="200" alt="QR-код зеркала jsDelivr для verified_configs.txt">
+</details>
+
+<details>
+<summary>QR-код зеркала GitHack</summary>
+<br>
+<img src="site/assets/qr/verified-githack.svg" width="200" alt="QR-код зеркала GitHack для verified_configs.txt">
+</details>
 
 #### Когда использовать
 

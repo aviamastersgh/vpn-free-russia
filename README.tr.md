@@ -14,6 +14,8 @@
 
 <div align="center">
 
+<p><picture><source media="(prefers-color-scheme: dark)" srcset="assets/logo/logo-dark.svg"><img src="assets/logo/logo.svg" alt="vpn-free-russia" height="56"></picture></p>
+
 # 🇹🇷 Ücretsiz VPN Yapılandırmaları — VLESS Reality, Hysteria2, Trojan · Türkiye için
 
 **Ücretsiz, herkese açık V2Ray / Xray abonelikleri: VLESS Reality, Hysteria2, Trojan, VMess, Shadowsocks ve TUIC — açık kaynaklardan toplanır, tekrarlar silinir ve yaklaşık her 2 saatte bir TCP ile kontrol edilir.**
@@ -57,6 +59,26 @@ https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/all_configs
 | `ru_configs.txt` | Ana liste. Beyaz listeyle kısıtlanan ağlar için seçilmiş Rus IP aralıklarındaki sunucular | [raw](https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/ru_configs.txt) |
 | `all_configs.txt` | İkinci adım: tekrarsız tam havuz (~11.000), Rus sunucular önde | [raw](https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/all_configs.txt) |
 | `verified_configs.txt` | Yalnızca TCP kontrolünü geçen sunucular (en fazla 500) | [raw](https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/verified_configs.txt) |
+
+VPN uygulamasının içinden tarayın (“+”, ardından QR tarayıcı). Normal kamera yalnızca metin gösterir.
+
+<details>
+<summary>QR kod – <code>ru_configs.txt</code></summary>
+<br>
+<img src="site/assets/qr/ru.svg" width="200" alt="QR kod – ru_configs.txt">
+</details>
+
+<details>
+<summary>QR kod – <code>all_configs.txt</code></summary>
+<br>
+<img src="site/assets/qr/all.svg" width="200" alt="QR kod – all_configs.txt">
+</details>
+
+<details>
+<summary>QR kod – <code>verified_configs.txt</code></summary>
+<br>
+<img src="site/assets/qr/verified.svg" width="200" alt="QR kod – verified_configs.txt">
+</details>
 
 ## 🪞 Aynalar (raw.githubusercontent.com engelliyse)
 
