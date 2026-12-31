@@ -1,5 +1,5 @@
 # RU Configs | NosokVPNBot
-# Обновлено: 2026-12-31 11:35 UTC
+# Обновлено: 2026-12-31 12:18 UTC
 # Строк: 245, из них под белые списки (в начале): 10
 # Telegram: https://t.me/NosokVPNBot?start=partner_p1_UAkMu8Tkt2ADfJufdfA
 #
