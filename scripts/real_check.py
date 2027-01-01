@@ -37,7 +37,7 @@ BUDGET = int(os.environ.get("CHECK_BUDGET", "1500"))  # seconds for both rounds
 MAX_VERIFIED, TOP, MAX_COUNTRY, MIN_OK = 500, 100, 200, 50
 MAX_HAPP, MIN_HAPP = 50, 10  # servers in the Happ list; each comes twice
 HAPP_NEAR = ["FI", "DE", "NL", "SE", "PL", "LV", "LT", "EE", "FR", "GB", "AT", "CZ", "CH", "TR", "KZ"]
-FRAGMENT, NOISES = "50-100,10-20,tlshello", "rand,50-150,10-50,ip"  # length, interval, packets; type, packet, delay, where
+FRAGMENT = "50-100,10-20,tlshello"  # length, interval, packets. No "noises=": Happ 6.3.0 stops with an Xray error on it, and it is for UDP only
 BOT = "https://t.me/NosokVPNBot?start=partner_p1_UAkMu8Tkt2ADfJufdfA"
 REPO = "github.com/aviamastersgh/vpn-free-russia"
 TAG = "vpn-free-russia"
@@ -175,15 +175,14 @@ def config(core, items, base):
     if core == "xray":
         outs = [(i, xray_out(d, f"o{i}")) for i, d in items]
         outs = [(i, o) for i, o in outs if o]
-        split = [i for i, d in items if d.get("frag")]
+        split = {i for i, d in items if d.get("frag")}
         for i, o in outs:
-            if i in split:  # the same splitting Happ does for "fragment=" in the link
-                o["streamSettings"]["sockopt"] = {"dialerProxy": "frag"}
-        extra = [{"tag": "frag", "protocol": "freedom", "settings": {"fragment": {"packets": packets, "length": length, "interval": interval}}}] if split else []
+            if i in split:  # what Happ makes of "fragment=" in the link
+                o["streamSettings"]["finalmask"] = {"tcp": [{"type": "fragment", "settings": {"packets": packets, "length": length, "delay": interval}}]}
         return [i for i, _ in outs], {
             "log": {"loglevel": "none"},
             "inbounds": [{"tag": f"i{i}", "listen": "127.0.0.1", "port": base + n, "protocol": "socks", "settings": {"udp": False}} for n, (i, _) in enumerate(outs)],
-            "outbounds": [o for _, o in outs] + extra,
+            "outbounds": [o for _, o in outs],
             "routing": {"rules": [{"type": "field", "inboundTag": [f"i{i}"], "outboundTag": f"o{i}"} for i, _ in outs]}}
     return [i for i, _ in items], {
         "log": {"disabled": True}, "dns": {"servers": [{"type": "local", "tag": "l"}]},
@@ -345,11 +344,11 @@ def write(name, title, rows, ts):
 
 
 def happ_link(link):
-    """The same server with the splitting and noise settings Happ reads from the link (vless and trojan only)."""
+    """The same server with the splitting setting Happ reads from the link (vless and trojan only)."""
     base, _, name = link.partition("#")
     p = U.urlsplit(base)
     q = [x for x in p.query.split("&") if x and x.split("=")[0] not in ("fragment", "noises")]
-    return U.urlunsplit(p._replace(query="&".join(q + [f"fragment={FRAGMENT}", f"noises={NOISES}"]))) + "#" + name
+    return U.urlunsplit(p._replace(query="&".join(q + [f"fragment={FRAGMENT}"]))) + "#" + name
 
 
 def write_happ(rows, ts, deadline):

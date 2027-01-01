@@ -50,9 +50,10 @@ class Links(unittest.TestCase):
         new = r.happ_link(link)
         self.assertEqual(r.key(r.parse(new)), r.key(r.parse(link)))
         self.assertEqual(new.count("fragment="), 1)
-        self.assertIn("fragment=50-100,10-20,tlshello&noises=rand,50-150,10-50,ip#n", new)
+        self.assertIn("fragment=50-100,10-20,tlshello#n", new)
         _, cfg = r.config("xray", [(0, {**r.parse(link), "frag": True})], 20000)
-        self.assertEqual(cfg["outbounds"][0]["streamSettings"]["sockopt"]["dialerProxy"], cfg["outbounds"][1]["tag"])
+        self.assertEqual(cfg["outbounds"][0]["streamSettings"]["finalmask"]["tcp"][0]["type"], "fragment")
+        self.assertNotIn("noises", new)
 
     def test_one_country_cannot_fill_a_list(self):
         rows = [(f"u{i}", {"host": f"h{i}"}, i, "US") for i in range(9)] + [("same", {"host": "h0"}, 9, "DE"), ("de", {"host": "x"}, 10, "DE")]
