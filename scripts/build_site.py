@@ -402,7 +402,7 @@ def load_guides():
         desc = meta.get("desc") or re.sub(r"[*_`\[\]]|\(http[^)]*\)", "", first_p)[:155]
         slug = f.stem
         out.append(dict(src=f, slug=slug, path=f"guides/ru/{slug}/" if f.parent.name == "ru" else f"guides/{slug}/", h1=h1, title=meta.get("title") or f"{h1} – vpn-free-russia", short=meta.get("short") or h1, lang=lang, md=text, desc=desc,
-                        icon=meta.get("icon") or GUIDE_ICON.get(slug, "book"), pair=meta.get("pair"), see=[x for x in meta.get("see", "").split(",") if x], date=meta.get("date"), top=int(meta.get("top", 0)) or (TOP_EN.index(slug) + 1 if slug in TOP_EN and lang == "en" else 0)))
+                        icon=meta.get("icon") or GUIDE_ICON.get(slug, "book"), pair=meta.get("pair"), see=[x for x in meta.get("see", "").split(",") if x], date=meta.get("date"), bot=meta.get("bot"), top=int(meta.get("top", 0)) or (TOP_EN.index(slug) + 1 if slug in TOP_EN and lang == "en" else 0)))
     out.sort(key=lambda g: g["top"] or 99)
     return out
 
@@ -466,7 +466,7 @@ def guide_page(g, guides):
     near = {x["slug"]: x for x in guides if x["lang"] == g["lang"] and x is not g}
     same = ([near[s] for s in g["see"]] + [x for x in near.values() if x["top"] and x["slug"] not in g["see"]])[:6]
     related = "".join(f'<a class="guide" href="{up}{x["path"]}">{guide_ico(x, up)}<span>{E(x["short"])}</span></a>' for x in same)
-    bot = f"""<div class="side"><h3>{E(u["bot_h"])}</h3><p>{E(u["bot_p"])}</p><a class="btn btn-dark btn-block" href="{PARTNER}" rel="noopener sponsored" data-ev="bot_outbound-guide">{ICON["tg"]}{E(t["trial_btn"])}</a><small>{E(u["bot_ad"])}</small></div>""" if g["lang"] == "ru" else ""
+    bot = f"""<div class="side"><h3>{E(u["bot_h"])}</h3><p>{E(g["bot"] or u["bot_p"])}</p><a class="btn btn-dark btn-block" href="{PARTNER}" rel="noopener sponsored" data-ev="bot_outbound-guide.{g["slug"].replace("-", "_")}">{ICON["tg"]}{E(t["trial_btn"])}</a><small>{E(u["bot_ad"])}</small></div>""" if g["lang"] == "ru" else ""
     app = next((a for a in APPS if a.lower() == g["slug"]), "")
     body = f"""<div class="wrap">
 <nav class="crumbs" aria-label="breadcrumbs"><a href="{home or './'}">{E(t['crumbs_home'])}</a><span>/</span><a href="{up}guides/">{E(t['guides_h'])}</a><span>/</span><span>{E(g['short'])}</span></nav>
@@ -485,7 +485,7 @@ def guide_page(g, guides):
     return path, page(g["lang"], path, g["title"], g["desc"], body, path.count("/"), jsonld=jsonld, alternates=alt, canonical=ALIAS.get(g["slug"]), data=panel_data(g["lang"]), sticky=True)
 
 
-GROUPS = {"Телевизор, приставка, роутер": {"android-tv", "apple-tv", "steam-deck", "keenetic", "openwrt", "razdat-vpn"}, "Помощь": {"ne-rabotaet", "bank-i-prilozheniya", "vless-qr"}}
+GROUPS = {"Телевизор, приставка, роутер": {"android-tv", "apple-tv", "steam-deck", "keenetic", "openwrt", "razdat-vpn"}, "Под задачу": {"youtube-tv", "limit-50-gb", "zapret-discord-youtube", "mobilnye-igry", "chatgpt-i-nejroseti", "torrenty"}, "Помощь": {"ne-rabotaet", "bank-i-prilozheniya", "vless-qr"}}
 
 
 ARTICLES = "https://aviamastersgh.github.io/vpn-articles/"
@@ -652,6 +652,25 @@ def legal_page(lang, key):
                       noindex=True, alternates={"ru": f"{key}/", "en": f"en/{key}/"})
 
 
+# ---------------------------------------------------------------- counted partner links
+
+def go_pages():
+    """/go/<code>/ counts the click and opens the partner. It works without JavaScript too, only uncounted."""
+    links = json.loads((SRC / "links.json").read_text(encoding="utf-8"))["links"]
+    for code, x in links.items():
+        to = x.get("to", PARTNER)
+        if not re.fullmatch(r"[a-z0-9-]{2,40}", code) or not to.startswith("https://"):
+            raise SystemExit(f"links.json: bad link {code}")
+        hit = f"{counter()}?p=ev2-go-{code}&t=go-{code}&e=true" if counter() else ""
+        js = json.dumps([hit, to]).replace("<", "\\u003c")
+        yield f"go/{code}/", f"""<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Открываем {E(x["program"])}</title><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><link rel="canonical" href="{SITE}go/{code}/"><noscript><meta http-equiv="refresh" content="0;url={E(to)}"></noscript>
+<style>body{{font:18px/1.5 system-ui,sans-serif;max-width:30em;margin:18vh auto;padding:0 20px;color:#101828;background:#fff}}a{{color:#2457f5}}@media(prefers-color-scheme:dark){{body{{color:#f2f4f7;background:#0c111d}}a{{color:#84adff}}}}</style></head>
+<body><h1>Открываем {E(x["program"])}</h1><p>Не открылось? <a href="{E(to)}" rel="noopener sponsored">Перейти</a></p><p>Это сервис нашего партнёра. Счётчик считает только переход, без данных о вас.</p>
+<script>(function(a){{try{{var u=a[0]+"&rnd="+Math.random().toString(36).slice(2);if(a[0]&&!navigator.webdriver&&!(navigator.sendBeacon&&navigator.sendBeacon(u)))new Image().src=u}}catch(e){{}}setTimeout(function(){{location.replace(a[1])}},120)}})({js})</script></body></html>"""
+    shown = {c: {"place": x["place"], "program": x["program"]} for c, x in links.items()}
+    (OUT / "links.json").write_text(json.dumps({"links": shown}, ensure_ascii=False), encoding="utf-8")
+
+
 # ---------------------------------------------------------------- build
 
 def write(path, content):
@@ -717,6 +736,8 @@ def main():
     write("guides/", guides_index(guides, articles))
     pages.append(("guides/", None))
     write(*family_page())
+    for p, h in go_pages():
+        write(p, h)
     pages.append((FAMILY, "2026-12-30"))
     for lang in LANGS:
         p, h = star_page(lang)

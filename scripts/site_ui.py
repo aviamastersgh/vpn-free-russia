@@ -6,6 +6,7 @@ so its Android build comes straight from GitHub.
 """
 _P = '<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
 _S = {
+    "spark": '<path d="M12 3.500l1.900 5.100 5.100 1.900-5.100 1.900L12 17.500l-1.900-5.100L5 10.500l5.100-1.900z"/><path d="M18.500 16v4M16.500 18h4"/>',
     "tv": '<rect x="2.500" y="6" width="19" height="12.500" rx="2"/><path d="m8.500 2.500 3.500 3.500 3.500-3.500M8 21.500h8"/>',
     "router": '<rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 16.500h.01M11 16.500h.01M17 13V8M14 5a4.500 4.500 0 0 1 6 0"/>',
     "gamepad": '<rect x="2" y="6.500" width="20" height="11" rx="5.500"/><path d="M7.500 10v4M5.500 12h4M15.500 13.500h.01M18 10.500h.01"/>',
