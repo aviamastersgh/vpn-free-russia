@@ -19,6 +19,7 @@ jobs:
     env:
       XRAY_BIN: /tmp/core/xray
       SINGBOX_BIN: /tmp/core/sing-box
+      PYTHONUNBUFFERED: "1"
     permissions:
       contents: write
     outputs:
@@ -27,7 +28,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          fetch-depth: 0
+          fetch-depth: 20
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
