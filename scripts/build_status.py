@@ -125,15 +125,15 @@ LOCALES = {
     # tz, time label, labels (pool, tcp, ru, updated), stars text, stars tail, rtl, digits
     "ru": ("Europe/Moscow", "МСК", ("все конфиги", "прошли проверку", "основной список (RU)", "последнее обновление"),
            "{n} звёзд на GitHub", "Поставьте звезду, чтобы не потерять проект", False, None),
-    "en": ("UTC", "UTC", ("all configs", "passed a real test", "main list (RU)", "last update"),
+    "en": ("UTC", "UTC", ("all configs", "passed a real test", "top list", "last update"),
            "{n} stars on GitHub", "Star it so you don't lose the project", False, None),
-    "zh": ("Asia/Shanghai", "北京", ("节点总数", "通过真实测试", "主列表（RU）", "最后更新"),
+    "zh": ("Asia/Shanghai", "北京", ("节点总数", "通过真实测试", "中国列表", "最后更新"),
            "GitHub 上 {n} 颗星", "点 Star，以免找不到项目", False, None),
-    "fa": ("Asia/Tehran", "تهران", ("کانفیگ در مجموعه", "تست واقعی موفق", "لیست اصلی (RU)", "آخرین به‌روزرسانی"),
+    "fa": ("Asia/Tehran", "تهران", ("کانفیگ در مجموعه", "تست واقعی موفق", "لیست ایران", "آخرین به‌روزرسانی"),
            "{n} ستاره در GitHub", "با ستاره، پروژه را گم نکنید", True, "۰۱۲۳۴۵۶۷۸۹"),
-    "tr": ("Europe/Istanbul", "TSİ", ("havuzdaki yapılandırma", "gerçek testi geçti", "ana liste (RU)", "son güncelleme"),
+    "tr": ("Europe/Istanbul", "TSİ", ("havuzdaki yapılandırma", "gerçek testi geçti", "Türkiye listesi", "son güncelleme"),
            "GitHub'da {n} yıldız", "Yıldız ver, projeyi kaybetme", False, None),
-    "ar": ("Asia/Riyadh", "مكة", ("إعداد في المجموعة", "اجتازت اختباراً فعلياً", "القائمة الرئيسية (RU)", "آخر تحديث"),
+    "ar": ("Asia/Riyadh", "مكة", ("إعداد في المجموعة", "اجتازت اختباراً فعلياً", "القائمة العربية", "آخر تحديث"),
            "{n} نجمة على GitHub", "أضف نجمة كي لا تفقد المشروع", True, None),
 }
 
@@ -190,8 +190,9 @@ def localized_cards(counts, stars, now):
     for code, (tz, tzlabel, labels, s_label, s_tail, rtl, digits) in LOCALES.items():
         local = now.astimezone(ZoneInfo(tz))
         upd = localize_digits(local.strftime("%d.%m %H:%M") + " " + tzlabel, digits)
-        # same order as everywhere: main (RU) → all → tested → updated
-        order = (("ru", 2), ("all", 0), ("tcp_reachable", 1))
+        # same order as everywhere: the list of this language → all → tested → updated
+        own = {"en": "top100", "zh": "china", "fa": "iran", "tr": "turkey", "ar": "arab"}.get(code, "ru")
+        order = ((own, 2), ("all", 0), ("tcp_reachable", 1))
         items = [(localize_digits(fmt(counts[k]), digits), labels[i]) for k, i in order] + [(upd, labels[3])]
         n = localize_digits(fmt(stars), digits) if stars is not None else "★"
         for theme in THEMES:

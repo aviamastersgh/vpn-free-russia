@@ -34,7 +34,7 @@ SRC, OUT = ROOT / "site", ROOT / "_site"
 SITE = "https://aviamastersgh.github.io/vpn-free-russia/"
 GH = "https://github.com/aviamastersgh/vpn-free-russia"
 RAW = "https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/"
-FILES = {"verified": "verified_configs.txt", "ru": "ru_configs.txt", "all": "all_configs.txt"}
+FILES = {k: f"{k}_configs.txt" for k in ("verified", "ru", "all", "top100", "iran", "china", "turkey", "arab")}
 MIRRORS = ["https://cdn.jsdelivr.net/gh/aviamastersgh/vpn-free-russia@main/{file}",
            "https://raw.githack.com/aviamastersgh/vpn-free-russia/main/{file}"]
 E = html.escape
@@ -201,7 +201,7 @@ def page(lang, path, title, desc, body, depth, *, alternates=None, jsonld=None, 
 
 # ---------------------------------------------------------------- connect panel
 
-def deep(app, key="ru"):
+def deep(app, key):
     url = RAW + FILES[key]
     return DEEPLINKS[app].replace("{u}", url).replace("{e}", quote(url, safe="")).replace("{n}", "vpn-free-russia") if app in DEEPLINKS else ""
 
@@ -224,20 +224,21 @@ def panel(lang, place, up=""):
     """Device, app, one button. Works without JavaScript too: every link is already in the page."""
     t, u = LANGS[lang], UI[lang]
     apps = panel_for(lang)
+    main_list = t["tabs"][0][0]  # every language starts with the list made for its country
     tabs = "".join(f'<button type="button" role="tab" data-key="{k}" aria-selected="{str(i == 0).lower()}">{ICON[DEVICE_ICON[k]]}<span>{E(n)}</span></button>' for i, (k, n) in enumerate(t["devices"]))
     groups = ""
     for i, (dev, _) in enumerate(t["devices"]):
         app, get, note = apps[dev][0]
-        others = "".join(f'<a class="app" href="{E(deep(a) or g)}" data-pick="{a}" data-get="{E(g)}" data-note="{E(u["notes"][n])}">{tile(a, up)}<span>{a}</span></a>' for a, g, n in apps[dev])
+        others = "".join(f'<a class="app" href="{E(deep(a, main_list) or g)}" data-pick="{a}" data-get="{E(g)}" data-note="{E(u["notes"][n])}">{tile(a, up)}<span>{a}</span></a>' for a, g, n in apps[dev])
         groups += f"""<div class="dev" data-dev="{dev}"{'' if i == 0 else ' hidden'}>
 <div class="app-main">{tile(app, up)}<div><b data-name>{app}</b><small data-note>{E(u['notes'][note])}</small></div>
 <a class="btn btn-ghost btn-sm" data-get-link href="{E(get)}" rel="noopener" data-ev="download_click-{app.lower()}">{ICON['download']}{E(u['get'])}</a></div>
-<a class="btn btn-primary btn-xl" data-main href="{E(deep(app))}" data-app="{app}">{ICON['link']}<span>{E(u['connect'].format(app=app))}</span></a>
+<a class="btn btn-primary btn-xl" data-main href="{E(deep(app, main_list))}" data-app="{app}">{ICON['link']}<span>{E(u['connect'].format(app=app))}</span></a>
 <p class="hint" data-hint>{E(u['connect_p'].format(app=app))}</p>
 <div class="miss" data-miss hidden>{ICON['alert']}<div><b data-miss-h>{E(u['miss'].format(app=app))}</b><p>{E(u['miss_p'])}</p></div></div>
 <div class="others"><span>{E(u['other'])}</span><div class="apps">{others}</div></div></div>"""
     lists = "".join(f'<button type="button" role="tab" data-key="{k}" data-hint="{E(h)}" aria-selected="{str(i == 0).lower()}">{E(n)}</button>' for i, (k, n, h) in enumerate(t["tabs"]))
-    first = FILES[t["tabs"][0][0]]
+    first = FILES[main_list]
     mirrors = "".join(f'<li data-mirror="{m}"><code>{E(m.format(file=first))}</code><button class="copy icon" type="button" data-copy="{E(m.format(file=first))}" data-ev-copy="mirror" aria-label="{E(t["copy_short"])}">{ICON["copy"]}</button></li>' for m in MIRRORS)
     # the README button lands here: without this block a phone visitor sees no way to the bot
     rescue = f"""<div class="rescue"><b>{E(u['rescue_h'])}</b><p>{E(u['rescue_p'])}</p>
@@ -552,7 +553,7 @@ def family_page():
         store = next(g for a, g, _ in panel_for("ru")[k] if a == app)
         blocks += f"""<div class="fam-phone" data-fam="{k}"><h2 class="fam-name">{name}</h2><ol class="fam-steps">
 <li><a class="btn btn-primary btn-xl" href="{E(store)}" rel="noopener" data-get-link data-ev="download_click-{app.lower()}.family">{ICON['download']}<span>{get}</span></a><p>{get_p}</p></li>
-<li><a class="btn btn-primary btn-xl" href="{E(deep(app))}" data-fam-open="{app}">{ICON['link']}<span>Добавить серверы</span></a><p>Нажмите, когда приложение уже установлено. Оно откроется и предложит добавить список – согласитесь.</p>
+<li><a class="btn btn-primary btn-xl" href="{E(deep(app, "ru"))}" data-fam-open="{app}">{ICON['link']}<span>Добавить серверы</span></a><p>Нажмите, когда приложение уже установлено. Оно откроется и предложит добавить список – согласитесь.</p>
 <p class="fam-miss" role="status" hidden>{app} не открылся? Сначала установите его кнопкой выше, потом нажмите ещё раз.</p></li>
 <li><b>Включите VPN</b><p>{on_p}</p></li></ol></div>"""
     title, desc = "Как настроить VPN родителям: три шага и QR-код", "Страница, которую можно переслать маме, папе или бабушке: две большие кнопки, три шага и QR-код. Бесплатный VPN на Android и iPhone без регистрации."
@@ -623,8 +624,8 @@ def stats_page(lang, status):
 def method_page(lang):
     t = LANGS[lang]
     paras = "".join(f"<p>{E(p)}</p>" for p in t["method_body"])
-    sources = ["barry-far/V2ray-Configs", "mahdibland/V2RayAggregator", "igareck/vpn-configs-for-russia", "Pawdroid/Free-servers",
-               "peasoft/NoMoreWalls", "freefq/free", "ermaozi/get_subscribe", "aiboboxx/v2rayfree"]
+    sources = ["igareck/vpn-configs-for-russia", "0xRadikal/Free-v2ray-Configs", "Au1rxx/free-vpn-subscriptions", "morpheusadam/v2ray-config",
+               "mahdibland/V2RayAggregator", "barry-far/V2ray-Config", "peasoft/NoMoreWalls", "ermaozi/get_subscribe", "Pawdroid/Free-servers"]
     src = "".join(f'<li><a href="https://github.com/{s}" rel="noopener">{s}</a></li>' for s in sources)
     body = f"""<div class="wrap plain"><div>
 <article class="prose"><h1>{E(t['method_h'])}</h1>{paras}<h2>{E(t['sources_h'])}</h2><ul>{src}</ul></article></div></div>"""

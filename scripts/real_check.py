@@ -31,7 +31,7 @@ import fetch_vpn as F
 ROOT = Path(__file__).resolve().parents[1]
 XRAY = os.environ.get("XRAY_BIN", "xray")
 SING = os.environ.get("SINGBOX_BIN", "sing-box")
-BATCH, WORKERS, TIMEOUT = 150, 150, 8
+BATCH, PARALLEL, TIMEOUT = 150, 4, 6  # servers per core process, processes at once, seconds
 BUDGET = int(os.environ.get("CHECK_BUDGET", "1500"))  # seconds for both rounds
 MAX_VERIFIED, TOP, MAX_COUNTRY, MIN_OK = 500, 100, 200, 50
 BOT = "https://t.me/NosokVPNBot?start=partner_p1_UAkMu8Tkt2ADfJufdfA"
@@ -252,34 +252,38 @@ def wait_port(port, proc, limit=15):
     return False
 
 
+def run_batch(core, items, base, rnd, ctx, deadline):
+    if time.monotonic() > deadline:
+        print(f"[WARN] time budget is over, {len(items)} servers of round {rnd} skipped ({core})")
+        return {}
+    with tempfile.TemporaryDirectory() as folder:
+        items = accepted(core, items, base, folder)
+        if not items:
+            return {}
+        order, cfg = config(core, items, base)
+        path = Path(folder) / "c.json"
+        path.write_text(json.dumps(cfg))
+        cmd = [XRAY, "run", "-c", str(path)] if core == "xray" else [SING, "run", "-c", str(path)]
+        proc = subprocess.Popen(cmd, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        try:
+            if not wait_port(base + len(order) - 1, proc):
+                return {}
+            with ThreadPoolExecutor(BATCH) as pool:
+                return {i: r for i, r in zip(order, pool.map(lambda n: probe(base + n, rnd, ctx), range(len(order)))) if r}
+        finally:
+            proc.kill()
+            proc.wait()
+
+
 def run_round(parsed, ids, rnd, deadline):
     """{index: (milliseconds, country)} for servers that answered."""
-    ctx, out, base = ssl.create_default_context(), {}, 20000
+    ctx, out, jobs = ssl.create_default_context(), {}, []
     for core in ("xray", "sing-box"):
         mine = [(i, parsed[i]) for i in ids if (parsed[i]["proto"] in ("hysteria2", "tuic")) == (core == "sing-box")]
-        for a in range(0, len(mine), BATCH):
-            if time.monotonic() > deadline:
-                print(f"[WARN] time budget is over, {len(mine) - a} servers of round {rnd} skipped ({core})")
-                break
-            with tempfile.TemporaryDirectory() as folder:
-                items = accepted(core, mine[a:a + BATCH], base, folder)
-                if not items:
-                    continue
-                order, cfg = config(core, items, base)
-                path = Path(folder) / "c.json"
-                path.write_text(json.dumps(cfg))
-                cmd = [XRAY, "run", "-c", str(path)] if core == "xray" else [SING, "run", "-c", str(path)]
-                proc = subprocess.Popen(cmd, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-                try:
-                    if wait_port(base + len(order) - 1, proc):
-                        with ThreadPoolExecutor(WORKERS) as pool:
-                            for i, r in zip(order, pool.map(lambda n: probe(base + n, rnd, ctx), range(len(order)))):
-                                if r:
-                                    out[i] = r
-                finally:
-                    proc.kill()
-                    proc.wait()
-            base = 20000 if base > 50000 else base + BATCH  # fresh ports: the old ones may linger
+        jobs += [(core, mine[a:a + BATCH]) for a in range(0, len(mine), BATCH)]
+    with ThreadPoolExecutor(PARALLEL) as pool:  # own ports for every batch, below the range the system hands out
+        for part in pool.map(lambda j: run_batch(*j[1], 20000 + j[0] % 80 * BATCH, rnd, ctx, deadline), enumerate(jobs)):
+            out.update(part)
     return out
 
 
@@ -302,12 +306,23 @@ def disguised(d):
     return d["proto"] in ("hysteria2", "tuic") or d["sec"] in ("tls", "reality")
 
 
+def pick(rows, limit, cap):
+    """One server per address and a cap per exit country: GitHub checks from the US, so by speed alone American servers fill any list."""
+    out, hosts, per = [], set(), Counter()
+    for x in rows:
+        if x[1]["host"] not in hosts and per[x[3]] < cap and len(out) < limit:
+            out.append(x)
+            hosts.add(x[1]["host"])
+            per[x[3]] += 1
+    return out
+
+
 def country_list(ok, near, banned, first=()):
-    """ok: [(link, parsed, ms, cc)]. Tested-for-the-country first, then nearby exits, then speed."""
+    """ok: [(link, parsed, ms, cc)]. Tested for the country first, then exits in the order given, then the rest by speed."""
     rank = {c: n for n, c in enumerate(near)}
     good = [x for x in ok if x[3] not in banned and disguised(x[1])]
-    good.sort(key=lambda x: (key(x[1]) not in first, x[3] not in rank, x[1]["sec"] != "reality" and x[1]["proto"] != "hysteria2", x[2]))
-    return good[:MAX_COUNTRY]
+    good.sort(key=lambda x: (key(x[1]) not in first, rank.get(x[3], 99), x[1]["sec"] != "reality" and x[1]["proto"] != "hysteria2", x[2]))
+    return pick(good, MAX_COUNTRY, 40)
 
 
 def write(name, title, rows, ts):
@@ -363,15 +378,8 @@ def main():
     print("[BY PROTOCOL]", dict(Counter(x[1]["proto"] for x in ok)), "[EXITS]", dict(Counter(x[3] for x in ok).most_common(12)))
 
     ts = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
-    write("verified_configs.txt", "Tested VPN configs", ok[:MAX_VERIFIED], ts)
-    # One server per address and no more than 25 per exit country, so a single host cannot fill the top.
-    top, hosts, per = [], set(), Counter()
-    for x in ok:
-        if x[1]["host"] not in hosts and per[x[3]] < 25 and disguised(x[1]):
-            top.append(x)
-            hosts.add(x[1]["host"])
-            per[x[3]] += 1
-    write("top100_configs.txt", "Top 100 tested VPN configs", top[:TOP], ts)
+    write("verified_configs.txt", "Tested VPN configs", pick(ok, MAX_VERIFIED, 80), ts)
+    write("top100_configs.txt", "Top 100 tested VPN configs", pick([x for x in ok if disguised(x[1])], TOP, 15), ts)
 
     iran = {key(d) for u in IRAN_SOURCES for d in map(parse, F.extract_configs(F.fetch_url(u))) if d}
     for name, (near, banned) in COUNTRIES.items():

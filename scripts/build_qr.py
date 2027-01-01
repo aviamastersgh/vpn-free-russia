@@ -9,7 +9,7 @@ import segno
 
 RAW = "https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/"
 SITE = "https://aviamastersgh.github.io/vpn-free-russia/"
-CODES = {"ru": RAW + "ru_configs.txt", "verified": RAW + "verified_configs.txt", "all": RAW + "all_configs.txt", "family": SITE + "roditelyam/"}
+CODES = {"ru": RAW + "ru_configs.txt", "verified": RAW + "verified_configs.txt", "all": RAW + "all_configs.txt", **{k: f"{RAW}{k}_configs.txt" for k in ("top100", "iran", "china", "turkey", "arab")}, "family": SITE + "roditelyam/"}
 # the README shows a code next to every mirror as well
 CDN = "https://cdn.jsdelivr.net/gh/aviamastersgh/vpn-free-russia@main/"
 HACK = "https://raw.githack.com/aviamastersgh/vpn-free-russia/main/"
