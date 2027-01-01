@@ -184,7 +184,7 @@
     /* README buttons: ?auto=1&list=ru. An app is opened without a click only on this special link, never on a page from search.
        Android tries apps one by one, iOS tries one app. Every step has a number, so the chain cannot loop */
     const st = $("#auto-status"), q = new URLSearchParams(location.search);
-    const listQ = Object.hasOwn(T.lists, q.get("list")) ? q.get("list") : "ru";
+    const listQ = $$("#sub-seg [data-key]").map((b) => b.dataset.key).includes(q.get("list")) ? q.get("list") : $("#sub-seg [data-key]").dataset.key; /* an old link may name a list this language no longer shows */
     if (q.get("list")) setList(listQ);
     const source = new URLSearchParams([...q].filter(([k, v]) => /^(utm_(source|medium|campaign|content|term)|ref)$/.test(k) && /^[\w.~-]{1,60}$/.test(v)));
     if (st && T.autoChain && ["1", "done"].includes(q.get("auto"))) {
@@ -275,7 +275,7 @@
     }
   };
 
-  let currentList = "ru";
+  let currentList = $("#servers-seg [data-key]", box)?.dataset.key || "ru";
   const load = async (key) => {
     currentList = key;
     $(".servers-start", box).hidden = true; $(".servers-body", box).hidden = false;

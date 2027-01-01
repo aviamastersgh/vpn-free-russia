@@ -175,8 +175,8 @@ summary .i:last-child{margin-inline-start:auto;transition:transform .15s;transfo
 .more summary{display:flex;align-items:center;gap:9px;color:var(--text);font-weight:600;font-size:14px;min-height:36px}
 .more[open]{display:grid;gap:10px}
 .more[open] summary{margin-bottom:8px}
-.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:4px;padding:4px;background:var(--tint);border-radius:12px}
-.seg button{border:0;background:none;min-height:38px;padding:4px 10px;border-radius:9px;font:600 14px var(--font);color:var(--muted);cursor:pointer}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(auto,1fr);gap:4px;padding:4px;background:var(--tint);border-radius:12px}
+.seg button{border:0;background:none;min-height:38px;padding:4px clamp(2px,1.3vw,10px);border-radius:9px;font:600 14px var(--font);color:var(--muted);cursor:pointer}
 .seg [aria-selected=true]{background:var(--surface);color:var(--ink);box-shadow:0 1px 3px rgba(15,27,51,.14)}
 .more .hint{margin:10px 0}
 .mirrors{list-style:none;display:grid;gap:6px}
@@ -370,3 +370,4 @@ footer nav a{color:var(--text);padding:6px 0}
 .fam-bot small{color:var(--muted);font-size:13px}
 @media (max-width:900px){.fam{grid-template-columns:1fr;gap:36px;padding-block:22px 48px}.fam-send{border:0;border-top:1px solid var(--line);padding:28px 0 0;max-width:560px}}
 @media (max-width:480px){.fam h1{font-size:30px}.fam .lead{font-size:18px;margin:8px 0 16px}.fam-steps{gap:16px}.fam-seg{margin-bottom:16px}.fam-steps li{grid-template-columns:32px minmax(0,1fr);column-gap:8px}.fam-steps p,.fam-help{font-size:17px}.qr-in{gap:12px}.qr-in img{width:140px}}
+@media(max-width:340px){.seg button{font-size:12px;padding:4px 1px}}
