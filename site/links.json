@@ -168,6 +168,18 @@
   "art-site": {
    "place": "Блог, боковая панель",
    "program": "Носок VPN"
+  },
+  "proxy-readme": {
+   "place": "GitHub, free-proxy-russia, вверху",
+   "program": "Носок VPN"
+  },
+  "proxy-partner": {
+   "place": "GitHub, free-proxy-russia, блок «Партнёры»",
+   "program": "Носок VPN"
+  },
+  "proxy-site": {
+   "place": "Сайт «Бесплатные прокси»",
+   "program": "Носок VPN"
   }
  }
 }

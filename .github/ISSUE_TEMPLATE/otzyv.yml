@@ -1,0 +1,30 @@
+name: Отзыв
+description: Что помогло, а что было неудобно или непонятно
+title: "[Отзыв] "
+labels: [feedback]
+body:
+  - type: dropdown
+    id: result
+    attributes:
+      label: Получилось решить задачу?
+      options: [Да, Частично, Нет]
+    validations:
+      required: true
+  - type: textarea
+    id: text
+    attributes:
+      label: Что понравилось и что мешало
+      description: Плохой отзыв полезен не меньше хорошего
+    validations:
+      required: true
+  - type: input
+    id: place
+    attributes:
+      label: О какой странице или файле речь
+  - type: checkboxes
+    id: safe
+    attributes:
+      label: Перед отправкой
+      options:
+        - label: В тексте нет ключей, паролей и личных данных
+          required: true
