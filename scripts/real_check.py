@@ -27,7 +27,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 import fetch_vpn as F
-from sub_head import sub_head
+from sub_head import happ_routing, sub_head
 
 ROOT = Path(__file__).resolve().parents[1]
 XRAY = os.environ.get("XRAY_BIN", "xray")
@@ -35,6 +35,8 @@ SING = os.environ.get("SINGBOX_BIN", "sing-box")
 BATCH, PARALLEL, TIMEOUT = 150, 4, 6  # servers per core process, processes at once, seconds
 BUDGET = int(os.environ.get("CHECK_BUDGET", "1500"))  # seconds for both rounds
 MAX_VERIFIED, TOP, MAX_COUNTRY, MIN_OK = 500, 100, 200, 50
+MAX_HAPP, MIN_HAPP = 50, 10  # servers in the Happ list; each comes twice
+FRAGMENT, NOISES = "50-100,10-20,tlshello", "rand,50-150,10-50,ip"  # length, interval, packets; type, packet, delay, where
 BOT = "https://t.me/NosokVPNBot?start=partner_p1_UAkMu8Tkt2ADfJufdfA"
 REPO = "github.com/aviamastersgh/vpn-free-russia"
 TAG = "vpn-free-russia"
@@ -168,13 +170,19 @@ def sing_out(d, tag):
 
 def config(core, items, base):
     """items: [(index, parsed)] → core config with one local SOCKS port per server."""
+    length, interval, packets = FRAGMENT.split(",")
     if core == "xray":
         outs = [(i, xray_out(d, f"o{i}")) for i, d in items]
         outs = [(i, o) for i, o in outs if o]
+        split = [i for i, d in items if d.get("frag")]
+        for i, o in outs:
+            if i in split:  # the same splitting Happ does for "fragment=" in the link
+                o["streamSettings"]["sockopt"] = {"dialerProxy": "frag"}
+        extra = [{"tag": "frag", "protocol": "freedom", "settings": {"fragment": {"packets": packets, "length": length, "interval": interval}}}] if split else []
         return [i for i, _ in outs], {
             "log": {"loglevel": "none"},
             "inbounds": [{"tag": f"i{i}", "listen": "127.0.0.1", "port": base + n, "protocol": "socks", "settings": {"udp": False}} for n, (i, _) in enumerate(outs)],
-            "outbounds": [o for _, o in outs],
+            "outbounds": [o for _, o in outs] + extra,
             "routing": {"rules": [{"type": "field", "inboundTag": [f"i{i}"], "outboundTag": f"o{i}"} for i, _ in outs]}}
     return [i for i, _ in items], {
         "log": {"disabled": True}, "dns": {"servers": [{"type": "local", "tag": "l"}]},
@@ -335,6 +343,34 @@ def write(name, title, rows, ts):
     print(f"[SAVE] {name}: {len(lines)}")
 
 
+def happ_link(link):
+    """The same server with the splitting and noise settings Happ reads from the link (vless and trojan only)."""
+    base, _, name = link.partition("#")
+    p = U.urlsplit(base)
+    q = [x for x in p.query.split("&") if x and x.split("=")[0] not in ("fragment", "noises")]
+    return U.urlunsplit(p._replace(query="&".join(q + [f"fragment={FRAGMENT}", f"noises={NOISES}"]))) + "#" + name
+
+
+def write_happ(rows, ts, deadline):
+    """happ_configs.txt: every server as it is and with splitting. The split variant is listed only if it loaded a page too."""
+    rows = pick([x for x in rows if x[1]["proto"] in ("vless", "trojan") and x[1]["sec"] in ("tls", "reality") and x[3] != "RU"], MAX_HAPP * 2, 20)
+    good = run_round([{**x[1], "frag": True} for x in rows], range(len(rows)), 2, deadline)
+    rows = [x for i, x in enumerate(rows) if i in good][:MAX_HAPP]
+    print(f"[HAPP] {len(good)} servers also work with splitting")
+    if len(rows) < MIN_HAPP:
+        print("[WARN] too few for the Happ list, the previous one stays", file=sys.stderr)
+        return
+    seen, lines = Counter(), []
+    for link, _, _, cc in rows:
+        seen[cc] += 1
+        name = f"{flag(cc)} {cc} {seen[cc]:02d}"
+        lines += [rename(link, f"{name} | {TAG}"), rename(happ_link(link), f"{name} обход | {TAG}")]
+    name = "happ_configs.txt"
+    (ROOT / name).write_text(sub_head(name) + f"# Подписка для Happ | {REPO}\n# Обновлено: {ts}\n# Строк: {len(lines)}, каждый сервер в двух вариантах\n"
+                             f"# Партнёр, Носок VPN: {BOT}\n#\n{happ_routing()}\n" + "\n".join(lines) + "\n", encoding="utf-8")
+    print(f"[SAVE] {name}: {len(lines)}")
+
+
 def main():
     start = time.monotonic()
     path = ROOT / "all_configs.txt"
@@ -381,6 +417,8 @@ def main():
     ts = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
     write("verified_configs.txt", "Tested VPN configs", pick(ok, MAX_VERIFIED, 80), ts)
     write("top100_configs.txt", "Top 100 tested VPN configs", pick([x for x in ok if disguised(x[1])], TOP, 15), ts)
+
+    write_happ(ok, ts, time.monotonic() + 180)
 
     iran = {key(d) for u in IRAN_SOURCES for d in map(parse, F.extract_configs(F.fetch_url(u))) if d}
     for name, (near, banned) in COUNTRIES.items():

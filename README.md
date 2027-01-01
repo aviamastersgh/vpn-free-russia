@@ -158,6 +158,7 @@ https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/ru_configs.
 | Интернет в России, в том числе мобильный с белыми списками – основной файл | [`ru_configs.txt`](https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/ru_configs.txt) |
 | Основной не подошёл – второй шаг, все доступные варианты | [`all_configs.txt`](https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/all_configs.txt) |
 | Нужен короткий быстрый список – 100 лучших серверов последней проверки | [`top100_configs.txt`](https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/top100_configs.txt) |
+| Пользуетесь приложением Happ – серверы сразу с настройками сети и маршрутизацией | [`happ_configs.txt`](https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/happ_configs.txt) |
 | Нужны только серверы, через которые открылась страница | [`verified_configs.txt`](https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/verified_configs.txt) |
 | Нужна стабильность без постоянной смены публичных серверов | [Персональный стабильный VPN →](https://t.me/NosokVPNBot?start=partner_p1_UAkMu8Tkt2ADfJufdfA) |
 

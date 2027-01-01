@@ -45,6 +45,15 @@ class Links(unittest.TestCase):
         got = [x[0] for x in r.country_list(ok, ("TR",), {"RU"}, {r.key(ok[3][1])})]
         self.assertEqual(got, ["d", "b", "a"])  # tested for the country, nearby, the rest; Russian exit and bare traffic are out
 
+    def test_happ_variant_is_the_same_server(self):
+        link = f"vless://{UID}@1.2.3.4:443?security=reality&pbk=k&sni=a.com&fragment=1,2&path=%2Fa%3Fb#n"
+        new = r.happ_link(link)
+        self.assertEqual(r.key(r.parse(new)), r.key(r.parse(link)))
+        self.assertEqual(new.count("fragment="), 1)
+        self.assertIn("fragment=50-100,10-20,tlshello&noises=rand,50-150,10-50,ip#n", new)
+        _, cfg = r.config("xray", [(0, {**r.parse(link), "frag": True})], 20000)
+        self.assertEqual(cfg["outbounds"][0]["streamSettings"]["sockopt"]["dialerProxy"], cfg["outbounds"][1]["tag"])
+
     def test_one_country_cannot_fill_a_list(self):
         rows = [(f"u{i}", {"host": f"h{i}"}, i, "US") for i in range(9)] + [("same", {"host": "h0"}, 9, "DE"), ("de", {"host": "x"}, 10, "DE")]
         self.assertEqual([x[0] for x in r.pick(rows, 5, 3)], ["u0", "u1", "u2", "de"])

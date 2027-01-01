@@ -58,7 +58,7 @@ jobs:
       - name: Validate generated files
         run: |
           set -euo pipefail
-          for file in all_configs.txt verified_configs.txt ru_configs.txt top100_configs.txt iran_configs.txt china_configs.txt turkey_configs.txt arab_configs.txt; do
+          for file in all_configs.txt verified_configs.txt ru_configs.txt top100_configs.txt happ_configs.txt iran_configs.txt china_configs.txt turkey_configs.txt arab_configs.txt; do
             test -s "$file"
             python3 -c 'import sys; sys.exit(1 if b"\x00" in open(sys.argv[1],"rb").read() else 0)' "$file"
             iconv -f UTF-8 -t UTF-8 "$file" >/dev/null
@@ -78,7 +78,7 @@ jobs:
           set -euo pipefail
           git config user.name "vpn-bot"
           git config user.email "bot@vpn-free-russia"
-          FILES="all_configs.txt verified_configs.txt ru_configs.txt top100_configs.txt iran_configs.txt china_configs.txt turkey_configs.txt arab_configs.txt README.md status.json stats assets/badges"
+          FILES="all_configs.txt verified_configs.txt ru_configs.txt top100_configs.txt happ_configs.txt iran_configs.txt china_configs.txt turkey_configs.txt arab_configs.txt README.md status.json stats assets/badges"
           git add $FILES
           if git diff --cached --quiet; then
             echo "changed=false" >> "$GITHUB_OUTPUT"
