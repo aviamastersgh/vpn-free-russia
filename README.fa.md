@@ -14,12 +14,12 @@
 
 <div align="center">
 
-# 🇮🇷 کانفیگ رایگان V2Ray برای ایران — فیلترشکن VLESS Reality، Hysteria2، Trojan
+# 🇮🇷 کانفیگ رایگان V2Ray برای ایران — فیلترشکن VLESS Reality با لینک سابسکریپشن تست‌شده
 
-**سابسکریپشن رایگان و عمومی V2Ray / Xray: VLESS Reality، Hysteria2، Trojan، VMess، Shadowsocks و TUIC — از منابع عمومی جمع‌آوری، حذف تکراری و تقریباً هر ۲ ساعت با TCP بررسی می‌شود.**
+**کانفیگ رایگان v2ray و فیلترشکن: VLESS Reality، Hysteria2، Trojan، VMess، Shadowsocks و TUIC. تقریباً هر ۲ ساعت از طریق هر سرور یک صفحه واقعی باز می‌شود و فقط سرورهای سالم در لیست‌های تست‌شده می‌مانند.**
 
 <p>
-<a href="https://aviamastersgh.github.io/vpn-free-russia/fa/import/?auto=1&list=ru"><img src="assets/buttons/free-fa.svg" alt="دریافت کانفیگ رایگان — بدون ثبت‌نام و پرداخت" height="76"></a>
+<a href="https://aviamastersgh.github.io/vpn-free-russia/fa/import/?auto=1&list=iran"><img src="assets/buttons/free-fa.svg" alt="دریافت کانفیگ رایگان — بدون ثبت‌نام و پرداخت" height="76"></a>
 <a href="https://github.com/aviamastersgh/vpn-free-russia"><img src="assets/buttons/star-fa.svg" alt=" حمایت از پروژه — برای شما رایگان، برای ما مهم" height="76"></a>
 </p>
 
@@ -39,7 +39,7 @@
 **۱. لینک سابسکریپشن را کپی کنید**
 
 ```text
-https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/ru_configs.txt
+https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/iran_configs.txt
 ```
 
 قدم دوم – اگر سرور کارآمد در لیست اصلی کم است:
@@ -56,16 +56,17 @@ https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/all_configs
 
 | فایل | توضیح | لینک |
 |---|---|---|
-| `ru_configs.txt` | لیست اصلی. سرورهای روی رنج IP روسیه، انتخاب‌شده برای شبکه‌های دارای لیست سفید | [raw](https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/ru_configs.txt) |
-| `all_configs.txt` | قدم دوم: کل مجموعه بدون تکرار (حدود ۱۱٬۰۰۰)، سرورهای روسیه در ابتدا | [raw](https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/all_configs.txt) |
-| `verified_configs.txt` | فقط سرورهایی که تست TCP را رد کرده‌اند (حداکثر ۵۰۰) | [raw](https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/verified_configs.txt) |
+| `iran_configs.txt` | از اینجا شروع کنید. ابتدا سرورهایی که پروژه‌های دیگر برای ایران تست کرده‌اند، سپس سرورهای نزدیک | [raw](https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/iran_configs.txt) |
+| `top100_configs.txt` | ۱۰۰ سرور سریع‌تر در آخرین تست | [raw](https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/top100_configs.txt) |
+| `verified_configs.txt` | سرورهایی که تست واقعی را گذرانده‌اند (حداکثر ۵۰۰) | [raw](https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/verified_configs.txt) |
+| `all_configs.txt` | همه سرورهای پاسخگو، تست‌شده‌ها در ابتدا | [raw](https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/all_configs.txt) |
 
 داخل برنامه VPN اسکن کنید («+» و سپس اسکن QR). دوربین معمولی فقط متن نشان می‌دهد.
 
 <details>
-<summary>کد QR – <code>ru_configs.txt</code></summary>
+<summary>کد QR – <code>iran_configs.txt</code></summary>
 <br>
-<img src="site/assets/qr/ru.svg" width="200" alt="کد QR – ru_configs.txt">
+<img src="site/assets/qr/iran.svg" width="200" alt="کد QR – iran_configs.txt">
 </details>
 
 <details>
@@ -75,17 +76,17 @@ https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/all_configs
 </details>
 
 <details>
-<summary>کد QR – <code>verified_configs.txt</code></summary>
+<summary>کد QR – <code>top100_configs.txt</code></summary>
 <br>
-<img src="site/assets/qr/verified.svg" width="200" alt="کد QR – verified_configs.txt">
+<img src="site/assets/qr/top100.svg" width="200" alt="کد QR – top100_configs.txt">
 </details>
 
 ## 🪞 لینک‌های جایگزین (اگر raw.githubusercontent.com فیلتر است)
 
 ```text
-https://cdn.jsdelivr.net/gh/aviamastersgh/vpn-free-russia@main/ru_configs.txt
-https://raw.githack.com/aviamastersgh/vpn-free-russia/main/ru_configs.txt
-https://cdn.jsdelivr.net/gh/aviamastersgh/vpn-free-russia@main/verified_configs.txt
+https://cdn.jsdelivr.net/gh/aviamastersgh/vpn-free-russia@main/iran_configs.txt
+https://raw.githack.com/aviamastersgh/vpn-free-russia/main/iran_configs.txt
+https://cdn.jsdelivr.net/gh/aviamastersgh/vpn-free-russia@main/top100_configs.txt
 https://cdn.jsdelivr.net/gh/aviamastersgh/vpn-free-russia@main/all_configs.txt
 ```
 
@@ -114,9 +115,9 @@ https://cdn.jsdelivr.net/gh/aviamastersgh/vpn-free-russia@main/all_configs.txt
 
 ## 🔬 روش بررسی
 
-GitHub Actions تقریباً هر ۲ ساعت کانفیگ‌ها را از منابع عمومی جمع می‌کند، موارد تکراری و خراب را حذف می‌کند و بررسی می‌کند که `host:port` هر سرور **اتصال TCP** را می‌پذیرد یا نه. حداکثر ۵۰۰ مورد در `verified_configs.txt` قرار می‌گیرد.
+GitHub Actions تقریباً هر ۲ ساعت کانفیگ‌ها را از منابع عمومی جمع و موارد تکراری را حذف می‌کند. سرورهای با پورت بسته کنار می‌روند و از طریق هر سرور باقی‌مانده با هسته Xray یا sing-box یک **تونل واقعی** ساخته می‌شود؛ صفحه HTTPS با گواهی معتبر باید **دو بار** باز شود.
 
-تست TCP **ثابت نمی‌کند** که پروتکل VPN کار می‌کند و از سرورهای GitHub انجام می‌شود، نه از داخل ایران. سرعت، حریم خصوصی و کارکرد در شبکه شما تضمین نمی‌شود. آمار زنده: [`status.json`](status.json).
+تست از سرورهای GitHub انجام می‌شود، نه از داخل ایران: نشان می‌دهد سرور زنده است، نه اینکه حتماً در شبکه شما وصل می‌شود. سرعت و حریم خصوصی تضمین نمی‌شود. آمار زنده: [`status.json`](status.json).
 
 ## ❓ سوالات متداول
 
@@ -165,14 +166,15 @@ GitHub Actions تقریباً هر ۲ ساعت کانفیگ‌ها را از م�
 
 ## 🗂️ منابع
 
-1. [barry-far/V2ray-Configs](https://github.com/barry-far/V2ray-Configs)
-2. [mahdibland/V2RayAggregator](https://github.com/mahdibland/V2RayAggregator)
-3. [igareck/vpn-configs-for-russia](https://github.com/igareck/vpn-configs-for-russia)
-4. [Pawdroid/Free-servers](https://github.com/Pawdroid/Free-servers)
-5. [peasoft/NoMoreWalls](https://github.com/peasoft/NoMoreWalls)
-6. [freefq/free](https://github.com/freefq/free)
-7. [ermaozi/get_subscribe](https://github.com/ermaozi/get_subscribe)
-8. [aiboboxx/v2rayfree](https://github.com/aiboboxx/v2rayfree)
+1. [igareck/vpn-configs-for-russia](https://github.com/igareck/vpn-configs-for-russia)
+2. [0xRadikal/Free-v2ray-Configs](https://github.com/0xRadikal/Free-v2ray-Configs)
+3. [Au1rxx/free-vpn-subscriptions](https://github.com/Au1rxx/free-vpn-subscriptions)
+4. [morpheusadam/v2ray-config](https://github.com/morpheusadam/v2ray-config)
+5. [mahdibland/V2RayAggregator](https://github.com/mahdibland/V2RayAggregator)
+6. [barry-far/V2ray-Config](https://github.com/barry-far/V2ray-Config)
+7. [peasoft/NoMoreWalls](https://github.com/peasoft/NoMoreWalls)
+8. [ermaozi/get_subscribe](https://github.com/ermaozi/get_subscribe)
+9. [Pawdroid/Free-servers](https://github.com/Pawdroid/Free-servers)
 
 این سرورها متعلق به ما نیستند و دسترس‌پذیری آن‌ها تضمین نمی‌شود.
 

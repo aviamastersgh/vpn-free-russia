@@ -14,12 +14,12 @@
 
 <div align="center">
 
-# 🌍 Free VPN Configs — VLESS Reality, Hysteria2, Trojan for censored networks
+# 🌍 Free V2Ray configs and free VPN — VLESS Reality, Hysteria2, Trojan, tested every 2 hours
 
-**Free public V2Ray / Xray subscriptions: VLESS Reality, Hysteria2, Trojan, VMess, Shadowsocks and TUIC — collected from open sources, deduplicated and TCP-checked every ~2 hours.**
+**Free public V2Ray / Xray subscription: VLESS Reality, Hysteria2, Trojan, VMess, Shadowsocks and TUIC. Every ~2 hours each server is tested by loading a real page through it. Separate lists for Iran, China, Turkey, Arab countries and Russia.**
 
 <p>
-<a href="https://aviamastersgh.github.io/vpn-free-russia/en/import/?auto=1&list=ru"><img src="assets/buttons/free-en.svg" alt="Get free VPN configs — No sign-up, no payment" height="76"></a>
+<a href="https://aviamastersgh.github.io/vpn-free-russia/en/import/?auto=1&list=top100"><img src="assets/buttons/free-en.svg" alt="Get free VPN configs — No sign-up, no payment" height="76"></a>
 <a href="https://github.com/aviamastersgh/vpn-free-russia"><img src="assets/buttons/star-en.svg" alt=" Support the project — Free for you, important for us" height="76"></a>
 </p>
 
@@ -37,7 +37,7 @@
 **1. Copy the subscription URL**
 
 ```text
-https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/ru_configs.txt
+https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/top100_configs.txt
 ```
 
 Second step – if the main list has too few working servers:
@@ -54,16 +54,21 @@ https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/all_configs
 
 | File | What it is | Link |
 |---|---|---|
-| `ru_configs.txt` | Main list. Servers on Russian IP ranges picked for allowlist-restricted networks | [raw](https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/ru_configs.txt) |
-| `all_configs.txt` | Second step: full deduplicated pool (~11,000), Russian servers first | [raw](https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/all_configs.txt) |
-| `verified_configs.txt` | TCP-checked servers only (up to 500) | [raw](https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/verified_configs.txt) |
+| `top100_configs.txt` | Start here. The 100 fastest servers of the last test, one per address | [raw](https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/top100_configs.txt) |
+| `verified_configs.txt` | Up to 500 servers that passed the real test | [raw](https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/verified_configs.txt) |
+| `all_configs.txt` | Everything that answers, tested servers first | [raw](https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/all_configs.txt) |
+| `iran_configs.txt` | 🇮🇷 For Iran | [raw](https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/iran_configs.txt) |
+| `china_configs.txt` | 🇨🇳 For China | [raw](https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/china_configs.txt) |
+| `turkey_configs.txt` | 🇹🇷 For Turkey | [raw](https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/turkey_configs.txt) |
+| `arab_configs.txt` | 🇸🇦 For Arab countries | [raw](https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/arab_configs.txt) |
+| `ru_configs.txt` | 🇷🇺 For Russia, including mobile allowlists | [raw](https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/ru_configs.txt) |
 
 Scan inside the VPN app (“+”, then the QR scanner). A regular camera only shows text.
 
 <details>
-<summary>QR code – <code>ru_configs.txt</code></summary>
+<summary>QR code – <code>top100_configs.txt</code></summary>
 <br>
-<img src="site/assets/qr/ru.svg" width="200" alt="QR code – ru_configs.txt">
+<img src="site/assets/qr/top100.svg" width="200" alt="QR code – top100_configs.txt">
 </details>
 
 <details>
@@ -81,8 +86,8 @@ Scan inside the VPN app (“+”, then the QR scanner). A regular camera only sh
 ## 🪞 Mirrors (if raw.githubusercontent.com is blocked)
 
 ```text
-https://cdn.jsdelivr.net/gh/aviamastersgh/vpn-free-russia@main/ru_configs.txt
-https://raw.githack.com/aviamastersgh/vpn-free-russia/main/ru_configs.txt
+https://cdn.jsdelivr.net/gh/aviamastersgh/vpn-free-russia@main/top100_configs.txt
+https://raw.githack.com/aviamastersgh/vpn-free-russia/main/top100_configs.txt
 https://cdn.jsdelivr.net/gh/aviamastersgh/vpn-free-russia@main/verified_configs.txt
 https://cdn.jsdelivr.net/gh/aviamastersgh/vpn-free-russia@main/all_configs.txt
 ```
@@ -111,9 +116,9 @@ Mirrors may also be blocked in some networks; keep several URLs in your client.
 
 ## 🔬 How configs are checked
 
-Every ~2 hours GitHub Actions collects configs from public sources, removes duplicates and broken lines, and checks whether each server's `host:port` accepts a **TCP connection**. Up to 500 such configs go to `verified_configs.txt`.
+Every ~2 hours GitHub Actions collects configs from public sources and removes duplicates. Servers with a closed port are dropped. Through each remaining one a **real tunnel** is opened with the Xray or sing-box core, and an HTTPS page with a valid certificate has to load through it **twice**.
 
-A TCP check **does not prove** the VPN protocol works, and it runs from GitHub's servers — not from your country. Speed, privacy and availability in your network are not guaranteed. Live numbers: [`status.json`](status.json).
+The test runs from GitHub's servers, not from your country: it shows that a server is alive, not that it opens on your network. Speed and privacy are not guaranteed. Live numbers: [`status.json`](status.json).
 
 ## ❓ FAQ
 
@@ -134,7 +139,7 @@ No public VPN can promise that. Do not send sensitive data through unknown serve
 
 <details><summary><strong>Where can I get a free V2Ray / VLESS subscription link?</strong></summary>
 
-Copy `ru_configs.txt` from the quick start above – it is a standard subscription URL that v2rayNG, Hiddify, Karing, NekoBox and v2rayN import directly. It refreshes about every 2 hours.
+Copy `top100_configs.txt` from the quick start above – it is a standard subscription URL that v2rayNG, Hiddify, Karing, NekoBox and v2rayN import directly. It refreshes about every 2 hours.
 </details>
 
 <details><summary><strong>How do I add the subscription to Hiddify?</strong></summary>
@@ -162,14 +167,15 @@ Stars push the project up in GitHub search, so more people in restricted network
 
 ## 🗂️ Sources
 
-1. [barry-far/V2ray-Configs](https://github.com/barry-far/V2ray-Configs)
-2. [mahdibland/V2RayAggregator](https://github.com/mahdibland/V2RayAggregator)
-3. [igareck/vpn-configs-for-russia](https://github.com/igareck/vpn-configs-for-russia)
-4. [Pawdroid/Free-servers](https://github.com/Pawdroid/Free-servers)
-5. [peasoft/NoMoreWalls](https://github.com/peasoft/NoMoreWalls)
-6. [freefq/free](https://github.com/freefq/free)
-7. [ermaozi/get_subscribe](https://github.com/ermaozi/get_subscribe)
-8. [aiboboxx/v2rayfree](https://github.com/aiboboxx/v2rayfree)
+1. [igareck/vpn-configs-for-russia](https://github.com/igareck/vpn-configs-for-russia)
+2. [0xRadikal/Free-v2ray-Configs](https://github.com/0xRadikal/Free-v2ray-Configs)
+3. [Au1rxx/free-vpn-subscriptions](https://github.com/Au1rxx/free-vpn-subscriptions)
+4. [morpheusadam/v2ray-config](https://github.com/morpheusadam/v2ray-config)
+5. [mahdibland/V2RayAggregator](https://github.com/mahdibland/V2RayAggregator)
+6. [barry-far/V2ray-Config](https://github.com/barry-far/V2ray-Config)
+7. [peasoft/NoMoreWalls](https://github.com/peasoft/NoMoreWalls)
+8. [ermaozi/get_subscribe](https://github.com/ermaozi/get_subscribe)
+9. [Pawdroid/Free-servers](https://github.com/Pawdroid/Free-servers)
 
 We do not own these third-party servers and cannot guarantee their availability.
 

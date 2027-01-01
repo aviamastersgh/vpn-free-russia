@@ -14,12 +14,12 @@
 
 <div align="center">
 
-# 🇹🇷 Ücretsiz VPN Yapılandırmaları — VLESS Reality, Hysteria2, Trojan · Türkiye için
+# 🇹🇷 Ücretsiz VPN Türkiye — Discord ve engelli siteler için VLESS, Hysteria2, Trojan sunucuları
 
-**Ücretsiz, herkese açık V2Ray / Xray abonelikleri: VLESS Reality, Hysteria2, Trojan, VMess, Shadowsocks ve TUIC — açık kaynaklardan toplanır, tekrarlar silinir ve yaklaşık her 2 saatte bir TCP ile kontrol edilir.**
+**Türkiye için ücretsiz VPN aboneliği: VLESS Reality, Hysteria2, Trojan, VMess, Shadowsocks ve TUIC. Yaklaşık her 2 saatte bir her sunucu üzerinden gerçek bir sayfa açılarak test edilir.**
 
 <p>
-<a href="https://aviamastersgh.github.io/vpn-free-russia/tr/import/?auto=1&list=ru"><img src="assets/buttons/free-tr.svg" alt="Ücretsiz VPN al — Kayıt ve ödeme yok" height="76"></a>
+<a href="https://aviamastersgh.github.io/vpn-free-russia/tr/import/?auto=1&list=turkey"><img src="assets/buttons/free-tr.svg" alt="Ücretsiz VPN al — Kayıt ve ödeme yok" height="76"></a>
 <a href="https://github.com/aviamastersgh/vpn-free-russia"><img src="assets/buttons/star-tr.svg" alt=" Projeye destek ol — Senin için ücretsiz, bizim için önemli" height="76"></a>
 </p>
 
@@ -37,7 +37,7 @@
 **1. Abonelik bağlantısını kopyala**
 
 ```text
-https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/ru_configs.txt
+https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/turkey_configs.txt
 ```
 
 İkinci adım – ana listede çalışan sunucu azsa:
@@ -54,16 +54,17 @@ https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/all_configs
 
 | Dosya | Açıklama | Bağlantı |
 |---|---|---|
-| `ru_configs.txt` | Ana liste. Beyaz listeyle kısıtlanan ağlar için seçilmiş Rus IP aralıklarındaki sunucular | [raw](https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/ru_configs.txt) |
-| `all_configs.txt` | İkinci adım: tekrarsız tam havuz (~11.000), Rus sunucular önde | [raw](https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/all_configs.txt) |
-| `verified_configs.txt` | Yalnızca TCP kontrolünü geçen sunucular (en fazla 500) | [raw](https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/verified_configs.txt) |
+| `turkey_configs.txt` | Buradan başla. Bulgaristan, Romanya, Yunanistan, Almanya gibi yakın çıkışlar önde | [raw](https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/turkey_configs.txt) |
+| `top100_configs.txt` | Son testteki en hızlı 100 sunucu | [raw](https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/top100_configs.txt) |
+| `verified_configs.txt` | Gerçek testi geçen sunucular (en fazla 500) | [raw](https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/verified_configs.txt) |
+| `all_configs.txt` | Yanıt veren tüm sunucular, test edilenler başta | [raw](https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/all_configs.txt) |
 
 VPN uygulamasının içinden tarayın (“+”, ardından QR tarayıcı). Normal kamera yalnızca metin gösterir.
 
 <details>
-<summary>QR kod – <code>ru_configs.txt</code></summary>
+<summary>QR kod – <code>turkey_configs.txt</code></summary>
 <br>
-<img src="site/assets/qr/ru.svg" width="200" alt="QR kod – ru_configs.txt">
+<img src="site/assets/qr/turkey.svg" width="200" alt="QR kod – turkey_configs.txt">
 </details>
 
 <details>
@@ -73,17 +74,17 @@ VPN uygulamasının içinden tarayın (“+”, ardından QR tarayıcı). Normal
 </details>
 
 <details>
-<summary>QR kod – <code>verified_configs.txt</code></summary>
+<summary>QR kod – <code>top100_configs.txt</code></summary>
 <br>
-<img src="site/assets/qr/verified.svg" width="200" alt="QR kod – verified_configs.txt">
+<img src="site/assets/qr/top100.svg" width="200" alt="QR kod – top100_configs.txt">
 </details>
 
 ## 🪞 Aynalar (raw.githubusercontent.com engelliyse)
 
 ```text
-https://cdn.jsdelivr.net/gh/aviamastersgh/vpn-free-russia@main/ru_configs.txt
-https://raw.githack.com/aviamastersgh/vpn-free-russia/main/ru_configs.txt
-https://cdn.jsdelivr.net/gh/aviamastersgh/vpn-free-russia@main/verified_configs.txt
+https://cdn.jsdelivr.net/gh/aviamastersgh/vpn-free-russia@main/turkey_configs.txt
+https://raw.githack.com/aviamastersgh/vpn-free-russia/main/turkey_configs.txt
+https://cdn.jsdelivr.net/gh/aviamastersgh/vpn-free-russia@main/top100_configs.txt
 https://cdn.jsdelivr.net/gh/aviamastersgh/vpn-free-russia@main/all_configs.txt
 ```
 
@@ -111,9 +112,9 @@ Aynalar da bazı ağlarda engellenebilir; istemcide birkaç bağlantı tut.
 
 ## 🔬 Nasıl kontrol ediliyor
 
-GitHub Actions yaklaşık her 2 saatte bir açık kaynaklardan yapılandırmaları toplar, tekrarları ve bozuk satırları siler, her sunucunun `host:port` adresinin **TCP bağlantısı** kabul edip etmediğini kontrol eder. En fazla 500 tanesi `verified_configs.txt` dosyasına yazılır.
+GitHub Actions yaklaşık her 2 saatte bir açık kaynaklardan yapılandırmaları toplar ve tekrarları siler. Portu kapalı sunucular elenir, kalan her sunucu üzerinden Xray veya sing-box çekirdeğiyle **gerçek bir tünel** kurulur ve geçerli sertifikalı bir HTTPS sayfasının **iki kez** açılması gerekir.
 
-TCP kontrolü VPN protokolünün çalıştığını **kanıtlamaz** ve Türkiye'den değil, GitHub sunucularından yapılır. Hız, gizlilik ve senin ağında çalışma garanti edilmez. Canlı veriler: [`status.json`](status.json).
+Test Türkiye'den değil, GitHub sunucularından yapılır: sunucunun çalıştığını gösterir, senin ağında açılacağını garanti etmez. Hız ve gizlilik garanti edilmez. Canlı veriler: [`status.json`](status.json).
 
 ## ❓ SSS
 
@@ -135,6 +136,11 @@ Hiçbir herkese açık VPN bunu garanti edemez. Hassas verileri bilinmeyen sunuc
 <details><summary><strong>Türkiye'de ücretsiz VPN nasıl kullanılır?</strong></summary>
 
 Hızlı başlangıçtaki abonelik bağlantısını kopyala, v2rayNG, Hiddify veya Karing gibi ücretsiz bir istemciye ekle ve en düşük gecikmeli sunucuyu seç. Kayıt ve ödeme gerekmez.
+</details>
+
+<details><summary><strong>Discord ve Roblox için kullanılabilir mi?</strong></summary>
+
+Evet, trafik sunucu üzerinden geçer. Sesli sohbet ve oyunlar için istemcide TUN / VPN modunu aç ve UDP destekleyen bir sunucu seç. Sadece Discord gerekiyorsa DPI aşma araçları da işe yarayabilir.
 </details>
 
 <details><summary><strong>iPhone için ücretsiz VPN var mı?</strong></summary>
@@ -162,14 +168,15 @@ Yıldızlar projeyi GitHub aramasında üste taşır, böylece daha fazla kişi 
 
 ## 🗂️ Kaynaklar
 
-1. [barry-far/V2ray-Configs](https://github.com/barry-far/V2ray-Configs)
-2. [mahdibland/V2RayAggregator](https://github.com/mahdibland/V2RayAggregator)
-3. [igareck/vpn-configs-for-russia](https://github.com/igareck/vpn-configs-for-russia)
-4. [Pawdroid/Free-servers](https://github.com/Pawdroid/Free-servers)
-5. [peasoft/NoMoreWalls](https://github.com/peasoft/NoMoreWalls)
-6. [freefq/free](https://github.com/freefq/free)
-7. [ermaozi/get_subscribe](https://github.com/ermaozi/get_subscribe)
-8. [aiboboxx/v2rayfree](https://github.com/aiboboxx/v2rayfree)
+1. [igareck/vpn-configs-for-russia](https://github.com/igareck/vpn-configs-for-russia)
+2. [0xRadikal/Free-v2ray-Configs](https://github.com/0xRadikal/Free-v2ray-Configs)
+3. [Au1rxx/free-vpn-subscriptions](https://github.com/Au1rxx/free-vpn-subscriptions)
+4. [morpheusadam/v2ray-config](https://github.com/morpheusadam/v2ray-config)
+5. [mahdibland/V2RayAggregator](https://github.com/mahdibland/V2RayAggregator)
+6. [barry-far/V2ray-Config](https://github.com/barry-far/V2ray-Config)
+7. [peasoft/NoMoreWalls](https://github.com/peasoft/NoMoreWalls)
+8. [ermaozi/get_subscribe](https://github.com/ermaozi/get_subscribe)
+9. [Pawdroid/Free-servers](https://github.com/Pawdroid/Free-servers)
 
 Bu üçüncü taraf sunucular bize ait değildir ve erişilebilirlikleri garanti edilmez.
 

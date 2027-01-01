@@ -14,9 +14,9 @@
 
 <div align="center">
 
-# 🇷🇺 Бесплатный VPN для России – рабочие VPN-конфиги VLESS, Reality
+# 🇷🇺 Бесплатный VPN для России – VLESS конфиги, белые списки, обход блокировок
 
-<sub>Бесплатные рабочие VPN-конфиги и VPN-подписки для России: VLESS Reality, Hysteria2, Trojan, VMess, Shadowsocks и TUIC.</sub>
+<sub>Бесплатная VPN-подписка для домашнего и мобильного интернета. Через каждый проверенный сервер раз в 2 часа открываем настоящую страницу. Протоколы: VLESS Reality, Hysteria2, Trojan, VMess, Shadowsocks и TUIC.</sub>
 
 <p>
   <a href="https://aviamastersgh.github.io/vpn-free-russia/import/?auto=1&list=ru"><img src="assets/buttons/free-ru.svg" alt="Открыть бесплатную подписку" height="76"></a>
@@ -65,7 +65,7 @@
 ## 🧭 Навигация
 
 <p align="center">
-<a href="#-быстрый-старт--бесплатный-vpn-за-несколько-минут">Быстрый старт</a> &nbsp;·&nbsp; <a href="#-какой-файл-нужен-именно-вам">Какой файл выбрать</a> &nbsp;·&nbsp; <a href="#-vpn-подписки">Подписки</a> &nbsp;·&nbsp; <a href="#ru_configstxt--основной-список-в-том-числе-для-белых-списков">Основной список</a><br>
+<a href="#-быстрый-старт--бесплатный-vpn-за-несколько-минут">Быстрый старт</a> &nbsp;·&nbsp; <a href="#-какой-файл-нужен-именно-вам">Какой файл выбрать</a> &nbsp;·&nbsp; <a href="#-vpn-подписки">Подписки</a> &nbsp;·&nbsp; <a href="#-белые-списки-как-обойти-на-мобильном-интернете">Белые списки</a><br>
 <a href="#-подробные-инструкции-по-подключению">Инструкции</a> &nbsp;·&nbsp; <a href="#-поддерживаемые-vpn-клиенты">Клиенты</a> &nbsp;·&nbsp; <a href="#-как-правильно-проверять-vpn-конфиги">Проверка конфигов</a> &nbsp;·&nbsp; <a href="#-протоколы">Протоколы</a><br>
 <a href="#-vpn-не-работает-в-россии--что-делать">Не работает</a> &nbsp;·&nbsp; <a href="#-если-github-недоступен">Зеркала</a> &nbsp;·&nbsp; <a href="#-faq">FAQ</a> &nbsp;·&nbsp; <a href="#нужна-стабильность-без-постоянного-перебора-серверов">Стабильный VPN</a>
 </p>
@@ -161,14 +161,32 @@ https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/ru_configs.
 |---|---|
 | Интернет в России, в том числе мобильный с белыми списками – основной файл | [`ru_configs.txt`](https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/ru_configs.txt) |
 | Основной не подошёл – второй шаг, все доступные варианты | [`all_configs.txt`](https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/all_configs.txt) |
-| Нужны только серверы, прошедшие TCP-проверку | [`verified_configs.txt`](https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/verified_configs.txt) |
+| Нужен короткий быстрый список – 100 лучших серверов последней проверки | [`top100_configs.txt`](https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/top100_configs.txt) |
+| Нужны только серверы, через которые открылась страница | [`verified_configs.txt`](https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/verified_configs.txt) |
 | Нужна стабильность без постоянной смены публичных серверов | [Персональный стабильный VPN →](https://t.me/NosokVPNBot?start=partner_p1_UAkMu8Tkt2ADfJufdfA) |
 
 ---
 
 <p align="right"><sub><a href="#-навигация">↑ к навигации</a></sub></p>
 
-## ⚡ VLESS Reality для России
+## 📶 Белые списки: как обойти на мобильном интернете
+
+Белый список – это режим, в котором мобильный оператор пропускает только разрешённые сайты. Обычный VPN при этом не подключается: адрес его сервера не входит в список.
+
+Помогают серверы, которые стоят на разрешённых адресах. Они собраны в начале основного файла:
+
+1. Добавьте в приложение подписку `ru_configs.txt`.
+2. Запустите Real Delay именно на мобильном интернете, не на Wi-Fi.
+3. Подключайтесь к серверам из верхней части списка.
+4. Если не открылось ничего, обновите подписку через пару часов: операторы меняют списки.
+
+Гарантии здесь нет ни у кого: у одного оператора в разных городах списки отличаются.
+
+---
+
+<p align="right"><sub><a href="#-навигация">↑ к навигации</a></sub></p>
+
+## ⚡ VLESS конфиги и Reality для России
 
 В репозитории доступны публичные конфигурации **VLESS Reality** и других протоколов, которые используются совместимыми Xray / sing-box-клиентами.
 
@@ -234,7 +252,29 @@ https://cdn.jsdelivr.net/gh/aviamastersgh/vpn-free-russia@main/ru_configs.txt
 
 <p align="right"><sub><a href="#-навигация">↑ к навигации</a></sub></p>
 
-### `all_configs.txt` – все найденные конфиги
+### `top100_configs.txt` – 100 лучших серверов
+
+```text
+https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/top100_configs.txt
+```
+
+Самые быстрые серверы последней проверки: по одному с каждого адреса и не больше 15 на страну. Список лёгкий, телефон проверяет его за несколько секунд.
+
+<details>
+<summary>QR-код <code>top100_configs.txt</code></summary>
+<br>
+<img src="site/assets/qr/top100.svg" width="200" alt="QR-код подписки top100_configs.txt">
+</details>
+
+**Если вы собираете свой список**, берите этот файл по прямой ссылке. Укажите рядом источник: `github.com/aviamastersgh/vpn-free-russia`.
+
+Списки для других стран: [Иран](https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/iran_configs.txt) · [Китай](https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/china_configs.txt) · [Турция](https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/turkey_configs.txt) · [арабские страны](https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/arab_configs.txt).
+
+---
+
+<p align="right"><sub><a href="#-навигация">↑ к навигации</a></sub></p>
+
+### `all_configs.txt` – все конфиги
 
 ```text
 https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/all_configs.txt
@@ -246,7 +286,7 @@ https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/all_configs
 <img src="site/assets/qr/all.svg" width="200" alt="QR-код подписки all_configs.txt">
 </details>
 
-В файл попадает весь собранный пул после удаления дубликатов.
+Сначала идут серверы для России, потом проверенные, потом остальные, у которых отвечает порт. Дубликаты и мёртвые адреса удаляются.
 
 Он полезен, если:
 
@@ -278,9 +318,9 @@ https://cdn.jsdelivr.net/gh/aviamastersgh/vpn-free-russia@main/all_configs.txt
 
 ### `verified_configs.txt` – проверенные VPN-конфиги
 
-**Это файл, с которого рекомендуется начинать.**
+До 500 серверов, через которые при последней проверке дважды открылась страница по HTTPS. Самые быстрые стоят первыми, на одну страну приходится не больше 80.
 
-Список формируется из собранных публичных конфигураций после автоматической проверки.
+Проверка идёт с серверов GitHub, а не из России: она показывает, что сервер живой, но не что он откроется у вашего оператора. Поэтому начинайте с `ru_configs.txt`.
 
 ```text
 https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/verified_configs.txt
@@ -554,9 +594,10 @@ https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/ru_configs.
 
 1. сбор конфигураций из открытых источников;
 2. удаление дубликатов;
-3. проверка доступности;
-4. формирование актуальных списков;
-5. публикация обновлённых файлов.
+3. отсев серверов с закрытым портом;
+4. настоящая проверка: через сервер дважды открывается страница;
+5. формирование списков, в том числе топ-100 и списков по странам;
+6. публикация обновлённых файлов.
 
 #### Важное ограничение
 
@@ -1023,12 +1064,12 @@ OpenVPN и WireGuard легко распознаются системами DPI 
 
 ## 🔎 Бесплатный VPN для России – быстрый выбор
 
-Если вы пришли в репозиторий из поиска по запросам **«бесплатный VPN для России»**, **«рабочий VPN для России»**, **«VPN-конфиги для России»**, **«VLESS Reality»** или **«VPN не работает»**, используйте эту последовательность:
+Если вы пришли в репозиторий из поиска по запросам **«бесплатный VPN для России»**, **«рабочий VPN для России»**, **«VPN-конфиги для России»**, **«VLESS конфиги»**, **«обход белых списков»**, **«обход блокировок»** или **«VPN не работает»**, используйте эту последовательность:
 
 1. Основной файл – `ru_configs.txt`, в том числе для мобильного интернета с белыми списками.
 2. Второй шаг, если серверов мало – `all_configs.txt`.
 3. Если подписка не работает – попробуйте несколько серверов и другой VPN-клиент.
-4. Только серверы, прошедшие TCP-проверку – `verified_configs.txt`.
+4. Короткий быстрый список – `top100_configs.txt`, все прошедшие проверку – `verified_configs.txt`.
 5. Если нужна стабильность без постоянной смены публичных серверов – используйте персональный VPN.
 
 ---
@@ -1045,6 +1086,10 @@ https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/ru_configs.
 
 https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/all_configs.txt
 
+#### Топ-100
+
+https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/top100_configs.txt
+
 #### Проверенные
 
 https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/verified_configs.txt
@@ -1060,13 +1105,14 @@ https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/verified_co
 Репозиторий агрегирует публично доступные конфигурации из открытых источников, включая:
 
 1. [igareck/vpn-configs-for-russia](https://github.com/igareck/vpn-configs-for-russia)
-2. [barry-far/V2ray-Configs](https://github.com/barry-far/V2ray-Configs)
-3. [mahdibland/V2RayAggregator](https://github.com/mahdibland/V2RayAggregator)
-4. [Pawdroid/Free-servers](https://github.com/Pawdroid/Free-servers)
-5. [peasoft/NoMoreWalls](https://github.com/peasoft/NoMoreWalls)
-6. [freefq/free](https://github.com/freefq/free)
-7. [ermaozi/get_subscribe](https://github.com/ermaozi/get_subscribe)
-8. [aiboboxx/v2rayfree](https://github.com/aiboboxx/v2rayfree)
+2. [0xRadikal/Free-v2ray-Configs](https://github.com/0xRadikal/Free-v2ray-Configs)
+3. [Au1rxx/free-vpn-subscriptions](https://github.com/Au1rxx/free-vpn-subscriptions)
+4. [morpheusadam/v2ray-config](https://github.com/morpheusadam/v2ray-config)
+5. [mahdibland/V2RayAggregator](https://github.com/mahdibland/V2RayAggregator)
+6. [barry-far/V2ray-Config](https://github.com/barry-far/V2ray-Config)
+7. [peasoft/NoMoreWalls](https://github.com/peasoft/NoMoreWalls)
+8. [ermaozi/get_subscribe](https://github.com/ermaozi/get_subscribe)
+9. [Pawdroid/Free-servers](https://github.com/Pawdroid/Free-servers)
 
 Мы не являемся владельцами перечисленных сторонних серверов и не гарантируем их постоянную работоспособность.
 
@@ -1085,13 +1131,14 @@ https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/verified_co
       ↓
 Удаление дубликатов
       ↓
-Проверка доступности
+Отвечает ли порт
       ↓
-Фильтрация
+Открывается ли страница через сервер (два раза)
       ↓
+ru_configs.txt
+top100_configs.txt
 verified_configs.txt
 all_configs.txt
-ru_configs.txt
 ```
 
 Репозиторий обновляется автоматически, поэтому пользователям не нужно каждый раз искать новые случайные списки вручную.

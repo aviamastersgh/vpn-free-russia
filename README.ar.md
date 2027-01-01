@@ -14,12 +14,12 @@
 
 <div align="center">
 
-# 🌍 إعدادات VPN مجانية — VLESS Reality و Hysteria2 و Trojan للشبكات المقيّدة
+# 🌍 VPN مجاني للدول العربية — إعدادات VLESS و Hysteria2 و Trojan للإمارات والسعودية ومصر
 
-**اشتراكات V2Ray / Xray عامة ومجانية: VLESS Reality و Hysteria2 و Trojan و VMess و Shadowsocks و TUIC — تُجمع من مصادر مفتوحة، وتُزال المكررات، وتُفحص عبر TCP كل ساعتين تقريباً.**
+**اشتراك VPN مجاني: VLESS Reality و Hysteria2 و Trojan و VMess و Shadowsocks و TUIC. كل ساعتين تقريباً نفتح صفحة فعلية عبر كل خادم، وتبقى في القوائم المختبرة الخوادم العاملة فقط.**
 
 <p>
-<a href="https://aviamastersgh.github.io/vpn-free-russia/ar/import/?auto=1&list=ru"><img src="assets/buttons/free-ar.svg" alt="احصل على VPN مجاني — بدون تسجيل أو دفع" height="76"></a>
+<a href="https://aviamastersgh.github.io/vpn-free-russia/ar/import/?auto=1&list=arab"><img src="assets/buttons/free-ar.svg" alt="احصل على VPN مجاني — بدون تسجيل أو دفع" height="76"></a>
 <a href="https://github.com/aviamastersgh/vpn-free-russia"><img src="assets/buttons/star-ar.svg" alt=" ادعم المشروع — مجاني لك، ومهم لنا" height="76"></a>
 </p>
 
@@ -39,7 +39,7 @@
 **١. انسخ رابط الاشتراك**
 
 ```text
-https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/ru_configs.txt
+https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/arab_configs.txt
 ```
 
 الخطوة الثانية – إذا كانت الخوادم العاملة في القائمة الرئيسية قليلة:
@@ -56,16 +56,17 @@ https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/all_configs
 
 | الملف | الوصف | الرابط |
 |---|---|---|
-| `ru_configs.txt` | القائمة الرئيسية. خوادم على نطاقات IP روسية مختارة للشبكات المقيّدة بالقوائم البيضاء | [raw](https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/ru_configs.txt) |
-| `all_configs.txt` | الخطوة الثانية: المجموعة الكاملة بدون تكرار (~11,000)، الخوادم الروسية أولاً | [raw](https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/all_configs.txt) |
-| `verified_configs.txt` | خوادم اجتازت فحص TCP فقط (حتى 500) | [raw](https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/verified_configs.txt) |
+| `arab_configs.txt` | ابدأ من هنا. خوادم خروجها قريب من المنطقة أولاً، وببروتوكولات تشبه HTTPS العادي | [raw](https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/arab_configs.txt) |
+| `top100_configs.txt` | أسرع 100 خادم في آخر اختبار | [raw](https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/top100_configs.txt) |
+| `verified_configs.txt` | خوادم اجتازت الاختبار الفعلي (حتى 500) | [raw](https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/verified_configs.txt) |
+| `all_configs.txt` | كل الخوادم المستجيبة، والمختبرة أولاً | [raw](https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/all_configs.txt) |
 
 امسحه من داخل تطبيق VPN («+» ثم ماسح QR). الكاميرا العادية ستعرض نصاً فقط.
 
 <details>
-<summary>رمز QR – <code>ru_configs.txt</code></summary>
+<summary>رمز QR – <code>arab_configs.txt</code></summary>
 <br>
-<img src="site/assets/qr/ru.svg" width="200" alt="رمز QR – ru_configs.txt">
+<img src="site/assets/qr/arab.svg" width="200" alt="رمز QR – arab_configs.txt">
 </details>
 
 <details>
@@ -75,17 +76,17 @@ https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/all_configs
 </details>
 
 <details>
-<summary>رمز QR – <code>verified_configs.txt</code></summary>
+<summary>رمز QR – <code>top100_configs.txt</code></summary>
 <br>
-<img src="site/assets/qr/verified.svg" width="200" alt="رمز QR – verified_configs.txt">
+<img src="site/assets/qr/top100.svg" width="200" alt="رمز QR – top100_configs.txt">
 </details>
 
 ## 🪞 روابط بديلة (إذا كان raw.githubusercontent.com محجوباً)
 
 ```text
-https://cdn.jsdelivr.net/gh/aviamastersgh/vpn-free-russia@main/ru_configs.txt
-https://raw.githack.com/aviamastersgh/vpn-free-russia/main/ru_configs.txt
-https://cdn.jsdelivr.net/gh/aviamastersgh/vpn-free-russia@main/verified_configs.txt
+https://cdn.jsdelivr.net/gh/aviamastersgh/vpn-free-russia@main/arab_configs.txt
+https://raw.githack.com/aviamastersgh/vpn-free-russia/main/arab_configs.txt
+https://cdn.jsdelivr.net/gh/aviamastersgh/vpn-free-russia@main/top100_configs.txt
 https://cdn.jsdelivr.net/gh/aviamastersgh/vpn-free-russia@main/all_configs.txt
 ```
 
@@ -114,9 +115,9 @@ https://cdn.jsdelivr.net/gh/aviamastersgh/vpn-free-russia@main/all_configs.txt
 
 ## 🔬 طريقة الفحص
 
-يجمع GitHub Actions الإعدادات من مصادر عامة كل ساعتين تقريباً، ويزيل المكررات والأسطر التالفة، ويتحقق مما إذا كان `host:port` لكل خادم يقبل **اتصال TCP**. يُكتب ما يصل إلى 500 منها في `verified_configs.txt`.
+يجمع GitHub Actions الإعدادات من مصادر عامة كل ساعتين تقريباً ويزيل المكررات. تُستبعد الخوادم ذات المنافذ المغلقة، ثم يُنشأ عبر كل خادم متبقٍ **نفق فعلي** بنواة Xray أو sing-box، ويجب أن تُفتح صفحة HTTPS بشهادة صالحة **مرتين**.
 
-فحص TCP **لا يثبت** أن بروتوكول VPN يعمل، ويتم من خوادم GitHub وليس من بلدك. لا يوجد ضمان للسرعة أو الخصوصية أو العمل في شبكتك. البيانات الحية: [`status.json`](status.json).
+يجري الاختبار من خوادم GitHub وليس من بلدك: يُظهر أن الخادم يعمل، ولا يضمن أنه سيُفتح في شبكتك. لا ضمان للسرعة أو الخصوصية. البيانات الحية: [`status.json`](status.json).
 
 ## ❓ الأسئلة الشائعة
 
@@ -137,7 +138,12 @@ https://cdn.jsdelivr.net/gh/aviamastersgh/vpn-free-russia@main/all_configs.txt
 
 <details><summary><strong>أين أجد رابط اشتراك V2Ray مجاني؟</strong></summary>
 
-انسخ رابط `ru_configs.txt` من قسم البدء السريع؛ إنه رابط اشتراك قياسي تستورده تطبيقات v2rayNG و Hiddify و Karing مباشرة، ويُحدَّث كل ساعتين تقريباً.
+انسخ رابط `arab_configs.txt` من قسم البدء السريع؛ إنه رابط اشتراك قياسي تستورده تطبيقات v2rayNG و Hiddify و Karing مباشرة، ويُحدَّث كل ساعتين تقريباً.
+</details>
+
+<details><summary><strong>هل يساعد VPN في مكالمات واتساب المحجوبة؟</strong></summary>
+
+قد يساعد في الدول التي تحجب المكالمات عبر الإنترنت، لكن ليس كل خادم عام يمرر UDP. فعّل وضع TUN / VPN وجرّب عدة خوادم، وتحقق أولاً من قوانين بلدك بشأن استخدام VPN.
 </details>
 
 <details><summary><strong>هل يوجد VPN مجاني للآيفون؟</strong></summary>
@@ -165,14 +171,15 @@ https://cdn.jsdelivr.net/gh/aviamastersgh/vpn-free-russia@main/all_configs.txt
 
 ## 🗂️ المصادر
 
-1. [barry-far/V2ray-Configs](https://github.com/barry-far/V2ray-Configs)
-2. [mahdibland/V2RayAggregator](https://github.com/mahdibland/V2RayAggregator)
-3. [igareck/vpn-configs-for-russia](https://github.com/igareck/vpn-configs-for-russia)
-4. [Pawdroid/Free-servers](https://github.com/Pawdroid/Free-servers)
-5. [peasoft/NoMoreWalls](https://github.com/peasoft/NoMoreWalls)
-6. [freefq/free](https://github.com/freefq/free)
-7. [ermaozi/get_subscribe](https://github.com/ermaozi/get_subscribe)
-8. [aiboboxx/v2rayfree](https://github.com/aiboboxx/v2rayfree)
+1. [igareck/vpn-configs-for-russia](https://github.com/igareck/vpn-configs-for-russia)
+2. [0xRadikal/Free-v2ray-Configs](https://github.com/0xRadikal/Free-v2ray-Configs)
+3. [Au1rxx/free-vpn-subscriptions](https://github.com/Au1rxx/free-vpn-subscriptions)
+4. [morpheusadam/v2ray-config](https://github.com/morpheusadam/v2ray-config)
+5. [mahdibland/V2RayAggregator](https://github.com/mahdibland/V2RayAggregator)
+6. [barry-far/V2ray-Config](https://github.com/barry-far/V2ray-Config)
+7. [peasoft/NoMoreWalls](https://github.com/peasoft/NoMoreWalls)
+8. [ermaozi/get_subscribe](https://github.com/ermaozi/get_subscribe)
+9. [Pawdroid/Free-servers](https://github.com/Pawdroid/Free-servers)
 
 هذه الخوادم ليست ملكنا ولا نضمن توفرها.
 

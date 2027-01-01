@@ -14,12 +14,12 @@
 
 <div align="center">
 
-# 🇨🇳 免费 VPN 节点订阅 — VLESS Reality / Hysteria2 / Trojan · 翻墙机场替代
+# 🇨🇳 免费节点 · 免费 V2Ray 订阅 — VLESS / Hysteria2 / Trojan 翻墙节点，每 2 小时更新
 
-**免费公共 V2Ray / Xray 订阅：VLESS Reality、Hysteria2、Trojan、VMess、Shadowsocks、TUIC。从公开来源收集、去重，约每 2 小时进行一次 TCP 检测。**
+**免费节点订阅链接：VLESS Reality、Hysteria2、Trojan、VMess、Shadowsocks、TUIC。每约 2 小时通过每个节点真实打开网页进行测试，适用于 v2rayN、v2rayNG、Hiddify 科学上网。**
 
 <p>
-<a href="https://aviamastersgh.github.io/vpn-free-russia/zh/import/?auto=1&list=ru"><img src="assets/buttons/free-zh.svg" alt="获取免费节点 — 无需注册，无需付费" height="76"></a>
+<a href="https://aviamastersgh.github.io/vpn-free-russia/zh/import/?auto=1&list=china"><img src="assets/buttons/free-zh.svg" alt="获取免费节点 — 无需注册，无需付费" height="76"></a>
 <a href="https://github.com/aviamastersgh/vpn-free-russia"><img src="assets/buttons/star-zh.svg" alt=" 支持本项目 — 对你免费，对我们很重要" height="76"></a>
 </p>
 
@@ -37,7 +37,7 @@
 **1. 复制订阅链接**
 
 ```text
-https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/ru_configs.txt
+https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/china_configs.txt
 ```
 
 第二步——如果主列表可用节点太少：
@@ -54,16 +54,17 @@ https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/all_configs
 
 | 文件 | 说明 | 链接 |
 |---|---|---|
-| `ru_configs.txt` | 主列表。为白名单受限网络挑选的俄罗斯 IP 段节点 | [raw](https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/ru_configs.txt) |
-| `all_configs.txt` | 第二步：完整去重节点池（约 11000 个），俄罗斯节点在前 | [raw](https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/all_configs.txt) |
-| `verified_configs.txt` | 仅通过 TCP 检测的节点（最多 500 个） | [raw](https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/verified_configs.txt) |
+| `china_configs.txt` | 建议从这里开始。香港、台湾、日本、新加坡、韩国、美国出口优先，仅保留伪装流量的协议 | [raw](https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/china_configs.txt) |
+| `top100_configs.txt` | 最近一次测试中最快的 100 个节点 | [raw](https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/top100_configs.txt) |
+| `verified_configs.txt` | 通过真实测试的节点（最多 500 个） | [raw](https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/verified_configs.txt) |
+| `all_configs.txt` | 全部可响应的节点，已测试的排在前面 | [raw](https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/all_configs.txt) |
 
 请在 VPN 应用内扫描（点击“+”，再选择扫描二维码）。普通相机只会显示文本。
 
 <details>
-<summary>二维码 – <code>ru_configs.txt</code></summary>
+<summary>二维码 – <code>china_configs.txt</code></summary>
 <br>
-<img src="site/assets/qr/ru.svg" width="200" alt="二维码 – ru_configs.txt">
+<img src="site/assets/qr/china.svg" width="200" alt="二维码 – china_configs.txt">
 </details>
 
 <details>
@@ -73,17 +74,17 @@ https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/all_configs
 </details>
 
 <details>
-<summary>二维码 – <code>verified_configs.txt</code></summary>
+<summary>二维码 – <code>top100_configs.txt</code></summary>
 <br>
-<img src="site/assets/qr/verified.svg" width="200" alt="二维码 – verified_configs.txt">
+<img src="site/assets/qr/top100.svg" width="200" alt="二维码 – top100_configs.txt">
 </details>
 
 ## 🪞 镜像（raw.githubusercontent.com 被墙时使用）
 
 ```text
-https://cdn.jsdelivr.net/gh/aviamastersgh/vpn-free-russia@main/ru_configs.txt
-https://raw.githack.com/aviamastersgh/vpn-free-russia/main/ru_configs.txt
-https://cdn.jsdelivr.net/gh/aviamastersgh/vpn-free-russia@main/verified_configs.txt
+https://cdn.jsdelivr.net/gh/aviamastersgh/vpn-free-russia@main/china_configs.txt
+https://raw.githack.com/aviamastersgh/vpn-free-russia/main/china_configs.txt
+https://cdn.jsdelivr.net/gh/aviamastersgh/vpn-free-russia@main/top100_configs.txt
 https://cdn.jsdelivr.net/gh/aviamastersgh/vpn-free-russia@main/all_configs.txt
 ```
 
@@ -112,9 +113,9 @@ https://cdn.jsdelivr.net/gh/aviamastersgh/vpn-free-russia@main/all_configs.txt
 
 ## 🔬 检测方式
 
-GitHub Actions 约每 2 小时从公开来源收集节点，去除重复和损坏的行，并检测每个节点的 `host:port` 是否能建立 **TCP 连接**，最多 500 个写入 `verified_configs.txt`。
+GitHub Actions 约每 2 小时从公开来源收集节点并去重，先剔除端口关闭的节点，再用 Xray 或 sing-box 内核为其余每个节点建立**真实隧道**，必须**两次**成功打开证书有效的 HTTPS 网页。
 
-TCP 检测**不能证明**代理协议可用，而且检测在 GitHub 的服务器上进行，并非在中国境内。速度、隐私以及在你网络中的可用性均无保证。实时数据见 [`status.json`](status.json)。
+测试在 GitHub 的服务器上进行，并非在中国境内：它说明节点可用，但不保证在你的网络中能连上。速度和隐私均无保证。实时数据见 [`status.json`](status.json)。
 
 ## ❓ 常见问题
 
@@ -136,6 +137,11 @@ TCP 检测**不能证明**代理协议可用，而且检测在 GitHub 的服务�
 <details><summary><strong>免费节点多久更新一次？</strong></summary>
 
 约每 2 小时自动更新一次。在客户端中打开订阅自动更新即可获取最新节点。
+</details>
+
+<details><summary><strong>科学上网用哪个列表最好？</strong></summary>
+
+先用 `china_configs.txt`：只保留 TLS、Reality、Hysteria2、TUIC 等伪装流量的节点，并优先亚洲出口。连不上时再试 `top100_configs.txt`。
 </details>
 
 <details><summary><strong>v2rayN 怎么导入订阅？</strong></summary>
@@ -163,14 +169,15 @@ Star 能让项目在 GitHub 搜索中排名更靠前，帮助更多人找到它�
 
 ## 🗂️ 节点来源
 
-1. [barry-far/V2ray-Configs](https://github.com/barry-far/V2ray-Configs)
-2. [mahdibland/V2RayAggregator](https://github.com/mahdibland/V2RayAggregator)
-3. [igareck/vpn-configs-for-russia](https://github.com/igareck/vpn-configs-for-russia)
-4. [Pawdroid/Free-servers](https://github.com/Pawdroid/Free-servers)
-5. [peasoft/NoMoreWalls](https://github.com/peasoft/NoMoreWalls)
-6. [freefq/free](https://github.com/freefq/free)
-7. [ermaozi/get_subscribe](https://github.com/ermaozi/get_subscribe)
-8. [aiboboxx/v2rayfree](https://github.com/aiboboxx/v2rayfree)
+1. [igareck/vpn-configs-for-russia](https://github.com/igareck/vpn-configs-for-russia)
+2. [0xRadikal/Free-v2ray-Configs](https://github.com/0xRadikal/Free-v2ray-Configs)
+3. [Au1rxx/free-vpn-subscriptions](https://github.com/Au1rxx/free-vpn-subscriptions)
+4. [morpheusadam/v2ray-config](https://github.com/morpheusadam/v2ray-config)
+5. [mahdibland/V2RayAggregator](https://github.com/mahdibland/V2RayAggregator)
+6. [barry-far/V2ray-Config](https://github.com/barry-far/V2ray-Config)
+7. [peasoft/NoMoreWalls](https://github.com/peasoft/NoMoreWalls)
+8. [ermaozi/get_subscribe](https://github.com/ermaozi/get_subscribe)
+9. [Pawdroid/Free-servers](https://github.com/Pawdroid/Free-servers)
 
 这些第三方服务器不属于本项目，无法保证其可用性。
 
