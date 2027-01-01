@@ -31,6 +31,7 @@ GoatCounter receives event names only: no links, keys, clipboard contents or vis
 | `fallback_shown` | the hint and the install window were shown | |
 | `download_click` | went to the download page | an installation |
 | `bot_outbound` | went to the partner bot | a bot start or a payment |
+| `go` | passed through a counted partner link `/go/<code>/`; the detail is the code from `site/links.json` | a payment |
 | `github_outbound`, `star_intent` | went to GitHub; went there to star | a real star |
 | `servers_open` | opened the catalogue | |
 | `qr_open` | opened the QR code in the connect panel | that it was scanned |
