@@ -1,9 +1,11 @@
 <!-- page: title=v2rayN subscription: free VLESS configs for Windows | desc=Free v2rayN subscription link from GitHub with VLESS Reality, Hysteria2 and Trojan servers. How to add it, test real delay and turn on the system proxy or TUN. | short=v2rayN | icon=monitor | pair=v2rayn | date=2026-12-29 -->
 <!-- NAV:START -->
 <p align="center">
-  <a href="../README.en.md"><img src="../assets/buttons/back-en.svg" alt="← Back to main page" height="44"></a>
-  <a href="../docs/README.md"><img src="../assets/buttons/docs-en.svg" alt=" All guides" height="44"></a>
-  <a href="https://aviamastersgh.github.io/vpn-free-russia/"><img src="../assets/buttons/site-en.svg" alt=" Project website" height="44"></a>
+<a href="../README.en.md"><strong>← Main page</strong></a>
+&nbsp; · &nbsp;
+<a href="../docs/README.md"><strong>All guides</strong></a>
+&nbsp; · &nbsp;
+<a href="https://aviamastersgh.github.io/vpn-free-russia/"><strong>Project website</strong></a>
 </p>
 <!-- NAV:END -->
 
@@ -30,8 +32,8 @@ Need more servers? Add the [full list](https://raw.githubusercontent.com/aviamas
 ---
 
 <!-- CTA:START -->
+<h3 align="center"><a href="https://aviamastersgh.github.io/vpn-free-russia/en/import/?auto=1&list=top100">⚡ GET FREE VPN CONFIGS</a></h3>
 <p align="center">
-  <a href="https://aviamastersgh.github.io/vpn-free-russia/en/import/?auto=1&list=top100"><img src="../assets/buttons/free-en.svg" alt=" Get free VPN configs" height="76"></a>
-  <a href="https://github.com/aviamastersgh/vpn-free-russia"><img src="../assets/buttons/star-en.svg" alt=" Support the project" height="76"></a>
+<a href="https://github.com/aviamastersgh/vpn-free-russia"><strong>⭐ Star the project</strong></a>
 </p>
 <!-- CTA:END -->
