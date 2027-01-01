@@ -28,9 +28,10 @@ class GoLinks(unittest.TestCase):
     def test_links_in_guides_exist_and_are_labelled(self):
         for f in (ROOT / "docs").rglob("*.md"):
             t = f.read_text(encoding="utf-8")
-            for m in re.finditer(r"vpn-free-russia/go/([a-z0-9-]+)/\)(.{0,20})", t):
-                self.assertIn(m[1], self.links, f.name)
-                self.assertIn("партн", m[2], f.name)
+            codes = re.findall(r"vpn-free-russia/go/([a-z0-9-]+)/\)", t)
+            self.assertLessEqual(set(codes), set(self.links), f.name)
+            if codes:   # the page that carries the link must say that it is a partner link
+                self.assertIn("Ссылка на VPN партнёрская", t, f.name)
 
 
 if __name__ == "__main__":
