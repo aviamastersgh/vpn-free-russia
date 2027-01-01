@@ -72,6 +72,18 @@
   "ai-site": {
    "place": "Сайт free-ai-russia",
    "program": "Носок VPN"
+  },
+  "llm-readme": {
+   "place": "GitHub, awesome-free-llm-apis-ru",
+   "program": "Носок VPN"
+  },
+  "llm-doc": {
+   "place": "Инструкции awesome-free-llm-apis-ru",
+   "program": "Носок VPN"
+  },
+  "llm-site": {
+   "place": "Сайт awesome-free-llm-apis-ru",
+   "program": "Носок VPN"
   }
  }
 }
