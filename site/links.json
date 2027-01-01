@@ -1,0 +1,77 @@
+{
+ "_help": "Partner links counted on the way: /go/<code>/ sends the event go-<code> to GoatCounter and opens the address. Without 'to' the address is PARTNER from scripts/site_content.py.",
+ "links": {
+  "page-youtube": {
+   "place": "Сайт, страница «YouTube на ТВ»",
+   "program": "Носок VPN"
+  },
+  "page-limit": {
+   "place": "Сайт, страница «Лимит 50 ГБ»",
+   "program": "Носок VPN"
+  },
+  "page-zapret": {
+   "place": "Сайт, страница «Zapret»",
+   "program": "Носок VPN"
+  },
+  "page-games": {
+   "place": "Сайт, страница «Мобильные игры»",
+   "program": "Носок VPN"
+  },
+  "page-ai": {
+   "place": "Сайт, страница «Нейросети»",
+   "program": "Носок VPN"
+  },
+  "page-torrent": {
+   "place": "Сайт, страница «Торренты»",
+   "program": "Носок VPN"
+  },
+  "ai-readme": {
+   "place": "GitHub, free-ai-russia",
+   "program": "Носок VPN"
+  },
+  "ai-doc": {
+   "place": "GitHub, free-ai-russia, инструкции",
+   "program": "Носок VPN"
+  },
+  "habr": {
+   "place": "Хабр",
+   "program": "Носок VPN"
+  },
+  "vc": {
+   "place": "VC",
+   "program": "Носок VPN"
+  },
+  "reddit": {
+   "place": "Reddit",
+   "program": "Носок VPN"
+  },
+  "otvet": {
+   "place": "Ответы Mail",
+   "program": "Носок VPN"
+  },
+  "threads": {
+   "place": "Threads",
+   "program": "Носок VPN"
+  },
+  "articles": {
+   "place": "Статьи",
+   "program": "Носок VPN"
+  },
+  "gitlab": {
+   "place": "GitLab",
+   "program": "Носок VPN"
+  },
+  "codeberg": {
+   "place": "Codeberg",
+   "program": "Носок VPN"
+  },
+  "readme": {
+   "place": "GitHub, vpn-free-russia",
+   "program": "Носок VPN"
+  },
+  "ai-site": {
+   "place": "Сайт free-ai-russia",
+   "program": "Носок VPN"
+  }
+ }
+}
