@@ -1,7 +1,9 @@
 name: Mirror projects
 
-# Copies of the other repositories on GitLab and Codeberg for the case when GitHub does not open.
-# vpn-free-russia itself is copied by vpn-update.yml after every refresh.
+# Copies of all repositories on GitLab and Codeberg for the case when GitHub does not open.
+# Works after the owner adds two secrets: MIRROR_GITLAB_TOKEN (scopes api, write_repository)
+# and MIRROR_CODEBERG_TOKEN (repository: read and write, user: read and write).
+# A project that does not exist there yet is created.
 on:
   schedule:
     - cron: '53 */6 * * *'
@@ -31,7 +33,7 @@ jobs:
         run: |
           set -uo pipefail
           fail=0
-          send() { # name, token, login, address
+          send() { # name, token, login, address, repository, description
             if [ -z "$2" ]; then echo "$1: no token, skipped"; return; fi
             auth=$(printf '%s:%s' "$3" "$2" | base64 -w0); echo "::add-mask::$auth"
             g() { git -c http.extraHeader="Authorization: Basic $auth" "$@"; }
@@ -40,17 +42,29 @@ jobs:
             if g fetch -q --depth 1 "$4" main 2>/dev/null; then
               parent="-p $(git rev-parse FETCH_HEAD)"
               if git diff --quiet FETCH_HEAD HEAD; then echo "$1: same"; return; fi
+            elif ! g ls-remote "$4" >/dev/null 2>&1; then
+              create "$1" "$2" "$5" "$6" && echo "$1: project created" || echo "$1: the project was not created"
             fi
             snap=$(git commit-tree "HEAD^{tree}" $parent -m "sync with GitHub $(date -u '+%Y-%m-%d %H:%M UTC')")
-            g push -q "$4" "$snap:refs/heads/main" && echo "$1: ok" || { echo "::warning::$1: failed, is the project created there?"; fail=1; }
+            g push -q "$4" "$snap:refs/heads/main" && echo "$1: ok" || { echo "::warning::$1: $5 failed"; fail=1; }
           }
-          for repo in $(python3 -c "import json; print(*[p['repo'] for p in json.load(open('site/projects.json'))['projects'] if p['repo'] != 'vpn-free-russia'])"); do
+          create() { # name, token, repository, description – a public project with the same name
+            case "$1" in
+              GitLab) body=$(jq -n --arg n "$3" --arg d "$4" '{name: $n, path: $n, description: $d, visibility: "public", initialize_with_readme: false}')
+                url=https://gitlab.com/api/v4/projects; head="PRIVATE-TOKEN: $2";;
+              Codeberg) body=$(jq -n --arg n "$3" --arg d "$4" '{name: $n, description: $d, private: false, auto_init: false, default_branch: "main"}')
+                url=https://codeberg.org/api/v1/user/repos; head="Authorization: token $2";;
+            esac
+            printf 'header = "%s"\n' "$head" | curl -fsS -o /dev/null -K - -H "Content-Type: application/json" -d "$body" "$url"
+          }
+          for repo in $(python3 -c "import json; print(*[p['repo'] for p in json.load(open('site/projects.json'))['projects']])"); do
             echo "== $repo"
             git clone -q --depth 1 "https://github.com/aviamastersgh/$repo" "/tmp/$repo" || { fail=1; continue; }
             cd "/tmp/$repo"
             git config user.name vpn-free-russia; git config user.email bot@vpn-free-russia
-            send GitLab "$GITLAB_TOKEN" oauth2 "https://gitlab.com/freevpnrussia/$repo.git"
-            send Codeberg "$CODEBERG_TOKEN" freevpnrussia "https://codeberg.org/freevpnrussia/$repo.git"
+            about=$(python3 -c "import json, sys; print(next(p['name'] + '. ' + p['what'] for p in json.load(open(sys.argv[2]))['projects'] if p['repo'] == sys.argv[1]))" "$repo" "$GITHUB_WORKSPACE/site/projects.json")
+            send GitLab "$GITLAB_TOKEN" oauth2 "https://gitlab.com/freevpnrussia/$repo.git" "$repo" "$about"
+            send Codeberg "$CODEBERG_TOKEN" freevpnrussia "https://codeberg.org/freevpnrussia/$repo.git" "$repo" "$about"
             cd - > /dev/null
           done
           exit $fail
