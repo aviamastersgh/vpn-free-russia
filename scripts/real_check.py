@@ -36,6 +36,7 @@ BATCH, PARALLEL, TIMEOUT = 150, 4, 6  # servers per core process, processes at o
 BUDGET = int(os.environ.get("CHECK_BUDGET", "1500"))  # seconds for both rounds
 MAX_VERIFIED, TOP, MAX_COUNTRY, MIN_OK = 500, 100, 200, 50
 MAX_HAPP, MIN_HAPP = 50, 10  # servers in the Happ list; each comes twice
+HAPP_NEAR = ["FI", "DE", "NL", "SE", "PL", "LV", "LT", "EE", "FR", "GB", "AT", "CZ", "CH", "TR", "KZ"]
 FRAGMENT, NOISES = "50-100,10-20,tlshello", "rand,50-150,10-50,ip"  # length, interval, packets; type, packet, delay, where
 BOT = "https://t.me/NosokVPNBot?start=partner_p1_UAkMu8Tkt2ADfJufdfA"
 REPO = "github.com/aviamastersgh/vpn-free-russia"
@@ -353,7 +354,14 @@ def happ_link(link):
 
 def write_happ(rows, ts, deadline):
     """happ_configs.txt: every server as it is and with splitting. The split variant is listed only if it loaded a page too."""
-    rows = pick([x for x in rows if x[1]["proto"] in ("vless", "trojan") and x[1]["sec"] in ("tls", "reality") and x[3] != "RU"], MAX_HAPP * 2, 20)
+    rows = [x for x in rows if x[1]["proto"] in ("vless", "trojan") and x[1]["sec"] in ("tls", "reality") and x[3] != "RU"]
+    rows.sort(key=lambda x: (HAPP_NEAR.index(x[3]) if x[3] in HAPP_NEAR else 99, x[2]))  # Europe first: GitHub measures from the US
+    owner, varied = Counter(), []
+    for x in rows:  # one login is one owner: blocked together, so a few of each
+        owner[x[1]["id"]] += 1
+        if owner[x[1]["id"]] <= 5:
+            varied.append(x)
+    rows = pick(varied, MAX_HAPP * 2, 10)
     good = run_round([{**x[1], "frag": True} for x in rows], range(len(rows)), 2, deadline)
     rows = [x for i, x in enumerate(rows) if i in good][:MAX_HAPP]
     print(f"[HAPP] {len(good)} servers also work with splitting")
