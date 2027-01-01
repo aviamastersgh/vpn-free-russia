@@ -1,5 +1,5 @@
 #profile-title: Free VPN: Iran
-#announce: Need a stable VPN for video and calls? Tap the support icon
+#announce: Not connecting? Refresh the subscription and pick another server. Need a stable VPN for video and calls? Tap the paper plane on the right ↗
 #support-url: https://t.me/NosokVPNBot?start=partner_p1_UAkMu8Tkt2ADfJufdfA
 #profile-web-page-url: https://aviamastersgh.github.io/vpn-free-russia/
 #profile-update-interval: 3

@@ -11,8 +11,8 @@ SITE = "https://aviamastersgh.github.io/vpn-free-russia/"
 # Straight to Telegram, not through /go/sub/: then Happ draws the Telegram icon.
 BOT = "https://t.me/NosokVPNBot?start=partner_p1_UAkMu8Tkt2ADfJufdfA"
 ANNOUNCE = {
-    "ru": "Нужен стабильный VPN для видео и звонков? Жми на значок поддержки",
-    "en": "Need a stable VPN for video and calls? Tap the support icon",
+    "ru": "Не подключается? Обнови подписку и выбери другой сервер. Нужен стабильный VPN для видео и звонков? Жми на самолётик справа ↗",
+    "en": "Not connecting? Refresh the subscription and pick another server. Need a stable VPN for video and calls? Tap the paper plane on the right ↗",
 }
 TITLES = {
     "ru_configs.txt": ("ru", "Free VPN: белые списки"),

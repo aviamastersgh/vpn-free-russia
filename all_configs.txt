@@ -1,5 +1,5 @@
 #profile-title: Free VPN: все серверы
-#announce: Нужен стабильный VPN для видео и звонков? Жми на значок поддержки
+#announce: Не подключается? Обнови подписку и выбери другой сервер. Нужен стабильный VPN для видео и звонков? Жми на самолётик справа ↗
 #support-url: https://t.me/NosokVPNBot?start=partner_p1_UAkMu8Tkt2ADfJufdfA
 #profile-web-page-url: https://aviamastersgh.github.io/vpn-free-russia/
 #profile-update-interval: 3
