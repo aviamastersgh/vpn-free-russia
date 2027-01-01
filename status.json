@@ -1,38 +1,48 @@
 {
   "schema_version": 1,
-  "generated_at": "2027-01-01T15:35:41Z",
-  "last_successful_check_at": "2027-01-01T15:35:41Z",
-  "dataset_version": "3f5e70b2d8ec",
+  "generated_at": "2027-01-01T17:09:41Z",
+  "last_successful_check_at": "2027-01-01T17:09:41Z",
+  "dataset_version": "c43dedfee9f8",
   "counts": {
-    "all": 8309,
+    "all": 7019,
     "tcp_reachable": 500,
-    "ru": 388
+    "ru": 315,
+    "top100": 100,
+    "iran": 200,
+    "china": 200,
+    "turkey": 200,
+    "arab": 200
   },
   "protocols": {
     "all": {
-      "vless": 4810,
-      "ss": 2367,
-      "vmess": 853,
-      "trojan": 183,
-      "hysteria2": 95,
-      "tuic": 1
+      "vless": 3630,
+      "vmess": 1944,
+      "ss": 1249,
+      "trojan": 120,
+      "hysteria2": 74,
+      "tuic": 2
     },
     "tcp_reachable": {
-      "vless": 276,
-      "ss": 147,
-      "vmess": 62,
-      "trojan": 15
+      "ss": 295,
+      "vless": 110,
+      "vmess": 92,
+      "hysteria2": 3
     }
   },
   "method": {
-    "tcp_reachable": "TCP connect to host:port succeeded at check time; this does not prove the VPN protocol works, nor speed, privacy or availability in every network.",
+    "tcp_reachable": "An HTTPS page with a valid certificate was loaded through the server twice. Checked from GitHub servers: speed, privacy and access from a given country or operator are not guaranteed.",
     "sample_limit": 500,
     "schedule": "every 2 hours via GitHub Actions (start time not guaranteed)"
   },
   "files": {
     "all": "all_configs.txt",
     "tcp_reachable": "verified_configs.txt",
-    "ru": "ru_configs.txt"
+    "ru": "ru_configs.txt",
+    "top100": "top100_configs.txt",
+    "iran": "iran_configs.txt",
+    "china": "china_configs.txt",
+    "turkey": "turkey_configs.txt",
+    "arab": "arab_configs.txt"
   },
   "repo": {
     "stars": 121,
