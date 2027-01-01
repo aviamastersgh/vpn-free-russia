@@ -22,8 +22,8 @@
 <h3><a href="https://t.me/NosokVPNBot?start=partner_p1_UAkMu8Tkt2ADfJufdfA">🚀 ПОЛУЧИТЬ СТАБИЛЬНЫЙ VPN</a></h3>
 
 <!-- STATS_START -->
-<p><a href="https://github.com/aviamastersgh/vpn-free-russia"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badges/stars-ru-dark.svg?v=202701011813"><img src="assets/badges/stars-ru-light.svg?v=202701011813" alt="Звёзды на GitHub" height="40"></picture></a></p>
-<p><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badges/stats-ru-dark.svg?v=202701011813"><img src="assets/badges/stats-ru-light.svg?v=202701011813" alt="Конфигов: 6959 · прошли проверку запросом: 500 · основной список (RU): 264 · обновляется автоматически" height="62"></picture></p>
+<p><a href="https://github.com/aviamastersgh/vpn-free-russia"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badges/stars-ru-dark.svg?v=202701012228"><img src="assets/badges/stars-ru-light.svg?v=202701012228" alt="Звёзды на GitHub" height="40"></picture></a></p>
+<p><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badges/stats-ru-dark.svg?v=202701012228"><img src="assets/badges/stats-ru-light.svg?v=202701012228" alt="Конфигов: 6993 · прошли проверку запросом: 500 · основной список (RU): 210 · обновляется автоматически" height="62"></picture></p>
 <!-- STATS_END -->
 
 <sub>Работают через совместимые клиенты: **v2rayNG, v2rayN, Karing, Hiddify, Happ, NekoBox, Streisand, v2Box** и другие клиенты на базе Xray / sing-box / совместимых ядер.</sub>
