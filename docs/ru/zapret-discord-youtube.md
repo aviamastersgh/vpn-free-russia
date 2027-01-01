@@ -1,8 +1,10 @@
-<!-- page: title=Zapret не работает: Discord и YouTube не открываются, что делать | desc=Почему zapret перестал работать, как проверить стратегии через service.bat, починить Discord и YouTube и чем заменить zapret на телефоне и телевизоре. | short=Zapret, Discord, YouTube | icon=alert | top=14 | see=ne-rabotaet,windows,youtube-tv,mobilnye-igry | bot=Работает на телефоне, компьютере и телевизоре, стратегии подбирать не нужно. Сутки можно попробовать бесплатно. | date=2027-01-01 -->
+<!-- page: title=Zapret не работает: Discord и YouTube не открываются, что делать | desc=Почему zapret перестал работать, как проверить стратегии через service.bat, починить Discord и YouTube и чем заменить zapret на телефоне и телевизоре. | short=Zapret, Discord, YouTube | icon=alert | top=14 | see=ne-rabotaet,windows,youtube-tv,mobilnye-igry | bot=Работает на телефоне, компьютере и телевизоре, стратегии подбирать не нужно. | date=2027-01-01 -->
 
 # Zapret не работает: Discord и YouTube не открываются
 
 Чаще всего перестала подходить стратегия: провайдер научился её распознавать. Запустите проверку всех стратегий через `service.bat` и поставьте ту, что прошла. Ниже порядок для популярной сборки [Flowseal/zapret-discord-youtube](https://github.com/Flowseal/zapret-discord-youtube), по её же инструкции.
+
+### [🚀 Нужен стабильный VPN вместо zapret?](https://aviamastersgh.github.io/vpn-free-russia/go/page-zapret/)
 
 Качайте zapret только с этой страницы. Автор сборки предупреждает, что других сайтов и каналов не ведёт, а в поиске встречаются подделки с вирусами.
 
@@ -57,7 +59,7 @@ ipconfig /flushdns
 https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/ru_configs.txt
 ```
 
-Если подбирать стратегии и серверы надоело, есть готовый платный вариант у нашего партнёра: [Носок VPN, сутки бесплатно](https://aviamastersgh.github.io/vpn-free-russia/go/page-zapret/) (партнёрская ссылка).
+Если подбирать стратегии и серверы надоело, есть готовый платный вариант у нашего партнёра Носок VPN: он работает и на телефоне, и на телевизоре.
 
 ## Вопросы и ответы
 
@@ -66,3 +68,5 @@ https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/ru_configs.
 **Есть ли zapret для телефона?** Сборка Flowseal работает только в Windows. На телефоне проще поставить VPN.
 
 **Zapret меняет мой адрес?** Нет. Сайты видят вас так же, как раньше, поэтому сервисы, закрытые для России, он не откроет.
+
+<sub>Ссылка на VPN партнёрская: проект получает процент, если вы оплатите.</sub>
