@@ -33,6 +33,12 @@ jobs:
         run: |
           set -uo pipefail
           fail=0
+          # a space or a line break copied together with a token breaks the sign-in
+          GITLAB_TOKEN=$(printf %s "$GITLAB_TOKEN" | tr -d '[:space:]'); CODEBERG_TOKEN=$(printf %s "$CODEBERG_TOKEN" | tr -d '[:space:]')
+          if [ -n "$GITLAB_TOKEN" ]; then   # rights only, the token itself is never printed
+            echo "::add-mask::$GITLAB_TOKEN"
+            printf 'header = "PRIVATE-TOKEN: %s"\n' "$GITLAB_TOKEN" | curl -sS -K - https://gitlab.com/api/v4/personal_access_tokens/self | jq -r '"GitLab rights: \(.scopes // .message // .error), until \(.expires_at // "-")"' || true
+          fi
           send() { # name, token, login, address, repository, description
             if [ -z "$2" ]; then echo "$1: no token, skipped"; return; fi
             auth=$(printf '%s:%s' "$3" "$2" | base64 -w0); echo "::add-mask::$auth"
@@ -63,7 +69,7 @@ jobs:
             cd "/tmp/$repo"
             git config user.name vpn-free-russia; git config user.email bot@vpn-free-russia
             about=$(python3 -c "import json, sys; print(next(p['name'] + '. ' + p['what'] for p in json.load(open(sys.argv[2]))['projects'] if p['repo'] == sys.argv[1]))" "$repo" "$GITHUB_WORKSPACE/site/projects.json")
-            send GitLab "$GITLAB_TOKEN" oauth2 "https://gitlab.com/freevpnrussia/$repo.git" "$repo" "$about"
+            send GitLab "$GITLAB_TOKEN" freevpnrussia "https://gitlab.com/freevpnrussia/$repo.git" "$repo" "$about"
             send Codeberg "$CODEBERG_TOKEN" freevpnrussia "https://codeberg.org/freevpnrussia/$repo.git" "$repo" "$about"
             cd - > /dev/null
           done
