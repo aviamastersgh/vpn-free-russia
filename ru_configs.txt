@@ -4,7 +4,7 @@
 #profile-web-page-url: https://aviamastersgh.github.io/vpn-free-russia/
 #profile-update-interval: 3
 # RU Configs | NosokVPNBot
-# Обновлено: 2027-01-01 22:43 UTC
+# Обновлено: 2027-01-01 22:50 UTC
 # Строк: 212, из них под белые списки (в начале): 10
 # Партнёр, Носок VPN: https://t.me/NosokVPNBot?start=partner_p1_UAkMu8Tkt2ADfJufdfA
 #
