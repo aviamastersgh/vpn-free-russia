@@ -132,9 +132,7 @@ html[dir=rtl] [aria-checked=true] .switch::after{transform:translateX(-18px)}
 
 /* connect panel */
 .panel{background:var(--surface);color:var(--text);border-radius:24px;padding:20px;display:grid;gap:14px;scroll-margin-top:84px;min-width:0}
-.rescue{display:grid;gap:8px;padding:16px;border:1px solid var(--line-2);border-radius:16px}
-.rescue b{font-size:17px;color:var(--ink)}
-.rescue p{font-size:15px;margin:0}
+.rescue{display:grid;gap:8px}
 .rescue small{font-size:13px;color:var(--muted);text-align:center}
 .hero .panel{box-shadow:0 24px 60px -20px rgba(8,20,64,.55)}
 .devs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;background:var(--tint);border-radius:14px;padding:4px}
