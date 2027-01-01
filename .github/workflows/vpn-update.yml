@@ -15,6 +15,10 @@ concurrency:
 jobs:
   update:
     runs-on: ubuntu-latest
+    timeout-minutes: 50
+    env:
+      XRAY_BIN: /tmp/core/xray
+      SINGBOX_BIN: /tmp/core/sing-box
     permissions:
       contents: write
     outputs:
@@ -28,17 +32,32 @@ jobs:
         with:
           python-version: '3.12'
 
+      # Exact versions with checksums: a swapped archive stops the run.
+      - name: Get proxy cores
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/core && cd /tmp/core
+          curl -fsSL --retry 3 -o x.zip https://github.com/XTLS/Xray-core/releases/download/v26.9.30/Xray-linux-64.zip
+          curl -fsSL --retry 3 -o s.tgz https://github.com/SagerNet/sing-box/releases/download/v1.14.9/sing-box-1.14.9-linux-amd64.tar.gz
+          echo "f851110beaff16e78d643f0ccfd9524b4a44dfd59bae3e34bb52bba378f7690e  x.zip" | sha256sum -c -
+          echo "24cadd90f6907ea0c5786a7dd61a3bfc1aa6b6fd0c4455fcf8737b57f6018f33  s.tgz" | sha256sum -c -
+          unzip -qo x.zip xray && tar xzf s.tgz --strip-components=1
+
+      - name: Test the checker itself
+        run: python3 -m unittest tests/test_real_check.py
+
       - name: Fetch and verify VPN configs
         run: |
           set -euo pipefail
           python3 scripts/fetch_vpn.py
+          python3 scripts/real_check.py
           python3 scripts/order_lists.py
           echo "CHECKED_AT=$(date -u +%Y-%m-%dT%H:%M:%SZ)" >> "$GITHUB_ENV"
 
       - name: Validate generated files
         run: |
           set -euo pipefail
-          for file in all_configs.txt verified_configs.txt ru_configs.txt; do
+          for file in all_configs.txt verified_configs.txt ru_configs.txt top100_configs.txt iran_configs.txt china_configs.txt turkey_configs.txt arab_configs.txt; do
             test -s "$file"
             python3 -c 'import sys; sys.exit(1 if b"\x00" in open(sys.argv[1],"rb").read() else 0)' "$file"
             iconv -f UTF-8 -t UTF-8 "$file" >/dev/null
@@ -58,7 +77,7 @@ jobs:
           set -euo pipefail
           git config user.name "vpn-bot"
           git config user.email "bot@vpn-free-russia"
-          FILES="all_configs.txt verified_configs.txt ru_configs.txt README.md status.json stats assets/badges"
+          FILES="all_configs.txt verified_configs.txt ru_configs.txt top100_configs.txt iran_configs.txt china_configs.txt turkey_configs.txt arab_configs.txt README.md status.json stats assets/badges"
           git add $FILES
           if git diff --cached --quiet; then
             echo "changed=false" >> "$GITHUB_OUTPUT"
@@ -73,6 +92,39 @@ jobs:
           done
           echo "changed=true" >> "$GITHUB_OUTPUT"
           echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
+  # Copies for the case when GitHub does not open. Without the two secrets the job does nothing.
+  mirror:
+    needs: update
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+      - name: Push to GitLab and Codeberg
+        env:
+          GITLAB_TOKEN: ${{ secrets.MIRROR_GITLAB_TOKEN }}
+          CODEBERG_TOKEN: ${{ secrets.MIRROR_CODEBERG_TOKEN }}
+        run: |
+          set -uo pipefail
+          git config user.name "vpn-free-russia"
+          git config user.email "bot@vpn-free-russia"
+          fail=0
+          send() { # name, token, login, address
+            if [ -z "$2" ]; then echo "$1: no token, skipped"; return; fi
+            auth=$(printf '%s:%s' "$3" "$2" | base64 -w0); echo "::add-mask::$auth"
+            g() { git -c http.extraHeader="Authorization: Basic $auth" "$@"; }
+            # the mirror keeps files, not our long history: one snapshot on top of its last one
+            parent=""; g fetch -q --depth 1 "$4" main 2>/dev/null && parent="-p $(git rev-parse FETCH_HEAD)"
+            snap=$(git commit-tree "HEAD^{tree}" $parent -m "sync with GitHub $(date -u '+%Y-%m-%d %H:%M UTC')")
+            g push -q "$4" "$snap:refs/heads/main" && echo "$1: ok" || { echo "$1: failed"; fail=1; }
+          }
+          send GitLab "$GITLAB_TOKEN" oauth2 https://gitlab.com/freevpnrussia/vpn-free-russia.git
+          send Codeberg "$CODEBERG_TOKEN" freevpnrussia https://codeberg.org/freevpnrussia/vpn-free-russia.git
+          exit $fail
 
   deploy-site:
     needs: update
