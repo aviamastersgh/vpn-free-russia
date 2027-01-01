@@ -6,5 +6,6 @@
 - Приложения: [Happ](happ.md), [v2rayNG](v2rayng.md), [Hiddify](hiddify.md), [Karing](karing.md), [v2rayN](v2rayn.md)
 - Телевизор и приставка: [Android TV](android-tv.md), [Apple TV](apple-tv.md), [Steam Deck](steam-deck.md)
 - Роутер и компьютер: [Keenetic](keenetic.md), [OpenWrt](openwrt.md), [Linux](linux.md)
+- Под задачу: [YouTube на телевизоре](youtube-tv.md), [лимит 50 ГБ](limit-50-gb.md), [zapret, Discord и YouTube](zapret-discord-youtube.md), [мобильные игры](mobilnye-igry.md), [нейросети](chatgpt-i-nejroseti.md), [торренты](torrenty.md)
 - Полезное: [QR-код подписки](vless-qr.md), [раздать VPN по Wi-Fi](razdat-vpn.md), [банк не работает с VPN](bank-i-prilozheniya.md)
 - [Страница для родителей](https://aviamastersgh.github.io/vpn-free-russia/roditelyam/): три шага и QR-код, чтобы переслать близким
