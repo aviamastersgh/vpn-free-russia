@@ -45,6 +45,10 @@ class Links(unittest.TestCase):
         got = [x[0] for x in r.country_list(ok, ("TR",), {"RU"}, {r.key(ok[3][1])})]
         self.assertEqual(got, ["d", "b", "a"])  # tested for the country, nearby, the rest; Russian exit and bare traffic are out
 
+    def test_one_country_cannot_fill_a_list(self):
+        rows = [(f"u{i}", {"host": f"h{i}"}, i, "US") for i in range(9)] + [("same", {"host": "h0"}, 9, "DE"), ("de", {"host": "x"}, 10, "DE")]
+        self.assertEqual([x[0] for x in r.pick(rows, 5, 3)], ["u0", "u1", "u2", "de"])
+
 
 @unittest.skipUnless(os.path.exists(r.XRAY) and os.path.exists(r.SING), "no cores")
 class Tunnels(unittest.TestCase):
