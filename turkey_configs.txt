@@ -1,6 +1,6 @@
 #profile-title: Free VPN: Turkey
 #announce: Need a stable VPN for video and calls? Tap the support icon
-#support-url: https://aviamastersgh.github.io/vpn-free-russia/go/sub/
+#support-url: https://t.me/NosokVPNBot?start=partner_p1_UAkMu8Tkt2ADfJufdfA
 #profile-web-page-url: https://aviamastersgh.github.io/vpn-free-russia/
 #profile-update-interval: 3
 # Free VPN configs for Turkey | github.com/aviamastersgh/vpn-free-russia

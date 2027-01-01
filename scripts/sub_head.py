@@ -8,6 +8,8 @@ import base64
 import json
 
 SITE = "https://aviamastersgh.github.io/vpn-free-russia/"
+# Straight to Telegram, not through /go/sub/: then Happ draws the Telegram icon.
+BOT = "https://t.me/NosokVPNBot?start=partner_p1_UAkMu8Tkt2ADfJufdfA"
 ANNOUNCE = {
     "ru": "Нужен стабильный VPN для видео и звонков? Жми на значок поддержки",
     "en": "Need a stable VPN for video and calls? Tap the support icon",
@@ -29,7 +31,7 @@ def sub_head(name):
     lang, title = TITLES[name]
     return (f"#profile-title: {title}\n"
             f"#announce: {ANNOUNCE[lang]}\n"
-            f"#support-url: {SITE}go/sub/\n"
+            f"#support-url: {BOT}\n"
             f"#profile-web-page-url: {SITE}\n"
             "#profile-update-interval: 3\n")
 
