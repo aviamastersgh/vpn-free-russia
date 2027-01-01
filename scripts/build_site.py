@@ -676,6 +676,7 @@ def go_pages():
 <style>body{{font:18px/1.5 system-ui,sans-serif;max-width:30em;margin:18vh auto;padding:0 20px;color:#101828;background:#fff}}a{{color:#2457f5}}@media(prefers-color-scheme:dark){{body{{color:#f2f4f7;background:#0c111d}}a{{color:#84adff}}}}</style></head>
 <body><h1>Открываем {E(x["program"])}</h1><p>Не открылось? <a href="{E(to)}" rel="noopener sponsored">Перейти</a></p><p>Это сервис нашего партнёра. Счётчик считает только переход, без данных о вас.</p>
 <script>(function(a){{try{{var u=a[0]+"&rnd="+Math.random().toString(36).slice(2);if(a[0]&&!navigator.webdriver&&!(navigator.sendBeacon&&navigator.sendBeacon(u)))new Image().src=u}}catch(e){{}}setTimeout(function(){{location.replace(a[1])}},120)}})({js})</script></body></html>"""
+    shutil.copy(SRC / "projects.json", OUT / "projects.json")   # the statistics service reads the list of projects here
     shown = {c: {"place": x["place"], "program": x["program"]} for c, x in links.items()}
     (OUT / "links.json").write_text(json.dumps({"links": shown}, ensure_ascii=False), encoding="utf-8")
 

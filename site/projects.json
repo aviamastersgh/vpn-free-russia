@@ -6,7 +6,8 @@
    "name": "Бесплатный VPN для России",
    "what": "Подписка с проверкой серверов каждые 2 часа и инструкции для любых устройств",
    "site": "https://aviamastersgh.github.io/vpn-free-russia/",
-   "github": "https://github.com/aviamastersgh/vpn-free-russia"
+   "github": "https://github.com/aviamastersgh/vpn-free-russia",
+   "words": ""
   },
   {
    "repo": "mtproto-free-russia",
@@ -14,7 +15,8 @@
    "name": "Прокси для Telegram",
    "what": "MTProto с подключением в одно нажатие, обновление каждые 2 часа",
    "site": "https://aviamastersgh.github.io/mtproto-free-russia/",
-   "github": "https://github.com/aviamastersgh/mtproto-free-russia"
+   "github": "https://github.com/aviamastersgh/mtproto-free-russia",
+   "words": "telegram|телеграм|mtproto"
   },
   {
    "repo": "free-ai-russia",
@@ -22,7 +24,8 @@
    "name": "Нейросети в России",
    "what": "Чаты и API, которые работают без VPN, боты, промпты, модели на своём компьютере",
    "site": "https://aviamastersgh.github.io/free-ai-russia/",
-   "github": "https://github.com/aviamastersgh/free-ai-russia"
+   "github": "https://github.com/aviamastersgh/free-ai-russia",
+   "words": "нейросет|gigachat|chatgpt"
   },
   {
    "repo": "awesome-free-llm-apis-ru",
@@ -30,7 +33,8 @@
    "name": "Бесплатные LLM API",
    "what": "Где дают бесплатный ключ: модели, лимиты, адреса и примеры кода",
    "site": "https://aviamastersgh.github.io/awesome-free-llm-apis-ru/",
-   "github": "https://github.com/aviamastersgh/awesome-free-llm-apis-ru"
+   "github": "https://github.com/aviamastersgh/awesome-free-llm-apis-ru",
+   "words": "llm|api нейросет"
   },
   {
    "repo": "vpn-articles",
@@ -38,7 +42,8 @@
    "name": "VPN без лишних слов",
    "what": "Короткие разборы: почему VPN отваливается и что проверить",
    "site": "https://aviamastersgh.github.io/vpn-articles/",
-   "github": "https://github.com/aviamastersgh/vpn-articles"
+   "github": "https://github.com/aviamastersgh/vpn-articles",
+   "words": ""
   },
   {
    "repo": "vless-russia",
@@ -46,7 +51,8 @@
    "name": "VLESS и Reality",
    "what": "Как устроена ссылка vless://, какие программы подходят, ошибки и свой сервер",
    "site": "",
-   "github": "https://github.com/aviamastersgh/vless-russia"
+   "github": "https://github.com/aviamastersgh/vless-russia",
+   "words": "vless|reality"
   },
   {
    "repo": "vpn-configs-russia",
@@ -54,7 +60,8 @@
    "name": "Конфиги по протоколам",
    "what": "Отдельные файлы VLESS, Trojan, Shadowsocks, VMess и Hysteria2",
    "site": "",
-   "github": "https://github.com/aviamastersgh/vpn-configs-russia"
+   "github": "https://github.com/aviamastersgh/vpn-configs-russia",
+   "words": "протокол|trojan|hysteria|shadowsocks"
   },
   {
    "repo": "vpn-guides-russia",
@@ -62,7 +69,8 @@
    "name": "VPN с нуля за 7 шагов",
    "what": "Курс для новичка: от выбора программы до раздельного трафика",
    "site": "",
-   "github": "https://github.com/aviamastersgh/vpn-guides-russia"
+   "github": "https://github.com/aviamastersgh/vpn-guides-russia",
+   "words": "новичк|с нуля|впервые"
   },
   {
    "repo": "vpn-tools-russia",
@@ -70,7 +78,8 @@
    "name": "Проверка VPN-подписки",
    "what": "Программа на Python: какие серверы из подписки отвечают с вашего компьютера",
    "site": "",
-   "github": "https://github.com/aviamastersgh/vpn-tools-russia"
+   "github": "https://github.com/aviamastersgh/vpn-tools-russia",
+   "words": "проверить (?:сервер|подписк)|tcp ping|real delay|реальн\\w+ задержк"
   },
   {
    "repo": "telegram-proxy-russia",
@@ -78,7 +87,8 @@
    "name": "Свой прокси для Telegram",
    "what": "MTProto и SOCKS5 на своём сервере через Docker",
    "site": "",
-   "github": "https://github.com/aviamastersgh/telegram-proxy-russia"
+   "github": "https://github.com/aviamastersgh/telegram-proxy-russia",
+   "words": "свой (?:прокси|сервер)|docker"
   }
  ],
  "partners": [
@@ -87,5 +97,39 @@
    "name": "Носок VPN",
    "what": "Платный VPN в Telegram: до 10 устройств, трафик без ограничений, отдельные режимы для YouTube и мобильного интернета"
   }
+ ],
+ "themes": [
+  [
+   "Прокси для Telegram: когда хватит, а когда нужен VPN",
+   "Чем прокси MTProto отличается от VPN, как включить его одним нажатием и почему не работают звонки"
+  ],
+  [
+   "Что написано в ссылке vless",
+   "Разобрать ссылку по частям: адрес, порт, reality, sni. Почему она ломается при копировании и чего не публиковать"
+  ],
+  [
+   "Какие серверы из подписки работают у меня",
+   "Проверка Real delay в приложении и проверка всей подписки с компьютера. Почему чужая проверка не заменяет свою"
+  ],
+  [
+   "Какой протокол выбрать, если VPN не подключается",
+   "Когда пробовать Hysteria2, Trojan или Shadowsocks вместо VLESS Reality"
+  ],
+  [
+   "VPN с нуля для новичка",
+   "Семь шагов: приложение, подписка, сервер, проверка, раздельный режим, что делать при сбое, безопасность"
+  ],
+  [
+   "Бесплатный VPN или платный",
+   "Когда хватит бесплатного, какие вопросы задать перед оплатой и как распознать обман. Без названий сервисов"
+  ],
+  [
+   "Свой прокси для Telegram",
+   "Зачем ставить свой прокси, что для этого нужно и почему он живёт дольше публичного"
+  ],
+  [
+   "Нейросети без VPN",
+   "GigaChat и Алиса работают в России без VPN. Что им поручить и чего не отправлять в чат"
+  ]
  ]
 }
