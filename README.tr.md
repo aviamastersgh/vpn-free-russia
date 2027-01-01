@@ -14,8 +14,6 @@
 
 <div align="center">
 
-<p><picture><source media="(prefers-color-scheme: dark)" srcset="assets/logo/logo-dark.svg"><img src="assets/logo/logo.svg" alt="vpn-free-russia" height="56"></picture></p>
-
 # 🇹🇷 Ücretsiz VPN Yapılandırmaları — VLESS Reality, Hysteria2, Trojan · Türkiye için
 
 **Ücretsiz, herkese açık V2Ray / Xray abonelikleri: VLESS Reality, Hysteria2, Trojan, VMess, Shadowsocks ve TUIC — açık kaynaklardan toplanır, tekrarlar silinir ve yaklaşık her 2 saatte bir TCP ile kontrol edilir.**

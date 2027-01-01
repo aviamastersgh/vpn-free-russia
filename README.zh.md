@@ -14,8 +14,6 @@
 
 <div align="center">
 
-<p><picture><source media="(prefers-color-scheme: dark)" srcset="assets/logo/logo-dark.svg"><img src="assets/logo/logo.svg" alt="vpn-free-russia" height="56"></picture></p>
-
 # 🇨🇳 免费 VPN 节点订阅 — VLESS Reality / Hysteria2 / Trojan · 翻墙机场替代
 
 **免费公共 V2Ray / Xray 订阅：VLESS Reality、Hysteria2、Trojan、VMess、Shadowsocks、TUIC。从公开来源收集、去重，约每 2 小时进行一次 TCP 检测。**

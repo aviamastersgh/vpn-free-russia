@@ -14,8 +14,6 @@
 
 <div align="center">
 
-<p><picture><source media="(prefers-color-scheme: dark)" srcset="assets/logo/logo-dark.svg"><img src="assets/logo/logo.svg" alt="vpn-free-russia" height="56"></picture></p>
-
 # 🇮🇷 کانفیگ رایگان V2Ray برای ایران — فیلترشکن VLESS Reality، Hysteria2، Trojan
 
 **سابسکریپشن رایگان و عمومی V2Ray / Xray: VLESS Reality، Hysteria2، Trojan، VMess، Shadowsocks و TUIC — از منابع عمومی جمع‌آوری، حذف تکراری و تقریباً هر ۲ ساعت با TCP بررسی می‌شود.**
