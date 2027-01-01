@@ -2,7 +2,6 @@
 
 import base64
 import json
-import random
 import re
 import socket
 import sys
@@ -10,15 +9,21 @@ import urllib.parse
 import urllib.request
 from pathlib import Path
 
-from concurrent.futures import ThreadPoolExecutor, as_completed
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 
 
 TIMEOUT = 8
 MAX_WORKERS = 30
-MAX_CONFIGS = 500
 
 SOURCES = [
+    # Lists whose authors open a real tunnel through every server (MIT licence)
+    "https://raw.githubusercontent.com/0xRadikal/Free-v2ray-Configs/main/verified/configs_base64.txt",
+    "https://raw.githubusercontent.com/0xRadikal/Free-v2ray-Configs/main/iran/configs_base64.txt",
+    "https://raw.githubusercontent.com/Au1rxx/free-vpn-subscriptions/main/output/v2ray-base64.txt",
+    "https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/verified.txt",
+    "https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/verified-iran.txt",
+
     # igareck — Russia-specific sources
     "https://raw.githubusercontent.com/igareck/vpn-configs-for-russia/main/BLACK_VLESS_RUS.txt",
     "https://raw.githubusercontent.com/igareck/vpn-configs-for-russia/main/BLACK_VLESS_RUS_mobile.txt",
@@ -36,11 +41,7 @@ SOURCES = [
     "https://raw.githubusercontent.com/mahdibland/V2RayAggregator/master/Eternity.txt",
     "https://raw.githubusercontent.com/Pawdroid/Free-servers/main/sub",
     "https://raw.githubusercontent.com/peasoft/NoMoreWalls/master/list.txt",
-    "https://raw.githubusercontent.com/freefq/free/master/v2",
     "https://raw.githubusercontent.com/ermaozi/get_subscribe/main/subscribe/v2ray.txt",
-
-    # Additional active public source
-    "https://raw.githubusercontent.com/F0rc3Run/F0rc3Run/main/splitted-by-protocol/vless.txt",
 ]
 
 
@@ -334,7 +335,7 @@ def update_readme(
             "</picture></a></p>\n"
             "<p><picture>"
             f'<source media="(prefers-color-scheme: dark)" srcset="{b}/stats-ru-dark.svg?v={v}">'
-            f'<img src="{b}/stats-ru-light.svg?v={v}" alt="Конфигов: {all_count} · TCP-проверку прошли: {ver_count} · основной список (RU): {ru_count} · обновляется автоматически" height="62">'
+            f'<img src="{b}/stats-ru-light.svg?v={v}" alt="Конфигов: {all_count} · прошли проверку запросом: {ver_count} · основной список (RU): {ru_count} · обновляется автоматически" height="62">'
             "</picture></p>\n"
             "<!-- STATS_END -->"
         )
@@ -440,15 +441,6 @@ def main():
         "%Y-%m-%d %H:%M UTC"
     )
 
-    header_all = (
-        "# Free VPN Configs | NosokVPNBot\n"
-        f"# Обновлено: {ts}\n"
-        f"# Всего: {len(all_configs)}\n"
-        "# https://t.me/NosokVPNBot?"
-        "start=partner_p1_UAkMu8Tkt2ADfJufdfA\n"
-        "#\n"
-    )
-
     # Дополнительная очистка перед публикацией.
     all_configs = [
         config.replace("\x00", "").strip()
@@ -477,86 +469,8 @@ def main():
         f"[SAVE] all_configs.txt — {len(all_configs)}"
     )
 
-    print(
-        f"\n[CHECK] TCP-проверка "
-        f"({MAX_WORKERS} потоков)..."
-    )
-
-    sample = all_configs[:]
-    random.shuffle(sample)
-
-    verified = []
-    checked = 0
-
-    with ThreadPoolExecutor(
-        max_workers=MAX_WORKERS
-    ) as executor:
-
-        futures = {
-            executor.submit(check_config, config): config
-            for config in sample
-        }
-
-        for future in as_completed(futures):
-            checked += 1
-
-            try:
-                ok = future.result()
-            except Exception:
-                ok = False
-
-            if ok:
-                verified.append(
-                    futures[future]
-                )
-
-                if len(verified) >= MAX_CONFIGS:
-                    for item in futures:
-                        item.cancel()
-                    break
-
-            if checked % 50 == 0:
-                print(
-                    f"  проверено {checked}/{len(sample)}, "
-                    f"рабочих: {len(verified)}"
-                )
-
-    print(
-        f"\nРабочих: {len(verified)} "
-        f"из {checked}"
-    )
-
-    header_ver = (
-        "# Verified VPN Configs | NosokVPNBot\n"
-        f"# Обновлено: {ts}\n"
-        f"# Проверенных: {len(verified)}\n"
-        "# https://t.me/NosokVPNBot?"
-        "start=partner_p1_UAkMu8Tkt2ADfJufdfA\n"
-        "#\n"
-    )
-
-    with open(
-        "verified_configs.txt",
-        "w",
-        encoding="utf-8",
-    ) as file:
-        file.write(header_ver)
-        file.write("\n".join(verified))
-        file.write("\n")
-
-    print(
-        f"[SAVE] verified_configs.txt — "
-        f"{len(verified)}"
-    )
-
-    ru_count = save_ru_configs()
-
-    update_readme(
-        len(all_configs),
-        len(verified),
-        ru_count,
-        ts,
-    )
+    # verified_configs.txt, топ-100 и списки по странам делает real_check.py.
+    save_ru_configs()
 
     print("\n✅ Готово!")
 

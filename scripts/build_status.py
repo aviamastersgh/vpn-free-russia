@@ -16,6 +16,8 @@ from datetime import datetime, timezone
 from pathlib import Path
 from xml.sax.saxutils import escape
 
+import fetch_vpn
+
 ROOT = Path(__file__).resolve().parents[1]
 STATUS = ROOT / "status.json"
 HISTORY = ROOT / "stats" / "history.json"
@@ -26,11 +28,17 @@ LISTS = {
     "all": "all_configs.txt",
     "tcp_reachable": "verified_configs.txt",
     "ru": "ru_configs.txt",
+    "top100": "top100_configs.txt",
+    "iran": "iran_configs.txt",
+    "china": "china_configs.txt",
+    "turkey": "turkey_configs.txt",
+    "arab": "arab_configs.txt",
 }
 
 # Minimum sane sizes. Below this the run is treated as broken so the last
 # good commit stays published (the workflow stops before committing).
-MIN_COUNTS = {"all": 1000, "tcp_reachable": 50, "ru": 1}
+# tcp_reachable is the old public name of the tested list, other sites read it.
+MIN_COUNTS = {"all": 1000, "tcp_reachable": 50, "ru": 1, "top100": 20, "iran": 20, "china": 20, "turkey": 20, "arab": 20}
 
 PROTO_RE = re.compile(r"^([a-z0-9]+)://", re.I)
 
@@ -115,17 +123,17 @@ def fmt(n):
 
 LOCALES = {
     # tz, time label, labels (pool, tcp, ru, updated), stars text, stars tail, rtl, digits
-    "ru": ("Europe/Moscow", "МСК", ("все конфиги", "прошли TCP-проверку", "основной список (RU)", "последнее обновление"),
+    "ru": ("Europe/Moscow", "МСК", ("все конфиги", "прошли проверку", "основной список (RU)", "последнее обновление"),
            "{n} звёзд на GitHub", "Поставьте звезду, чтобы не потерять проект", False, None),
-    "en": ("UTC", "UTC", ("all configs", "passed TCP check", "main list (RU)", "last update"),
+    "en": ("UTC", "UTC", ("all configs", "passed a real test", "main list (RU)", "last update"),
            "{n} stars on GitHub", "Star it so you don't lose the project", False, None),
-    "zh": ("Asia/Shanghai", "北京", ("节点总数", "通过 TCP 检测", "主列表（RU）", "最后更新"),
+    "zh": ("Asia/Shanghai", "北京", ("节点总数", "通过真实测试", "主列表（RU）", "最后更新"),
            "GitHub 上 {n} 颗星", "点 Star，以免找不到项目", False, None),
-    "fa": ("Asia/Tehran", "تهران", ("کانفیگ در مجموعه", "تست TCP موفق", "لیست اصلی (RU)", "آخرین به‌روزرسانی"),
+    "fa": ("Asia/Tehran", "تهران", ("کانفیگ در مجموعه", "تست واقعی موفق", "لیست اصلی (RU)", "آخرین به‌روزرسانی"),
            "{n} ستاره در GitHub", "با ستاره، پروژه را گم نکنید", True, "۰۱۲۳۴۵۶۷۸۹"),
-    "tr": ("Europe/Istanbul", "TSİ", ("havuzdaki yapılandırma", "TCP kontrolünü geçti", "ana liste (RU)", "son güncelleme"),
+    "tr": ("Europe/Istanbul", "TSİ", ("havuzdaki yapılandırma", "gerçek testi geçti", "ana liste (RU)", "son güncelleme"),
            "GitHub'da {n} yıldız", "Yıldız ver, projeyi kaybetme", False, None),
-    "ar": ("Asia/Riyadh", "مكة", ("إعداد في المجموعة", "اجتازت فحص TCP", "القائمة الرئيسية (RU)", "آخر تحديث"),
+    "ar": ("Asia/Riyadh", "مكة", ("إعداد في المجموعة", "اجتازت اختباراً فعلياً", "القائمة الرئيسية (RU)", "آخر تحديث"),
            "{n} نجمة على GitHub", "أضف نجمة كي لا تفقد المشروع", True, None),
 }
 
@@ -182,7 +190,7 @@ def localized_cards(counts, stars, now):
     for code, (tz, tzlabel, labels, s_label, s_tail, rtl, digits) in LOCALES.items():
         local = now.astimezone(ZoneInfo(tz))
         upd = localize_digits(local.strftime("%d.%m %H:%M") + " " + tzlabel, digits)
-        # same order as everywhere: main (RU) → all → TCP-checked → updated
+        # same order as everywhere: main (RU) → all → tested → updated
         order = (("ru", 2), ("all", 0), ("tcp_reachable", 1))
         items = [(localize_digits(fmt(counts[k]), digits), labels[i]) for k, i in order] + [(upd, labels[3])]
         n = localize_digits(fmt(stars), digits) if stars is not None else "★"
@@ -232,8 +240,8 @@ def main():
         "counts": counts,
         "protocols": {"all": protocols(lists["all"]), "tcp_reachable": protocols(lists["tcp_reachable"])},
         "method": {
-            "tcp_reachable": "TCP connect to host:port succeeded at check time; this does not prove the "
-                             "VPN protocol works, nor speed, privacy or availability in every network.",
+            "tcp_reachable": "An HTTPS page with a valid certificate was loaded through the server twice. Checked from GitHub "
+                             "servers: speed, privacy and access from a given country or operator are not guaranteed.",
             "sample_limit": 500,
             "schedule": "every 2 hours via GitHub Actions (start time not guaranteed)",
         },
@@ -250,6 +258,7 @@ def main():
     badge("Forks", forks if forks is not None else "—", "#3b82f6", BADGES / "forks.svg")
 
     localized_cards(counts, stars, now)
+    fetch_vpn.update_readme(counts["all"], counts["tcp_reachable"], counts["ru"], now.strftime("%Y-%m-%d %H:%M UTC"))
 
     print(json.dumps({"counts": counts, "repo": status["repo"]}, ensure_ascii=False))
 
