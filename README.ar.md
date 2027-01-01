@@ -18,9 +18,9 @@
 
 **اشتراك VPN مجاني: VLESS Reality و Hysteria2 و Trojan و VMess و Shadowsocks و TUIC. كل ساعتين تقريباً نفتح صفحة فعلية عبر كل خادم، وتبقى في القوائم المختبرة الخوادم العاملة فقط.**
 
+<h3><a href="https://aviamastersgh.github.io/vpn-free-russia/ar/import/?auto=1&list=arab">⚡ احصل على VPN مجاني</a></h3>
 <p>
-<a href="https://aviamastersgh.github.io/vpn-free-russia/ar/import/?auto=1&list=arab"><img src="assets/buttons/free-ar.svg" alt="احصل على VPN مجاني — بدون تسجيل أو دفع" height="76"></a>
-<a href="https://github.com/aviamastersgh/vpn-free-russia"><img src="assets/buttons/star-ar.svg" alt=" ادعم المشروع — مجاني لك، ومهم لنا" height="76"></a>
+<a href="https://github.com/aviamastersgh/vpn-free-russia"><strong>⭐ أضف نجمة للمشروع</strong></a>
 </p>
 
 <p><a href="https://github.com/aviamastersgh/vpn-free-russia"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badges/stars-ar-dark.svg"><img src="assets/badges/stars-ar-light.svg" alt="GitHub stars" height="40"></picture></a></p>
@@ -159,7 +159,7 @@ https://cdn.jsdelivr.net/gh/aviamastersgh/vpn-free-russia@main/all_configs.txt
 </details>
 
 <p align="center">
-<a href="https://github.com/aviamastersgh/vpn-free-russia/issues/new"><img src="assets/buttons/issue-ar.svg" alt="الإبلاغ عن مشكلة" height="60"></a>
+<a href="https://github.com/aviamastersgh/vpn-free-russia/issues/new"><strong>الإبلاغ عن مشكلة</strong></a>
 </p>
 
 ## ⭐ إذا ساعدك، امنح المشروع نجمة
@@ -167,7 +167,7 @@ https://cdn.jsdelivr.net/gh/aviamastersgh/vpn-free-russia@main/all_configs.txt
 النجوم ترفع المشروع في بحث GitHub ليجده عدد أكبر من الناس.
 
 <p align="center">
-<a href="https://github.com/aviamastersgh/vpn-free-russia"><img src="assets/buttons/star-ar.svg" alt=" ادعم المشروع" height="76"></a>
+<a href="https://github.com/aviamastersgh/vpn-free-russia"><strong>⭐ أضف نجمة للمشروع</strong></a>
 </p>
 <p align="center"><sub>زر ★ Star أعلى يمين صفحة المستودع.</sub></p>
 

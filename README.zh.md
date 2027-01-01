@@ -18,9 +18,9 @@
 
 **免费节点订阅链接：VLESS Reality、Hysteria2、Trojan、VMess、Shadowsocks、TUIC。每约 2 小时通过每个节点真实打开网页进行测试，适用于 v2rayN、v2rayNG、Hiddify 科学上网。**
 
+<h3><a href="https://aviamastersgh.github.io/vpn-free-russia/zh/import/?auto=1&list=china">⚡ 获取免费节点</a></h3>
 <p>
-<a href="https://aviamastersgh.github.io/vpn-free-russia/zh/import/?auto=1&list=china"><img src="assets/buttons/free-zh.svg" alt="获取免费节点 — 无需注册，无需付费" height="76"></a>
-<a href="https://github.com/aviamastersgh/vpn-free-russia"><img src="assets/buttons/star-zh.svg" alt=" 支持本项目 — 对你免费，对我们很重要" height="76"></a>
+<a href="https://github.com/aviamastersgh/vpn-free-russia"><strong>⭐ 收藏本项目（Star）</strong></a>
 </p>
 
 <p><a href="https://github.com/aviamastersgh/vpn-free-russia"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badges/stars-zh-dark.svg"><img src="assets/badges/stars-zh-light.svg" alt="GitHub stars" height="40"></picture></a></p>
@@ -157,7 +157,7 @@ GitHub Actions 约每 2 小时从公开来源收集节点并去重，先剔除�
 </details>
 
 <p align="center">
-<a href="https://github.com/aviamastersgh/vpn-free-russia/issues/new"><img src="assets/buttons/issue-zh.svg" alt="反馈问题" height="60"></a>
+<a href="https://github.com/aviamastersgh/vpn-free-russia/issues/new"><strong>反馈问题</strong></a>
 </p>
 
 ## ⭐ 有帮助的话，请点个 Star
@@ -165,7 +165,7 @@ GitHub Actions 约每 2 小时从公开来源收集节点并去重，先剔除�
 Star 能让项目在 GitHub 搜索中排名更靠前，帮助更多人找到它。
 
 <p align="center">
-<a href="https://github.com/aviamastersgh/vpn-free-russia"><img src="assets/buttons/star-zh.svg" alt=" 支持本项目" height="76"></a>
+<a href="https://github.com/aviamastersgh/vpn-free-russia"><strong>⭐ 收藏本项目（Star）</strong></a>
 </p>
 <p align="center"><sub>★ Star 按钮在仓库页面右上角。</sub></p>
 

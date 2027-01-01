@@ -1,7 +1,8 @@
 <!-- NAV:START -->
 <p align="center">
-  <a href="README.md"><img src="assets/buttons/back-ru.svg" alt="← На главную" height="44"></a>
-  <a href="https://aviamastersgh.github.io/vpn-free-russia/"><img src="assets/buttons/site-ru.svg" alt=" Сайт проекта" height="44"></a>
+<a href="README.md"><strong>← На главную</strong></a>
+&nbsp; · &nbsp;
+<a href="https://aviamastersgh.github.io/vpn-free-russia/"><strong>Сайт проекта</strong></a>
 </p>
 <!-- NAV:END -->
 
@@ -44,6 +45,6 @@
 
 <!-- CTA:START -->
 <p align="center">
-  <a href="https://github.com/aviamastersgh/vpn-free-russia"><img src="assets/buttons/star-sm-ru.svg" alt="Сохранить на будущее" height="44"></a>
+<a href="https://github.com/aviamastersgh/vpn-free-russia"><strong>⭐ Сохранить на будущее</strong></a>
 </p>
 <!-- CTA:END -->

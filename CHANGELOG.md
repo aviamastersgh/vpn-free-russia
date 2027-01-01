@@ -1,7 +1,8 @@
 <!-- NAV:START -->
 <p align="center">
-  <a href="README.en.md"><img src="assets/buttons/back-en.svg" alt="← Back to main page" height="44"></a>
-  <a href="https://aviamastersgh.github.io/vpn-free-russia/"><img src="assets/buttons/site-en.svg" alt=" Project website" height="44"></a>
+<a href="README.en.md"><strong>← Main page</strong></a>
+&nbsp; · &nbsp;
+<a href="https://aviamastersgh.github.io/vpn-free-russia/"><strong>Project website</strong></a>
 </p>
 <!-- NAV:END -->
 
@@ -64,6 +65,6 @@ All notable changes to this project are documented here.
 
 <!-- CTA:START -->
 <p align="center">
-  <a href="https://github.com/aviamastersgh/vpn-free-russia"><img src="assets/buttons/star-sm-en.svg" alt=" Support the project" height="44"></a>
+<a href="https://github.com/aviamastersgh/vpn-free-russia"><strong>⭐ Save for later</strong></a>
 </p>
 <!-- CTA:END -->

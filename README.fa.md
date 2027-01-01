@@ -18,9 +18,9 @@
 
 **کانفیگ رایگان v2ray و فیلترشکن: VLESS Reality، Hysteria2، Trojan، VMess، Shadowsocks و TUIC. تقریباً هر ۲ ساعت از طریق هر سرور یک صفحه واقعی باز می‌شود و فقط سرورهای سالم در لیست‌های تست‌شده می‌مانند.**
 
+<h3><a href="https://aviamastersgh.github.io/vpn-free-russia/fa/import/?auto=1&list=iran">⚡ دریافت کانفیگ رایگان</a></h3>
 <p>
-<a href="https://aviamastersgh.github.io/vpn-free-russia/fa/import/?auto=1&list=iran"><img src="assets/buttons/free-fa.svg" alt="دریافت کانفیگ رایگان — بدون ثبت‌نام و پرداخت" height="76"></a>
-<a href="https://github.com/aviamastersgh/vpn-free-russia"><img src="assets/buttons/star-fa.svg" alt=" حمایت از پروژه — برای شما رایگان، برای ما مهم" height="76"></a>
+<a href="https://github.com/aviamastersgh/vpn-free-russia"><strong>⭐ ستاره دادن به پروژه</strong></a>
 </p>
 
 <p><a href="https://github.com/aviamastersgh/vpn-free-russia"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badges/stars-fa-dark.svg"><img src="assets/badges/stars-fa-light.svg" alt="GitHub stars" height="40"></picture></a></p>
@@ -154,7 +154,7 @@ GitHub Actions تقریباً هر ۲ ساعت کانفیگ‌ها را از م�
 </details>
 
 <p align="center">
-<a href="https://github.com/aviamastersgh/vpn-free-russia/issues/new"><img src="assets/buttons/issue-fa.svg" alt="گزارش مشکل" height="60"></a>
+<a href="https://github.com/aviamastersgh/vpn-free-russia/issues/new"><strong>گزارش مشکل</strong></a>
 </p>
 
 ## ⭐ اگر کمک کرد، ستاره بدهید
@@ -162,7 +162,7 @@ GitHub Actions تقریباً هر ۲ ساعت کانفیگ‌ها را از م�
 ستاره‌ها پروژه را در جستجوی GitHub بالاتر می‌برند تا افراد بیشتری آن را پیدا کنند.
 
 <p align="center">
-<a href="https://github.com/aviamastersgh/vpn-free-russia"><img src="assets/buttons/star-fa.svg" alt=" حمایت از پروژه" height="76"></a>
+<a href="https://github.com/aviamastersgh/vpn-free-russia"><strong>⭐ ستاره دادن به پروژه</strong></a>
 </p>
 <p align="center"><sub>دکمه ★ Star بالای صفحه مخزن، سمت راست است.</sub></p>
 

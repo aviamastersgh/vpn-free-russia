@@ -18,9 +18,9 @@
 
 **Türkiye için ücretsiz VPN aboneliği: VLESS Reality, Hysteria2, Trojan, VMess, Shadowsocks ve TUIC. Yaklaşık her 2 saatte bir her sunucu üzerinden gerçek bir sayfa açılarak test edilir.**
 
+<h3><a href="https://aviamastersgh.github.io/vpn-free-russia/tr/import/?auto=1&list=turkey">⚡ ÜCRETSİZ VPN AL</a></h3>
 <p>
-<a href="https://aviamastersgh.github.io/vpn-free-russia/tr/import/?auto=1&list=turkey"><img src="assets/buttons/free-tr.svg" alt="Ücretsiz VPN al — Kayıt ve ödeme yok" height="76"></a>
-<a href="https://github.com/aviamastersgh/vpn-free-russia"><img src="assets/buttons/star-tr.svg" alt=" Projeye destek ol — Senin için ücretsiz, bizim için önemli" height="76"></a>
+<a href="https://github.com/aviamastersgh/vpn-free-russia"><strong>⭐ Projeye yıldız ver</strong></a>
 </p>
 
 <p><a href="https://github.com/aviamastersgh/vpn-free-russia"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badges/stars-tr-dark.svg"><img src="assets/badges/stars-tr-light.svg" alt="GitHub stars" height="40"></picture></a></p>
@@ -156,7 +156,7 @@ Başka bir sunucu dene, istemcide Global modu aç ve aboneliği güncelle. Bazı
 </details>
 
 <p align="center">
-<a href="https://github.com/aviamastersgh/vpn-free-russia/issues/new"><img src="assets/buttons/issue-tr.svg" alt="Sorun bildir" height="60"></a>
+<a href="https://github.com/aviamastersgh/vpn-free-russia/issues/new"><strong>Sorun bildir</strong></a>
 </p>
 
 ## ⭐ İşine yaradıysa yıldız ver
@@ -164,7 +164,7 @@ Başka bir sunucu dene, istemcide Global modu aç ve aboneliği güncelle. Bazı
 Yıldızlar projeyi GitHub aramasında üste taşır, böylece daha fazla kişi bulabilir.
 
 <p align="center">
-<a href="https://github.com/aviamastersgh/vpn-free-russia"><img src="assets/buttons/star-tr.svg" alt=" Projeye destek ol" height="76"></a>
+<a href="https://github.com/aviamastersgh/vpn-free-russia"><strong>⭐ Projeye yıldız ver</strong></a>
 </p>
 <p align="center"><sub>★ Star düğmesi depo sayfasının sağ üstündedir.</sub></p>
 
