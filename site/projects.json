@@ -1,0 +1,91 @@
+{
+ "projects": [
+  {
+   "repo": "vpn-free-russia",
+   "code": "vpn",
+   "name": "Бесплатный VPN для России",
+   "what": "Подписка с проверкой серверов каждые 2 часа и инструкции для любых устройств",
+   "site": "https://aviamastersgh.github.io/vpn-free-russia/",
+   "github": "https://github.com/aviamastersgh/vpn-free-russia"
+  },
+  {
+   "repo": "mtproto-free-russia",
+   "code": "mt",
+   "name": "Прокси для Telegram",
+   "what": "MTProto с подключением в одно нажатие, обновление каждые 2 часа",
+   "site": "https://aviamastersgh.github.io/mtproto-free-russia/",
+   "github": "https://github.com/aviamastersgh/mtproto-free-russia"
+  },
+  {
+   "repo": "free-ai-russia",
+   "code": "ai",
+   "name": "Нейросети в России",
+   "what": "Чаты и API, которые работают без VPN, боты, промпты, модели на своём компьютере",
+   "site": "https://aviamastersgh.github.io/free-ai-russia/",
+   "github": "https://github.com/aviamastersgh/free-ai-russia"
+  },
+  {
+   "repo": "awesome-free-llm-apis-ru",
+   "code": "llm",
+   "name": "Бесплатные LLM API",
+   "what": "Где дают бесплатный ключ: модели, лимиты, адреса и примеры кода",
+   "site": "https://aviamastersgh.github.io/awesome-free-llm-apis-ru/",
+   "github": "https://github.com/aviamastersgh/awesome-free-llm-apis-ru"
+  },
+  {
+   "repo": "vpn-articles",
+   "code": "art",
+   "name": "VPN без лишних слов",
+   "what": "Короткие разборы: почему VPN отваливается и что проверить",
+   "site": "https://aviamastersgh.github.io/vpn-articles/",
+   "github": "https://github.com/aviamastersgh/vpn-articles"
+  },
+  {
+   "repo": "vless-russia",
+   "code": "vless",
+   "name": "VLESS и Reality",
+   "what": "Как устроена ссылка vless://, какие программы подходят, ошибки и свой сервер",
+   "site": "",
+   "github": "https://github.com/aviamastersgh/vless-russia"
+  },
+  {
+   "repo": "vpn-configs-russia",
+   "code": "configs",
+   "name": "Конфиги по протоколам",
+   "what": "Отдельные файлы VLESS, Trojan, Shadowsocks, VMess и Hysteria2",
+   "site": "",
+   "github": "https://github.com/aviamastersgh/vpn-configs-russia"
+  },
+  {
+   "repo": "vpn-guides-russia",
+   "code": "guides",
+   "name": "VPN с нуля за 7 шагов",
+   "what": "Курс для новичка: от выбора программы до раздельного трафика",
+   "site": "",
+   "github": "https://github.com/aviamastersgh/vpn-guides-russia"
+  },
+  {
+   "repo": "vpn-tools-russia",
+   "code": "tools",
+   "name": "Проверка VPN-подписки",
+   "what": "Программа на Python: какие серверы из подписки отвечают с вашего компьютера",
+   "site": "",
+   "github": "https://github.com/aviamastersgh/vpn-tools-russia"
+  },
+  {
+   "repo": "telegram-proxy-russia",
+   "code": "tg",
+   "name": "Свой прокси для Telegram",
+   "what": "MTProto и SOCKS5 на своём сервере через Docker",
+   "site": "",
+   "github": "https://github.com/aviamastersgh/telegram-proxy-russia"
+  }
+ ],
+ "partners": [
+  {
+   "id": "nosok",
+   "name": "Носок VPN",
+   "what": "Платный VPN в Telegram: до 10 устройств, трафик без ограничений, отдельные режимы для YouTube и мобильного интернета"
+  }
+ ]
+}

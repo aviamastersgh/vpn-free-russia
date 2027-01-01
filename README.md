@@ -65,7 +65,7 @@
 <p align="center">
 <a href="#-быстрый-старт--бесплатный-vpn-за-несколько-минут">Быстрый старт</a> &nbsp;·&nbsp; <a href="#-какой-файл-нужен-именно-вам">Какой файл выбрать</a> &nbsp;·&nbsp; <a href="#-vpn-подписки">Подписки</a> &nbsp;·&nbsp; <a href="#-белые-списки-как-обойти-на-мобильном-интернете">Белые списки</a><br>
 <a href="#-подробные-инструкции-по-подключению">Инструкции</a> &nbsp;·&nbsp; <a href="#-поддерживаемые-vpn-клиенты">Клиенты</a> &nbsp;·&nbsp; <a href="#-как-правильно-проверять-vpn-конфиги">Проверка конфигов</a> &nbsp;·&nbsp; <a href="#-протоколы">Протоколы</a><br>
-<a href="#-vpn-не-работает-в-россии--что-делать">Не работает</a> &nbsp;·&nbsp; <a href="#-если-github-недоступен">Зеркала</a> &nbsp;·&nbsp; <a href="#-faq">FAQ</a> &nbsp;·&nbsp; <a href="#нужна-стабильность-без-постоянного-перебора-серверов">Стабильный VPN</a>
+<a href="#-vpn-не-работает-в-россии--что-делать">Не работает</a> &nbsp;·&nbsp; <a href="#-если-github-недоступен">Зеркала</a> &nbsp;·&nbsp; <a href="#-faq">FAQ</a> &nbsp;·&nbsp; <a href="#нужна-стабильность-без-постоянного-перебора-серверов">Стабильный VPN</a> &nbsp;·&nbsp; <a href="#-другие-наши-проекты">Другие проекты</a>
 </p>
 
 ---
@@ -1216,6 +1216,34 @@ all_configs.txt
 ---
 
 <p align="right"><sub><a href="#-навигация">↑ к навигации</a></sub></p>
+
+<!-- network:start -->
+## 🤝 Партнёры
+
+Если оплатите по этой ссылке, проект получит процент. Цена для вас не меняется.
+
+| Партнёр | Что предлагает |
+|---|---|
+| [Носок VPN](https://aviamastersgh.github.io/vpn-free-russia/go/vpn-partner/) | Платный VPN в Telegram: до 10 устройств, трафик без ограничений, отдельные режимы для YouTube и мобильного интернета |
+
+---
+
+## 🔗 Другие наши проекты
+
+| Проект | Что внутри |
+|---|---|
+| [Прокси для Telegram](https://github.com/aviamastersgh/mtproto-free-russia) | MTProto с подключением в одно нажатие, обновление каждые 2 часа |
+| [Нейросети в России](https://github.com/aviamastersgh/free-ai-russia) | Чаты и API, которые работают без VPN, боты, промпты, модели на своём компьютере |
+| [Бесплатные LLM API](https://github.com/aviamastersgh/awesome-free-llm-apis-ru) | Где дают бесплатный ключ: модели, лимиты, адреса и примеры кода |
+| [VPN без лишних слов](https://github.com/aviamastersgh/vpn-articles) | Короткие разборы: почему VPN отваливается и что проверить |
+| [VLESS и Reality](https://github.com/aviamastersgh/vless-russia) | Как устроена ссылка vless://, какие программы подходят, ошибки и свой сервер |
+| [Конфиги по протоколам](https://github.com/aviamastersgh/vpn-configs-russia) | Отдельные файлы VLESS, Trojan, Shadowsocks, VMess и Hysteria2 |
+| [VPN с нуля за 7 шагов](https://github.com/aviamastersgh/vpn-guides-russia) | Курс для новичка: от выбора программы до раздельного трафика |
+| [Проверка VPN-подписки](https://github.com/aviamastersgh/vpn-tools-russia) | Программа на Python: какие серверы из подписки отвечают с вашего компьютера |
+| [Свой прокси для Telegram](https://github.com/aviamastersgh/telegram-proxy-russia) | MTProto и SOCKS5 на своём сервере через Docker |
+<!-- network:end -->
+
+---
 
 ## ⚠️ Дисклеймер
 

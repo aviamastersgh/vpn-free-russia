@@ -28,7 +28,15 @@ The test runs from GitHub servers, not from the user's network: it shows that a 
 ## Repository
 
 - [GitHub](https://github.com/aviamastersgh/vpn-free-russia)
-- [Related: MTProto proxies for Telegram](https://github.com/aviamastersgh/mtproto-free-russia)
+- [Related: Прокси для Telegram](https://aviamastersgh.github.io/mtproto-free-russia/): MTProto с подключением в одно нажатие, обновление каждые 2 часа
+- [Related: Нейросети в России](https://aviamastersgh.github.io/free-ai-russia/): Чаты и API, которые работают без VPN, боты, промпты, модели на своём компьютере
+- [Related: Бесплатные LLM API](https://aviamastersgh.github.io/awesome-free-llm-apis-ru/): Где дают бесплатный ключ: модели, лимиты, адреса и примеры кода
+- [Related: VPN без лишних слов](https://aviamastersgh.github.io/vpn-articles/): Короткие разборы: почему VPN отваливается и что проверить
+- [Related: VLESS и Reality](https://github.com/aviamastersgh/vless-russia): Как устроена ссылка vless://, какие программы подходят, ошибки и свой сервер
+- [Related: Конфиги по протоколам](https://github.com/aviamastersgh/vpn-configs-russia): Отдельные файлы VLESS, Trojan, Shadowsocks, VMess и Hysteria2
+- [Related: VPN с нуля за 7 шагов](https://github.com/aviamastersgh/vpn-guides-russia): Курс для новичка: от выбора программы до раздельного трафика
+- [Related: Проверка VPN-подписки](https://github.com/aviamastersgh/vpn-tools-russia): Программа на Python: какие серверы из подписки отвечают с вашего компьютера
+- [Related: Свой прокси для Telegram](https://github.com/aviamastersgh/telegram-proxy-russia): MTProto и SOCKS5 на своём сервере через Docker
 
 ## How to connect (short)
 

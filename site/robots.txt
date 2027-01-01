@@ -3,18 +3,6 @@
 User-agent: *
 Allow: /
 
-# AI search: allowed
-User-agent: OAI-SearchBot
-Allow: /
-User-agent: PerplexityBot
-Allow: /
-
-# AI training: not allowed
-User-agent: GPTBot
-Disallow: /
-User-agent: Google-Extended
-Disallow: /
-User-agent: CCBot
-Disallow: /
+# Search engines and AI assistants may read and quote the pages
 
 Sitemap: https://aviamastersgh.github.io/vpn-free-russia/sitemap.xml

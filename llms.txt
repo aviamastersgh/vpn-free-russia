@@ -17,6 +17,7 @@
 - [Setup guides](https://aviamastersgh.github.io/vpn-free-russia/guides/): v2rayNG, Hiddify, Karing, NekoBox, Streisand, v2rayN, Android, iPhone, Windows, macOS
 - [Android TV](https://aviamastersgh.github.io/vpn-free-russia/guides/ru/android-tv/), [Apple TV](https://aviamastersgh.github.io/vpn-free-russia/guides/ru/apple-tv/), [Steam Deck](https://aviamastersgh.github.io/vpn-free-russia/guides/ru/steam-deck/), [Keenetic router](https://aviamastersgh.github.io/vpn-free-russia/guides/ru/keenetic/), [OpenWrt router](https://aviamastersgh.github.io/vpn-free-russia/guides/ru/openwrt/), [Linux](https://aviamastersgh.github.io/vpn-free-russia/guides/ru/linux/) (Russian)
 - [YouTube on TV](https://aviamastersgh.github.io/vpn-free-russia/guides/ru/youtube-tv/), [50 GB foreign traffic cap in Russia: facts](https://aviamastersgh.github.io/vpn-free-russia/guides/ru/limit-50-gb/), [zapret, Discord and YouTube](https://aviamastersgh.github.io/vpn-free-russia/guides/ru/zapret-discord-youtube/), [mobile games](https://aviamastersgh.github.io/vpn-free-russia/guides/ru/mobilnye-igry/), [AI services](https://aviamastersgh.github.io/vpn-free-russia/guides/ru/chatgpt-i-nejroseti/), [torrents](https://aviamastersgh.github.io/vpn-free-russia/guides/ru/torrenty/) (Russian)
+- [Telegram does not connect: proxy or VPN](https://aviamastersgh.github.io/vpn-free-russia/guides/ru/telegram/), [VPN vs proxy](https://aviamastersgh.github.io/vpn-free-russia/guides/ru/vpn-ili-proksi/), [free vs paid VPN](https://aviamastersgh.github.io/vpn-free-russia/guides/ru/besplatnyy-ili-platnyy/) (Russian)
 - [QR codes of the subscription](https://aviamastersgh.github.io/vpn-free-russia/guides/ru/vless-qr/), [sharing a VPN over Wi-Fi](https://aviamastersgh.github.io/vpn-free-russia/guides/ru/razdat-vpn/), [banking apps and VPN](https://aviamastersgh.github.io/vpn-free-russia/guides/ru/bank-i-prilozheniya/) (Russian)
 - [One-screen setup page for parents](https://aviamastersgh.github.io/vpn-free-russia/roditelyam/) (Russian)
 - [How configurations are checked](https://aviamastersgh.github.io/vpn-free-russia/en/methodology/)
@@ -29,4 +30,12 @@ The test runs from GitHub servers, not from the user's network: it shows that a 
 ## Repository
 
 - [GitHub](https://github.com/aviamastersgh/vpn-free-russia)
-- [Related: MTProto proxies for Telegram](https://github.com/aviamastersgh/mtproto-free-russia)
+- [Related: Прокси для Telegram](https://aviamastersgh.github.io/mtproto-free-russia/): MTProto с подключением в одно нажатие, обновление каждые 2 часа
+- [Related: Нейросети в России](https://aviamastersgh.github.io/free-ai-russia/): Чаты и API, которые работают без VPN, боты, промпты, модели на своём компьютере
+- [Related: Бесплатные LLM API](https://aviamastersgh.github.io/awesome-free-llm-apis-ru/): Где дают бесплатный ключ: модели, лимиты, адреса и примеры кода
+- [Related: VPN без лишних слов](https://aviamastersgh.github.io/vpn-articles/): Короткие разборы: почему VPN отваливается и что проверить
+- [Related: VLESS и Reality](https://github.com/aviamastersgh/vless-russia): Как устроена ссылка vless://, какие программы подходят, ошибки и свой сервер
+- [Related: Конфиги по протоколам](https://github.com/aviamastersgh/vpn-configs-russia): Отдельные файлы VLESS, Trojan, Shadowsocks, VMess и Hysteria2
+- [Related: VPN с нуля за 7 шагов](https://github.com/aviamastersgh/vpn-guides-russia): Курс для новичка: от выбора программы до раздельного трафика
+- [Related: Проверка VPN-подписки](https://github.com/aviamastersgh/vpn-tools-russia): Программа на Python: какие серверы из подписки отвечают с вашего компьютера
+- [Related: Свой прокси для Telegram](https://github.com/aviamastersgh/telegram-proxy-russia): MTProto и SOCKS5 на своём сервере через Docker

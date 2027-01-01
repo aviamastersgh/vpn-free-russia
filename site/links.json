@@ -84,6 +84,90 @@
   "llm-site": {
    "place": "Сайт awesome-free-llm-apis-ru",
    "program": "Носок VPN"
+  },
+  "page-choice": {
+   "place": "Сайт, страница «Бесплатный или платный»",
+   "program": "Носок VPN"
+  },
+  "ai-partner": {
+   "place": "GitHub, free-ai-russia, блок «Партнёры»",
+   "program": "Носок VPN"
+  },
+  "llm-partner": {
+   "place": "GitHub, awesome-free-llm-apis-ru, блок «Партнёры»",
+   "program": "Носок VPN"
+  },
+  "mt-readme": {
+   "place": "GitHub, mtproto-free-russia, вверху",
+   "program": "Носок VPN"
+  },
+  "mt-partner": {
+   "place": "GitHub, mtproto-free-russia, блок «Партнёры»",
+   "program": "Носок VPN"
+  },
+  "vless-readme": {
+   "place": "GitHub, vless-russia, вверху",
+   "program": "Носок VPN"
+  },
+  "vless-partner": {
+   "place": "GitHub, vless-russia, блок «Партнёры»",
+   "program": "Носок VPN"
+  },
+  "tg-readme": {
+   "place": "GitHub, telegram-proxy-russia, вверху",
+   "program": "Носок VPN"
+  },
+  "tg-partner": {
+   "place": "GitHub, telegram-proxy-russia, блок «Партнёры»",
+   "program": "Носок VPN"
+  },
+  "configs-readme": {
+   "place": "GitHub, vpn-configs-russia, вверху",
+   "program": "Носок VPN"
+  },
+  "configs-partner": {
+   "place": "GitHub, vpn-configs-russia, блок «Партнёры»",
+   "program": "Носок VPN"
+  },
+  "tools-readme": {
+   "place": "GitHub, vpn-tools-russia, вверху",
+   "program": "Носок VPN"
+  },
+  "tools-partner": {
+   "place": "GitHub, vpn-tools-russia, блок «Партнёры»",
+   "program": "Носок VPN"
+  },
+  "guides-readme": {
+   "place": "GitHub, vpn-guides-russia, вверху",
+   "program": "Носок VPN"
+  },
+  "guides-partner": {
+   "place": "GitHub, vpn-guides-russia, блок «Партнёры»",
+   "program": "Носок VPN"
+  },
+  "vpn-partner": {
+   "place": "GitHub, vpn-free-russia, блок «Партнёры»",
+   "program": "Носок VPN"
+  },
+  "mt-site": {
+   "place": "Сайт «Прокси для Telegram»",
+   "program": "Носок VPN"
+  },
+  "hub-site": {
+   "place": "Страница всех проектов",
+   "program": "Носок VPN"
+  },
+  "profile": {
+   "place": "Профиль на GitHub",
+   "program": "Носок VPN"
+  },
+  "art-partner": {
+   "place": "GitHub, vpn-articles, блок «Партнёры»",
+   "program": "Носок VPN"
+  },
+  "art-site": {
+   "place": "Блог, боковая панель",
+   "program": "Носок VPN"
   }
  }
 }

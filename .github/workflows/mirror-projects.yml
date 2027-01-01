@@ -1,0 +1,56 @@
+name: Mirror projects
+
+# Copies of the other repositories on GitLab and Codeberg for the case when GitHub does not open.
+# vpn-free-russia itself is copied by vpn-update.yml after every refresh.
+on:
+  schedule:
+    - cron: '53 */6 * * *'
+  push:
+    branches: [main]
+    paths: ['.github/workflows/mirror-projects.yml', 'site/projects.json']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: mirror-projects
+
+jobs:
+  mirror:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Push to GitLab and Codeberg
+        env:
+          GITLAB_TOKEN: ${{ secrets.MIRROR_GITLAB_TOKEN }}
+          CODEBERG_TOKEN: ${{ secrets.MIRROR_CODEBERG_TOKEN }}
+        run: |
+          set -uo pipefail
+          fail=0
+          send() { # name, token, login, address
+            if [ -z "$2" ]; then echo "$1: no token, skipped"; return; fi
+            auth=$(printf '%s:%s' "$3" "$2" | base64 -w0); echo "::add-mask::$auth"
+            g() { git -c http.extraHeader="Authorization: Basic $auth" "$@"; }
+            # files only, one snapshot on top of the last one; nothing changed – nothing is sent
+            parent=""
+            if g fetch -q --depth 1 "$4" main 2>/dev/null; then
+              parent="-p $(git rev-parse FETCH_HEAD)"
+              if git diff --quiet FETCH_HEAD HEAD; then echo "$1: same"; return; fi
+            fi
+            snap=$(git commit-tree "HEAD^{tree}" $parent -m "sync with GitHub $(date -u '+%Y-%m-%d %H:%M UTC')")
+            g push -q "$4" "$snap:refs/heads/main" && echo "$1: ok" || { echo "::warning::$1: failed, is the project created there?"; fail=1; }
+          }
+          for repo in $(python3 -c "import json; print(*[p['repo'] for p in json.load(open('site/projects.json'))['projects'] if p['repo'] != 'vpn-free-russia'])"); do
+            echo "== $repo"
+            git clone -q --depth 1 "https://github.com/aviamastersgh/$repo" "/tmp/$repo" || { fail=1; continue; }
+            cd "/tmp/$repo"
+            git config user.name vpn-free-russia; git config user.email bot@vpn-free-russia
+            send GitLab "$GITLAB_TOKEN" oauth2 "https://gitlab.com/freevpnrussia/$repo.git"
+            send Codeberg "$CODEBERG_TOKEN" freevpnrussia "https://codeberg.org/freevpnrussia/$repo.git"
+            cd - > /dev/null
+          done
+          exit $fail

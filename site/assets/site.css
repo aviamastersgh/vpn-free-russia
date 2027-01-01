@@ -238,6 +238,14 @@ td.act{width:1%;position:sticky;inset-inline-end:0;background:var(--surface)}
 .pager [aria-current=page]{background:var(--blue);border-color:var(--blue);color:#fff}
 .pager button:disabled{opacity:.4;cursor:default}
 
+/* partners and projects */
+.net-note{margin:8px 0 0;max-width:60ch;color:var(--muted)}
+.net{list-style:none;margin:24px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.net a{display:block;height:100%;padding:16px 18px;border:1px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink)}
+.net a:hover{border-color:var(--ink);text-decoration:none}
+.net b{display:block}
+.net span{display:block;margin-top:4px;color:var(--muted);font-size:15px;line-height:1.45}
+
 /* faq, star, footer */
 .faq{margin-top:20px}
 .faq details{border-bottom:1px solid var(--line)}

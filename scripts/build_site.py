@@ -188,7 +188,7 @@ def page(lang, path, title, desc, body, depth, *, alternates=None, jsonld=None, 
 </main>
 <footer><div class="wrap">
 <p>{E(t['footer'])}</p>
-<nav><a href="{up}{lang_prefix('ru' if lang == 'ru' else 'en')}statistics/">{E(t['stats_link'])}</a><a href="{up}{lang_prefix('ru' if lang == 'ru' else 'en')}methodology/">{E(t['method_link'])}</a><a href="{up}guides/">{E(t['guides_h'])}</a>{legal_links(lang, up)}<a href="{GH}" rel="noopener" data-ev="github_outbound-footer">GitHub</a></nav>
+<nav><a href="{up}{lang_prefix('ru' if lang == 'ru' else 'en')}statistics/">{E(t['stats_link'])}</a><a href="{up}{lang_prefix('ru' if lang == 'ru' else 'en')}methodology/">{E(t['method_link'])}</a><a href="{up}guides/">{E(t['guides_h'])}</a>{legal_links(lang, up)}<a href="https://aviamastersgh.github.io/">{"Все проекты" if lang == "ru" else "All projects"}</a><a href="{GH}" rel="noopener" data-ev="github_outbound-footer">GitHub</a></nav>
 </div></footer>
 {bar}
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -328,9 +328,19 @@ def landing(lang, status, guides, articles=()):
 
 <section class="last"><div class="wrap"><div class="star">{ICON['star']}<div><h2>{E(t['star_h'])}</h2><p>{E(t['star_p'])}</p></div>
 <a class="btn btn-ghost" href="{STAR_URL}" rel="noopener" data-ev="star_intent-landing">{ICON['github']}{E(t['star_btn'])}</a></div></div></section>
-"""
+{network() if lang == "ru" else ""}"""
     jsonld = {"@context": "https://schema.org", "@type": "WebSite", "name": "vpn-free-russia", "url": SITE + lang_prefix(lang), "inLanguage": lang, "description": t["description"]}
     return body, jsonld
+
+
+def network():
+    """Partners and the other projects, the same list as in every repository (site/projects.json)."""
+    net = json.loads((SRC / "projects.json").read_text(encoding="utf-8"))
+    row = lambda href, name, what, extra="": f'<li><a href="{E(href)}"{extra}><b>{E(name)}</b><span>{E(what)}</span></a></li>'
+    partners = "".join(row(PARTNER if p["id"] == "nosok" else p["url"], p["name"], p["what"], ' rel="noopener sponsored" data-ev="bot_outbound-partners"') for p in net["partners"])
+    projects = "".join(row(p["site"] or p["github"], p["name"], p["what"]) for p in net["projects"] if p["repo"] != "vpn-free-russia")
+    return f"""<section id="partners"><div class="wrap"><h2>Партнёры</h2><p class="net-note">Их ссылки помогают нам держать проект бесплатным: с оплаты мы получаем процент.</p><ul class="net">{partners}</ul></div></section>
+<section id="projects" class="tint"><div class="wrap"><h2>Другие наши проекты</h2><ul class="net">{projects}</ul></div></section>"""
 
 
 # ---------------------------------------------------------------- one-tap import
@@ -484,7 +494,7 @@ def guide_page(g, guides):
     return path, page(g["lang"], path, g["title"], g["desc"], body, path.count("/"), jsonld=jsonld, alternates=alt, canonical=ALIAS.get(g["slug"]), data=panel_data(g["lang"]), sticky=True)
 
 
-GROUPS = {"Телевизор, приставка, роутер": {"android-tv", "apple-tv", "steam-deck", "keenetic", "openwrt", "razdat-vpn"}, "Под задачу": {"youtube-tv", "limit-50-gb", "zapret-discord-youtube", "mobilnye-igry", "chatgpt-i-nejroseti", "torrenty"}, "Помощь": {"ne-rabotaet", "bank-i-prilozheniya", "vless-qr"}}
+GROUPS = {"Телевизор, приставка, роутер": {"android-tv", "apple-tv", "steam-deck", "keenetic", "openwrt", "razdat-vpn"}, "Под задачу": {"youtube-tv", "limit-50-gb", "zapret-discord-youtube", "mobilnye-igry", "chatgpt-i-nejroseti", "torrenty", "telegram"}, "Помощь": {"ne-rabotaet", "bank-i-prilozheniya", "vless-qr", "besplatnyy-ili-platnyy", "vpn-ili-proksi"}}
 
 
 ARTICLES = "https://aviamastersgh.github.io/vpn-articles/"
