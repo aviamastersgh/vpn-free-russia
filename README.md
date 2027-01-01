@@ -827,9 +827,17 @@ https://cdn.jsdelivr.net/gh/aviamastersgh/vpn-free-russia@main/verified_configs.
 
 ## 🌐 Если GitHub недоступен
 
-Используйте доступные зеркала файлов.
+Полная копия репозитория лежит на [GitLab](https://gitlab.com/freevpnrussia/vpn-free-russia) и [Codeberg](https://codeberg.org/freevpnrussia/vpn-free-russia). Она обновляется сама, ссылки ниже можно добавить в приложение как обычную подписку.
 
 #### RU
+
+```text
+https://gitlab.com/freevpnrussia/vpn-free-russia/-/raw/main/ru_configs.txt
+```
+
+```text
+https://codeberg.org/freevpnrussia/vpn-free-russia/raw/branch/main/ru_configs.txt
+```
 
 ```text
 https://raw.githack.com/aviamastersgh/vpn-free-russia/main/ru_configs.txt
@@ -849,6 +857,14 @@ https://cdn.jsdelivr.net/gh/aviamastersgh/vpn-free-russia@main/ru_configs.txt
 #### Все конфиги
 
 ```text
+https://gitlab.com/freevpnrussia/vpn-free-russia/-/raw/main/all_configs.txt
+```
+
+```text
+https://codeberg.org/freevpnrussia/vpn-free-russia/raw/branch/main/all_configs.txt
+```
+
+```text
 https://raw.githack.com/aviamastersgh/vpn-free-russia/main/all_configs.txt
 ```
 
@@ -857,6 +873,14 @@ https://cdn.jsdelivr.net/gh/aviamastersgh/vpn-free-russia@main/all_configs.txt
 ```
 
 #### Проверенные
+
+```text
+https://gitlab.com/freevpnrussia/vpn-free-russia/-/raw/main/verified_configs.txt
+```
+
+```text
+https://codeberg.org/freevpnrussia/vpn-free-russia/raw/branch/main/verified_configs.txt
+```
 
 ```text
 https://raw.githack.com/aviamastersgh/vpn-free-russia/main/verified_configs.txt

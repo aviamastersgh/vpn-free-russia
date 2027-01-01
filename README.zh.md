@@ -82,6 +82,8 @@ https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/all_configs
 ## 🪞 镜像（raw.githubusercontent.com 被墙时使用）
 
 ```text
+https://gitlab.com/freevpnrussia/vpn-free-russia/-/raw/main/china_configs.txt
+https://codeberg.org/freevpnrussia/vpn-free-russia/raw/branch/main/china_configs.txt
 https://cdn.jsdelivr.net/gh/aviamastersgh/vpn-free-russia@main/china_configs.txt
 https://raw.githack.com/aviamastersgh/vpn-free-russia/main/china_configs.txt
 https://cdn.jsdelivr.net/gh/aviamastersgh/vpn-free-russia@main/top100_configs.txt

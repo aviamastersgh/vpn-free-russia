@@ -84,6 +84,8 @@ https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/all_configs
 ## 🪞 روابط بديلة (إذا كان raw.githubusercontent.com محجوباً)
 
 ```text
+https://gitlab.com/freevpnrussia/vpn-free-russia/-/raw/main/arab_configs.txt
+https://codeberg.org/freevpnrussia/vpn-free-russia/raw/branch/main/arab_configs.txt
 https://cdn.jsdelivr.net/gh/aviamastersgh/vpn-free-russia@main/arab_configs.txt
 https://raw.githack.com/aviamastersgh/vpn-free-russia/main/arab_configs.txt
 https://cdn.jsdelivr.net/gh/aviamastersgh/vpn-free-russia@main/top100_configs.txt

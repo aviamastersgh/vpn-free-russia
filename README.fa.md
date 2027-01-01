@@ -84,6 +84,8 @@ https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/all_configs
 ## 🪞 لینک‌های جایگزین (اگر raw.githubusercontent.com فیلتر است)
 
 ```text
+https://gitlab.com/freevpnrussia/vpn-free-russia/-/raw/main/iran_configs.txt
+https://codeberg.org/freevpnrussia/vpn-free-russia/raw/branch/main/iran_configs.txt
 https://cdn.jsdelivr.net/gh/aviamastersgh/vpn-free-russia@main/iran_configs.txt
 https://raw.githack.com/aviamastersgh/vpn-free-russia/main/iran_configs.txt
 https://cdn.jsdelivr.net/gh/aviamastersgh/vpn-free-russia@main/top100_configs.txt

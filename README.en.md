@@ -86,6 +86,8 @@ Scan inside the VPN app (“+”, then the QR scanner). A regular camera only sh
 ## 🪞 Mirrors (if raw.githubusercontent.com is blocked)
 
 ```text
+https://gitlab.com/freevpnrussia/vpn-free-russia/-/raw/main/top100_configs.txt
+https://codeberg.org/freevpnrussia/vpn-free-russia/raw/branch/main/top100_configs.txt
 https://cdn.jsdelivr.net/gh/aviamastersgh/vpn-free-russia@main/top100_configs.txt
 https://raw.githack.com/aviamastersgh/vpn-free-russia/main/top100_configs.txt
 https://cdn.jsdelivr.net/gh/aviamastersgh/vpn-free-russia@main/verified_configs.txt
