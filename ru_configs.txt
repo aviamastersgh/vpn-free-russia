@@ -1,7 +1,12 @@
+#profile-title: Free VPN: белые списки
+#announce: Нужен стабильный VPN для видео и звонков? Жми на значок поддержки
+#support-url: https://aviamastersgh.github.io/vpn-free-russia/go/sub/
+#profile-web-page-url: https://aviamastersgh.github.io/vpn-free-russia/
+#profile-update-interval: 3
 # RU Configs | NosokVPNBot
 # Обновлено: 2027-01-01 18:10 UTC
 # Строк: 264, из них под белые списки (в начале): 11
-# Telegram: https://t.me/NosokVPNBot?start=partner_p1_UAkMu8Tkt2ADfJufdfA
+# Партнёр, Носок VPN: https://t.me/NosokVPNBot?start=partner_p1_UAkMu8Tkt2ADfJufdfA
 #
 vless://06285b43-b428-4512-9e49-715154406d4a@185.86.147.85:9443?encryption=none&flow=xtls-rprx-vision&pbk=hdMsL2G2p77AnAgkLhyrsHK64EUgbc4ZoxzjM6QaSTc&security=reality&sid=a72e90b4&sni=smotrim.ru&type=raw&fp=android#%F0%9F%87%B5%F0%9F%87%B1%20Poland%20%7C%20%5B%2ACIDR%5D%20VK
 vless://06285b43-b428-4512-9e49-715154406d4a@185.86.147.85:9443?encryption=none&flow=xtls-rprx-vision&pbk=hdMsL2G2p77AnAgkLhyrsHK64EUgbc4ZoxzjM6QaSTc&security=reality&sid=a72e90b4&sni=smotrim.ru&type=raw&fp=qq#%F0%9F%87%B5%F0%9F%87%B1%20Poland%20%7C%20%5B%2ACIDR%5D%20VK

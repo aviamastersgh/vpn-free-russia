@@ -1,7 +1,12 @@
+#profile-title: Free VPN: Arab
+#announce: Need a stable VPN for video and calls? Tap the support icon
+#support-url: https://aviamastersgh.github.io/vpn-free-russia/go/sub/
+#profile-web-page-url: https://aviamastersgh.github.io/vpn-free-russia/
+#profile-update-interval: 3
 # Free VPN configs for Arab | github.com/aviamastersgh/vpn-free-russia
 # Updated: 2027-01-01 18:13 UTC
 # Configs: 200
-# Stable VPN: https://t.me/NosokVPNBot?start=partner_p1_UAkMu8Tkt2ADfJufdfA
+# Partner, Nosok VPN: https://t.me/NosokVPNBot?start=partner_p1_UAkMu8Tkt2ADfJufdfA
 #
 vless://652c1a22-1b2a-42f0-8b01-16de5ca99da3@168.222.66.7:52014?security=reality&type=tcp&sni=cloudflare.com&fp=chrome&flow=xtls-rprx-vision&sid=d4b7e8c1a9f2b3e5&pbk=JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s&encryption=none#%F0%9F%87%B9%F0%9F%87%B7%20TR%2001%20%7C%20vpn-free-russia
 vless://652c1a22-1b2a-42f0-8b01-16de5ca99da3@168.222.66.16:52014?security=reality&encryption=none&pbk=JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s&host=cloudflare.com&headerType=none&fp=chrome&type=tcp&flow=xtls-rprx-vision&sni=cloudflare.com&sid=d4b7e8c1a9f2b3e5#%F0%9F%87%B9%F0%9F%87%B7%20TR%2002%20%7C%20vpn-free-russia

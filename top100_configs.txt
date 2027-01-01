@@ -1,7 +1,12 @@
+#profile-title: Free VPN: топ-100
+#announce: Нужен стабильный VPN для видео и звонков? Жми на значок поддержки
+#support-url: https://aviamastersgh.github.io/vpn-free-russia/go/sub/
+#profile-web-page-url: https://aviamastersgh.github.io/vpn-free-russia/
+#profile-update-interval: 3
 # Top 100 tested VPN configs | github.com/aviamastersgh/vpn-free-russia
 # Updated: 2027-01-01 18:13 UTC
 # Configs: 100
-# Stable VPN: https://t.me/NosokVPNBot?start=partner_p1_UAkMu8Tkt2ADfJufdfA
+# Partner, Nosok VPN: https://t.me/NosokVPNBot?start=partner_p1_UAkMu8Tkt2ADfJufdfA
 #
 vless://652c1a22-1b2a-42f0-8b01-16de5ca99da3@79.110.53.18:52014?flow=xtls-rprx-vision&fp=random&host=cloudflare.com&path=%2F&pbk=JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s&security=reality&sid=d4b7e8c1a9f2b3e5&sni=cloudflare.com&type=tcp#%F0%9F%87%BA%F0%9F%87%B8%20US%2001%20%7C%20vpn-free-russia
 vmess://eyJ2IjoiMiIsInBzIjoi8J+HuvCfh7ggVVMgMDIgfCB2cG4tZnJlZS1ydXNzaWEiLCJhZGQiOiI0NS40My4yMDYuMTYxIiwicG9ydCI6IjEyNzAiLCJpZCI6IjVjMDQwZjFkLTQ1ZGItNDNiZC04ZDQ2LWU0OTUwZTQzMzczNSIsImFpZCI6IjAiLCJzY3kiOiJhdXRvIiwibmV0IjoidGNwIiwidHlwZSI6IiIsInRscyI6InRscyIsInNuaSI6InhtZmhscHkuY29tIn0=

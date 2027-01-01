@@ -1,7 +1,12 @@
+#profile-title: Free VPN: Iran
+#announce: Need a stable VPN for video and calls? Tap the support icon
+#support-url: https://aviamastersgh.github.io/vpn-free-russia/go/sub/
+#profile-web-page-url: https://aviamastersgh.github.io/vpn-free-russia/
+#profile-update-interval: 3
 # Free VPN configs for Iran | github.com/aviamastersgh/vpn-free-russia
 # Updated: 2027-01-01 18:13 UTC
 # Configs: 200
-# Stable VPN: https://t.me/NosokVPNBot?start=partner_p1_UAkMu8Tkt2ADfJufdfA
+# Partner, Nosok VPN: https://t.me/NosokVPNBot?start=partner_p1_UAkMu8Tkt2ADfJufdfA
 #
 vless://e3861ee2-1512-496c-bd5f-c49ca2608776@91.98.98.152:443?Telegram=@GozargahAzad,@GozargahAzad,@GozargahAzad,@GozargahAzad,@GozargahAzad,@GozargahAzad,@GozargahAzad&security=reality&encryption=none&pbk=GWAB1Wid-gJl3-jfLmi_2Ab4qv_2pPEJZlnK2hNQczk&headerType=none&type=tcp&flow=xtls-rprx-vision&sni=www.asus.com&sid=158e0d07275f5969#%F0%9F%87%A9%F0%9F%87%AA%20DE%2001%20%7C%20vpn-free-russia
 vless://8850dcb3-3978-488e-899c-18def71e1ad9@45.13.226.192:443?encryption=none&flow=xtls-rprx-vision&fp=chrome&pbk=GBO_paFyK9FihgPMH8r_vHa4IKMkSGfvAQ2fhPK_1H4&security=reality&sni=de.galactichub.online&type=tcp#%F0%9F%87%A9%F0%9F%87%AA%20DE%2002%20%7C%20vpn-free-russia

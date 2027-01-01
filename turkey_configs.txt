@@ -1,7 +1,12 @@
+#profile-title: Free VPN: Turkey
+#announce: Need a stable VPN for video and calls? Tap the support icon
+#support-url: https://aviamastersgh.github.io/vpn-free-russia/go/sub/
+#profile-web-page-url: https://aviamastersgh.github.io/vpn-free-russia/
+#profile-update-interval: 3
 # Free VPN configs for Turkey | github.com/aviamastersgh/vpn-free-russia
 # Updated: 2027-01-01 18:13 UTC
 # Configs: 200
-# Stable VPN: https://t.me/NosokVPNBot?start=partner_p1_UAkMu8Tkt2ADfJufdfA
+# Partner, Nosok VPN: https://t.me/NosokVPNBot?start=partner_p1_UAkMu8Tkt2ADfJufdfA
 #
 vless://71e6345a-4c1e-4b76-ae5e-f429687c1674@sof.edgeptr.org:443?Telegram=@GozargahAzad,@GozargahAzad,@GozargahAzad,@GozargahAzad,@GozargahAzad,@GozargahAzad,@GozargahAzad&security=reality&encryption=none&pbk=EtKRG8sxUJsdy-KwUOtYUNJnSn5VMx2sfKvvdpzg2X0&headerType=none&fp=chrome&type=tcp&flow=xtls-rprx-vision&sni=www.lovelive-anime.jp&sid=f0eb800bd980b00b#%F0%9F%87%A7%F0%9F%87%AC%20BG%2001%20%7C%20vpn-free-russia
 vless://652c1a22-1b2a-42f0-8b01-16de5ca99da3@82.22.99.16:52014?security=reality&type=tcp&sni=cloudflare.com&fp=random&flow=xtls-rprx-vision&sid=d4b7e8c1a9f2b3e5&pbk=JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s#%F0%9F%87%A7%F0%9F%87%AC%20BG%2002%20%7C%20vpn-free-russia

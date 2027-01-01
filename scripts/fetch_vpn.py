@@ -12,6 +12,9 @@ from pathlib import Path
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from sub_head import sub_head  # noqa: E402
+
 
 TIMEOUT = 8
 MAX_WORKERS = 30
@@ -276,11 +279,11 @@ def save_ru_configs():
         "%Y-%m-%d %H:%M UTC"
     )
 
-    header = (
+    header = sub_head("ru_configs.txt") + (
         "# RU Configs | NosokVPNBot\n"
         f"# Обновлено: {ts}\n"
         f"# Строк: {len(lines)}, из них под белые списки (в начале): {len(white)}\n"
-        "# Telegram: https://t.me/"
+        "# Партнёр, Носок VPN: https://t.me/"
         "NosokVPNBot?start=partner_p1_UAkMu8Tkt2ADfJufdfA\n"
         "#\n"
     )
@@ -455,10 +458,11 @@ def main():
         newline="\n",
     ) as file:
         file.write(
-            "# Free VPN Configs | NosokVPNBot\n"
+            sub_head("all_configs.txt")
+            + "# Free VPN Configs | NosokVPNBot\n"
             f"# Обновлено: {ts}\n"
             f"# Всего: {len(all_configs)}\n"
-            "# https://t.me/NosokVPNBot?"
+            "# Партнёр, Носок VPN: https://t.me/NosokVPNBot?"
             "start=partner_p1_UAkMu8Tkt2ADfJufdfA\n"
             "#\n"
         )

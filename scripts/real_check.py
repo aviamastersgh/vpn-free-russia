@@ -27,6 +27,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 import fetch_vpn as F
+from sub_head import sub_head
 
 ROOT = Path(__file__).resolve().parents[1]
 XRAY = os.environ.get("XRAY_BIN", "xray")
@@ -330,7 +331,7 @@ def write(name, title, rows, ts):
     for link, _, _, cc in rows:
         seen[cc] += 1
         lines.append(rename(link, f"{flag(cc)} {cc} {seen[cc]:02d} | {TAG}"))
-    (ROOT / name).write_text(f"# {title} | {REPO}\n# Updated: {ts}\n# Configs: {len(lines)}\n# Stable VPN: {BOT}\n#\n" + "\n".join(lines) + "\n", encoding="utf-8")
+    (ROOT / name).write_text(sub_head(name) + f"# {title} | {REPO}\n# Updated: {ts}\n# Configs: {len(lines)}\n# Partner, Nosok VPN: {BOT}\n#\n" + "\n".join(lines) + "\n", encoding="utf-8")
     print(f"[SAVE] {name}: {len(lines)}")
 
 

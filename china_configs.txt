@@ -1,7 +1,12 @@
+#profile-title: Free VPN: China
+#announce: Need a stable VPN for video and calls? Tap the support icon
+#support-url: https://aviamastersgh.github.io/vpn-free-russia/go/sub/
+#profile-web-page-url: https://aviamastersgh.github.io/vpn-free-russia/
+#profile-update-interval: 3
 # Free VPN configs for China | github.com/aviamastersgh/vpn-free-russia
 # Updated: 2027-01-01 18:13 UTC
 # Configs: 200
-# Stable VPN: https://t.me/NosokVPNBot?start=partner_p1_UAkMu8Tkt2ADfJufdfA
+# Partner, Nosok VPN: https://t.me/NosokVPNBot?start=partner_p1_UAkMu8Tkt2ADfJufdfA
 #
 vless://652c1a22-1b2a-42f0-8b01-16de5ca99da3@151.247.44.7:52014?flow=xtls-rprx-vision&fp=random&path=%2F&pbk=JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s&security=reality&sid=d4b7e8c1a9f2b3e5&sni=cloudflare.com&type=tcp#%F0%9F%87%AD%F0%9F%87%B0%20HK%2001%20%7C%20vpn-free-russia
 hy2://H7mP2xY9kJ4nQ8wR5tF6vB3z@202.146.222.29:443?insecure=1&sni=https%252525253a%252525252f%252525252ft.me%252525252fwangcai2%25252525d1%2525252580%25252525d2%25252525b9%25252525d2%25252525af#%F0%9F%87%AD%F0%9F%87%B0%20HK%2002%20%7C%20vpn-free-russia
