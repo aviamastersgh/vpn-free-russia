@@ -239,11 +239,15 @@ def panel(lang, place, up=""):
     lists = "".join(f'<button type="button" role="tab" data-key="{k}" data-hint="{E(h)}" aria-selected="{str(i == 0).lower()}">{E(n)}</button>' for i, (k, n, h) in enumerate(t["tabs"]))
     first = FILES[t["tabs"][0][0]]
     mirrors = "".join(f'<li data-mirror="{m}"><code>{E(m.format(file=first))}</code><button class="copy icon" type="button" data-copy="{E(m.format(file=first))}" data-ev-copy="mirror" aria-label="{E(t["copy_short"])}">{ICON["copy"]}</button></li>' for m in MIRRORS)
+    # the README button lands here: without this block a phone visitor sees no way to the bot
+    rescue = f"""<div class="rescue"><b>{E(u['rescue_h'])}</b><p>{E(u['rescue_p'])}</p>
+<a class="btn btn-red btn-block" href="{PARTNER}" rel="noopener sponsored" data-ev="bot_outbound-import">{E(u['rescue_btn'])}</a><small>{E(u['rescue_ad'])}</small></div>
+""" if lang == "ru" and place == "import" else ""
     return f"""<div class="panel" id="connect" data-place="{place}">
 <div class="devs" id="dev-seg" role="tablist" aria-label="{E(u['device'])}">{tabs}</div>
 {groups}
 <button class="btn btn-ghost btn-block" type="button" data-copy-from="#sub-url" data-ev-copy="{place}">{ICON['copy']}<span class="label">{E(u['copy'])}</span></button>
-<details class="more qr" id="qr"><summary>{ICON['qr']}{E(u['qr'])}{ICON['chev']}</summary>
+{rescue}<details class="more qr" id="qr"><summary>{ICON['qr']}{E(u['qr'])}{ICON['chev']}</summary>
 <div class="qr-in"><img id="qr-img" src="{up}assets/qr/{t['tabs'][0][0]}.svg" width="168" height="168" loading="lazy" alt="{E(u['qr_alt'])}"><p class="hint">{E(u['qr_p'])}</p></div></details>
 <details class="more" id="more"><summary>{ICON['sliders']}{E(u['lists'])}{ICON['chev']}</summary>
 <div class="seg" id="sub-seg" role="tablist" aria-label="{E(u['list_word'])}">{lists}</div>
