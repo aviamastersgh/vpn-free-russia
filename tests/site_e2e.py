@@ -111,7 +111,7 @@ def main(shots=None):
         ok("parents: without a share window the link is copied", clip(g).endswith("/roditelyam/") and "ev2-copy_success-family" in ev(g), ev(g))
         g = tab(js=False); g.goto(B + "roditelyam/"); ok("parents: works without JavaScript", g.locator("[data-fam]:visible").count() == 2 and g.locator("[data-fam-open]:visible").count() == 2)
         for w in (320, 390, 768, 1280):
-            for path in ("roditelyam/", "guides/ru/openwrt/", "guides/ru/vless-qr/", "guides/ru/linux/", "guides/"):
+            for path in ("roditelyam/", "guides/ru/openwrt/", "guides/ru/vless-qr/", "guides/ru/linux/", "guides/ru/youtube-tv/", "guides/ru/limit-50-gb/", "guides/ru/zapret-discord-youtube/", "guides/ru/chatgpt-i-nejroseti/", "guides/"):
                 g = tab(w=w, h=844); g.goto(B + path)
                 ok(f"no sideways scrolling: {path} at {w}", g.evaluate("document.documentElement.scrollWidth") <= w, g.evaluate("document.documentElement.scrollWidth"))
         g = tab(); g.goto(B + "guides/ru/openwrt/"); g.click(".prose .copy >> nth=1"); g.wait_for_timeout(150)
