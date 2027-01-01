@@ -114,6 +114,7 @@ jobs:
           git config user.name "vpn-free-russia"
           git config user.email "bot@vpn-free-russia"
           fail=0
+          GITLAB_TOKEN=$(printf %s "$GITLAB_TOKEN" | tr -d '[:space:]'); CODEBERG_TOKEN=$(printf %s "$CODEBERG_TOKEN" | tr -d '[:space:]')
           send() { # name, token, login, address
             if [ -z "$2" ]; then echo "$1: no token, skipped"; return; fi
             auth=$(printf '%s:%s' "$3" "$2" | base64 -w0); echo "::add-mask::$auth"
@@ -123,7 +124,7 @@ jobs:
             snap=$(git commit-tree "HEAD^{tree}" $parent -m "sync with GitHub $(date -u '+%Y-%m-%d %H:%M UTC')")
             g push -q "$4" "$snap:refs/heads/main" && echo "$1: ok" || { echo "$1: failed"; fail=1; }
           }
-          send GitLab "$GITLAB_TOKEN" oauth2 https://gitlab.com/freevpnrussia/vpn-free-russia.git
+          send GitLab "$GITLAB_TOKEN" freevpnrussia https://gitlab.com/freevpnrussia/vpn-free-russia.git
           send Codeberg "$CODEBERG_TOKEN" freevpnrussia https://codeberg.org/freevpnrussia/vpn-free-russia.git
           exit $fail
 
