@@ -31,7 +31,7 @@ Need more servers? Add the [full list](https://raw.githubusercontent.com/aviamas
 
 <!-- CTA:START -->
 <p align="center">
-  <a href="https://aviamastersgh.github.io/vpn-free-russia/en/import/?auto=1&list=ru"><img src="../assets/buttons/free-en.svg" alt=" Get free VPN configs" height="76"></a>
+  <a href="https://aviamastersgh.github.io/vpn-free-russia/en/import/?auto=1&list=top100"><img src="../assets/buttons/free-en.svg" alt=" Get free VPN configs" height="76"></a>
   <a href="https://github.com/aviamastersgh/vpn-free-russia"><img src="../assets/buttons/star-en.svg" alt=" Support the project" height="76"></a>
 </p>
 <!-- CTA:END -->

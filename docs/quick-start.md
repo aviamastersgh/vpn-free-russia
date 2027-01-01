@@ -28,7 +28,7 @@ https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/ru_configs.
 
 ## Важно
 
-`verified_configs.txt` означает только TCP-доступность host:port на момент проверки. Это не гарантирует успешный VPN-handshake, скорость, стабильность или работу в вашем регионе.
+`verified_configs.txt` – серверы, прошедшие проверку. Проверка настоящая: через сервер дважды открылась страница по HTTPS. Она идёт с серверов GitHub, поэтому скорость и работа у вашего оператора не гарантируются.
 
 ---
 
