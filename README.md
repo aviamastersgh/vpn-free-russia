@@ -67,7 +67,7 @@
 <p align="center">
 <a href="#-быстрый-старт--бесплатный-vpn-за-несколько-минут">Быстрый старт</a> &nbsp;·&nbsp; <a href="#-какой-файл-нужен-именно-вам">Какой файл выбрать</a> &nbsp;·&nbsp; <a href="#-vpn-подписки">Подписки</a> &nbsp;·&nbsp; <a href="#ru_configstxt--основной-список-в-том-числе-для-белых-списков">Основной список</a><br>
 <a href="#-подробные-инструкции-по-подключению">Инструкции</a> &nbsp;·&nbsp; <a href="#-поддерживаемые-vpn-клиенты">Клиенты</a> &nbsp;·&nbsp; <a href="#-как-правильно-проверять-vpn-конфиги">Проверка конфигов</a> &nbsp;·&nbsp; <a href="#-протоколы">Протоколы</a><br>
-<a href="#-vpn-не-работает-в-россии--что-делать">Не работает</a> &nbsp;·&nbsp; <a href="#-если-github-недоступен">Зеркала</a> &nbsp;·&nbsp; <a href="#-faq">FAQ</a> &nbsp;·&nbsp; <a href="#-бесплатный-vpn-не-устраивает-по-стабильности">Стабильный VPN</a>
+<a href="#-vpn-не-работает-в-россии--что-делать">Не работает</a> &nbsp;·&nbsp; <a href="#-если-github-недоступен">Зеркала</a> &nbsp;·&nbsp; <a href="#-faq">FAQ</a> &nbsp;·&nbsp; <a href="#нужна-стабильность-без-постоянного-перебора-серверов">Стабильный VPN</a>
 </p>
 
 ---
@@ -152,8 +152,6 @@ https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/ru_configs.
 <p align="center">
   <a href="https://t.me/NosokVPNBot?start=partner_p1_UAkMu8Tkt2ADfJufdfA"><img src="assets/buttons/stable-md-ru.svg" alt="Получить стабильный VPN" height="60"></a>
 </p>
-
-<p align="center"><sub><a href="https://t.me/NosokVPNBot?start=partner_p1_UAkMu8Tkt2ADfJufdfA">или откройте бота напрямую →</a></sub></p>
 
 ---
 
@@ -786,43 +784,6 @@ https://cdn.jsdelivr.net/gh/aviamastersgh/vpn-free-russia@main/verified_configs.
 
 <p align="right"><sub><a href="#-навигация">↑ к навигации</a></sub></p>
 
-## 🔒 Бесплатный VPN не устраивает по стабильности?
-
-Бесплатные публичные конфиги – это хороший способ подключиться без оплаты, но здесь есть естественное ограничение:
-
-**публичный сервер общий для многих пользователей.**
-
-Из-за этого он может:
-
-- перегружаться;
-- становиться медленным;
-- отключаться;
-- менять доступность;
-- переставать работать в конкретной сети.
-
-Если вам надоело постоянно искать новый сервер, можно использовать **персональный VPN-ключ**.
-
-#### Когда имеет смысл платный вариант
-
-Если вам нужен VPN, который удобнее использовать ежедневно, и вы не хотите:
-
-- постоянно проверять десятки публичных конфигов;
-- менять сервер при перегрузке;
-- искать новую подписку;
-- самостоятельно разбираться с каждым нерабочим узлом.
-
-<p align="center">
-  <a href="https://t.me/NosokVPNBot?start=partner_p1_UAkMu8Tkt2ADfJufdfA"><img src="assets/buttons/stable-md-ru.svg" alt="Получить стабильный VPN" height="60"></a>
-</p>
-
-<p align="center"><sub><a href="https://t.me/NosokVPNBot?start=partner_p1_UAkMu8Tkt2ADfJufdfA">Открыть @NosokVPNBot →</a></sub></p>
-
-Актуальные тарифы, условия и параметры подключения доступны непосредственно в Telegram-боте.
-
----
-
-<p align="right"><sub><a href="#-навигация">↑ к навигации</a></sub></p>
-
 ## 🌐 Если GitHub недоступен
 
 Используйте доступные зеркала файлов.
@@ -1056,16 +1017,6 @@ TCP ping проверяет сетевую доступность порта.
 OpenVPN и WireGuard легко распознаются системами DPI по характерному виду трафика. VLESS Reality маскирует подключение под обычный HTTPS-сайт, поэтому его сложнее заблокировать. По этой причине в подписках преобладают VLESS Reality, Hysteria2 и Trojan.
 </details>
 
-<details>
-<summary><strong>Нужен стабильный VPN без постоянного перебора серверов</strong></summary>
-
-Публичный пул создан для бесплатного доступа и тестирования.
-
-Для более стабильного и удобного сценария можно перейти к персональному VPN-ключу:
-
-**[Получить стабильный VPN →](https://t.me/NosokVPNBot?start=partner_p1_UAkMu8Tkt2ADfJufdfA)**
-</details>
-
 ---
 
 <p align="right"><sub><a href="#-навигация">↑ к навигации</a></sub></p>
@@ -1230,7 +1181,5 @@ ru_configs.txt
 <a href="https://github.com/aviamastersgh/vpn-free-russia"> Star</a>
 &nbsp; · &nbsp;
 <a href="https://github.com/aviamastersgh/vpn-free-russia/fork"> Fork</a>
-&nbsp; · &nbsp;
-<a href="https://t.me/NosokVPNBot?start=partner_p1_UAkMu8Tkt2ADfJufdfA"> Stable VPN</a>
 
 </div>
