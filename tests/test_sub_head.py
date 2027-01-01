@@ -36,6 +36,7 @@ class SubHead(unittest.TestCase):
         link = happ_routing()
         self.assertTrue(link.startswith("happ://routing/onadd/"))
         profile = json.loads(base64.b64decode(link.rsplit("/onadd/", 1)[1]))
+        self.assertEqual(profile["UseChunkFiles"], "true")
         self.assertIn("geosite:category-ru", profile["DirectSites"])
         self.assertEqual(extract_configs(link), [])
 

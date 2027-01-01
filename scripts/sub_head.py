@@ -42,6 +42,9 @@ GEO = "https://github.com/Loyalsoldier/v2ray-rules-dat/releases/latest/download/
 HAPP_ROUTING = {
     "Name": "vpn-free-russia",
     "GlobalProxy": "true",
+    "UseChunkFiles": "true",  # only the needed parts of the geo files: on iOS the core has 50 MB of memory
+    "RemoteDns": "8.8.8.8",
+    "DomesticDns": "77.88.8.8",
     "RemoteDNSType": "DoH",
     "RemoteDNSDomain": "https://8.8.8.8/dns-query",
     "RemoteDNSIP": "8.8.8.8",
@@ -50,7 +53,9 @@ HAPP_ROUTING = {
     "DomesticDNSIP": "77.88.8.8",
     "Geoipurl": GEO + "geoip.dat",
     "Geositeurl": GEO + "geosite.dat",
+    "LastUpdated": "1798845595",  # change only together with the profile: a new date makes the app download the files again
     "DnsHosts": {},
+    "RouteOrder": "block-proxy-direct",
     "DirectSites": ["geosite:private", "geosite:category-ru"],
     "DirectIp": ["geoip:private", "geoip:ru"],
     "ProxySites": [],
