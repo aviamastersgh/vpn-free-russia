@@ -26,8 +26,8 @@
 <p><strong>Добавили, а не подключается?</strong><br>Бесплатные серверы общие и часто перегружены. Если нужен VPN на каждый день, <a href="https://t.me/NosokVPNBot?start=partner_p1_UAkMu8Tkt2ADfJufdfA">возьмите стабильный</a>.</p>
 
 <!-- STATS_START -->
-<p><a href="https://github.com/aviamastersgh/vpn-free-russia"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badges/stars-ru-dark.svg?v=202701011717"><img src="assets/badges/stars-ru-light.svg?v=202701011717" alt="Звёзды на GitHub" height="40"></picture></a></p>
-<p><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badges/stats-ru-dark.svg?v=202701011717"><img src="assets/badges/stats-ru-light.svg?v=202701011717" alt="Конфигов: 6932 · прошли проверку запросом: 500 · основной список (RU): 264 · обновляется автоматически" height="62"></picture></p>
+<p><a href="https://github.com/aviamastersgh/vpn-free-russia"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badges/stars-ru-dark.svg?v=202701011813"><img src="assets/badges/stars-ru-light.svg?v=202701011813" alt="Звёзды на GitHub" height="40"></picture></a></p>
+<p><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badges/stats-ru-dark.svg?v=202701011813"><img src="assets/badges/stats-ru-light.svg?v=202701011813" alt="Конфигов: 6959 · прошли проверку запросом: 500 · основной список (RU): 264 · обновляется автоматически" height="62"></picture></p>
 <!-- STATS_END -->
 
 <sub>Работают через совместимые клиенты: **v2rayNG, v2rayN, Karing, Hiddify, Happ, NekoBox, Streisand, v2Box** и другие клиенты на базе Xray / sing-box / совместимых ядер.</sub>
