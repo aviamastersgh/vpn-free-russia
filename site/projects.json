@@ -46,6 +46,15 @@
    "words": "llm|api нейросет"
   },
   {
+   "repo": "n8n-russia",
+   "code": "flow",
+   "name": "n8n на русском",
+   "what": "Готовые схемы автоматизации: Telegram, GigaChat, 1С, ВКонтакте, таблицы и ИИ-агенты",
+   "site": "https://aviamastersgh.github.io/n8n-russia/",
+   "github": "https://github.com/aviamastersgh/n8n-russia",
+   "words": "n8n|автоматизац"
+  },
+  {
    "repo": "vpn-articles",
    "code": "art",
    "name": "VPN без лишних слов",
