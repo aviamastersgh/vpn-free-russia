@@ -184,6 +184,22 @@
   "sub": {
    "place": "Подписка в приложении",
    "program": "Носок VPN"
+  },
+  "flow-readme": {
+   "place": "GitHub, n8n-russia",
+   "program": "Носок VPN"
+  },
+  "flow-doc": {
+   "place": "GitHub, n8n-russia, инструкции",
+   "program": "Носок VPN"
+  },
+  "flow-site": {
+   "place": "Сайт «n8n на русском»",
+   "program": "Носок VPN"
+  },
+  "flow-partner": {
+   "place": "GitHub, n8n-russia, блок «Партнёры»",
+   "program": "Носок VPN"
   }
  }
 }
