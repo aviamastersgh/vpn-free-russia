@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
-  "generated_at": "2027-01-01T23:34:38Z",
-  "last_successful_check_at": "2027-01-01T23:34:38Z",
-  "dataset_version": "5e17ee819c1b",
+  "generated_at": "2027-01-02T06:02:40Z",
+  "last_successful_check_at": "2027-01-02T06:02:40Z",
+  "dataset_version": "b64c57c5cfd1",
   "counts": {
-    "all": 6878,
+    "all": 7906,
     "tcp_reachable": 500,
-    "ru": 213,
+    "ru": 1191,
     "top100": 100,
     "iran": 200,
     "china": 200,
@@ -15,17 +15,17 @@
   },
   "protocols": {
     "all": {
-      "vless": 3423,
-      "vmess": 1936,
-      "ss": 1284,
-      "hysteria2": 124,
-      "trojan": 108,
-      "tuic": 3
+      "vless": 4477,
+      "vmess": 1932,
+      "ss": 1279,
+      "trojan": 133,
+      "hysteria2": 81,
+      "tuic": 4
     },
     "tcp_reachable": {
-      "ss": 365,
-      "vless": 71,
-      "vmess": 62,
+      "ss": 359,
+      "vmess": 85,
+      "vless": 54,
       "hysteria2": 2
     }
   },

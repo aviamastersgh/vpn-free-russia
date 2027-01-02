@@ -87,5 +87,17 @@
   "turkey": 200,
   "arab": 200,
   "stars": 122
+ },
+ {
+  "date": "2027-01-02",
+  "all": 7906,
+  "tcp_reachable": 500,
+  "ru": 1191,
+  "top100": 100,
+  "iran": 200,
+  "china": 200,
+  "turkey": 200,
+  "arab": 200,
+  "stars": 122
  }
 ]
